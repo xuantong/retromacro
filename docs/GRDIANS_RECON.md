@@ -178,3 +178,37 @@ A/B/C 核心操作。** 注意 RA 全局热键里 L2=慢动作、R2=快进；LB/
   之后，SF2 的正向/镜像动作与之前行为一致，回归通过。
 - 测试统计：core 共 **28** 个 JVM 测试通过（原 21 + GrdiansProfileTest 4 + MacroProfilesTest 3）。
 - README 已更新为双 profile 状态；本 recon 文档与 `docs/images/grdians-combo.png` 一起进入公开仓库。
+
+## Round 7（续）：实体 GameSir X5 Lite 复测《电精2》
+
+- 手机当次只走无线 ADB `192.168.0.34:5555`（USB serial 不在）；RA 仍在
+  `PAUSED mame,grdians`。用户重新接上手柄后，Android 识别 `GameSir-X5 Lite`：
+  先 `input device added id=25`，12:01:18 重连为 **device id=26**（键源码 0x501）。
+- **前台 gate 正常**：第一次按物理 RB 时手机在 launcher，日志
+  `trigger R1 ... keyCode=103 deviceId=26` → `R1 blocked: RetroArch is not foreground`。
+  用 HOME→`am start --activity-reorder-to-front` 回 RA 后产生
+  `12:02:18.900 WINDOW com.retroarch.aarch64`，gate 才 armed。
+  恢复后若 RA 自动变 PLAYING 而测试条件需要 PAUSED，用 `LOAD_STATE→PAUSE_TOGGLE`
+  回到 fresh TIME37；暂停时应看到 `UDP GET_STATUS 没返回 PLAYING 游戏` 而不是 execute。
+- **物理 RB 成功**（fresh state）：日志 12:05:19.179 / 20.341 / 22.049
+  `trigger R1 (X5 Lite forward) keyCode=103 deviceId=26` →
+  `R1: execute profile=mame:grdians action=attack_combo mirror=false events=8
+  keyMap=B=54 deviceId=1` → `timeline finished in 690/693/697ms`。
+  `grdPhysRB_single_a/b/c.png` 分别拍到分数 30 / 60 / **03 HITS OVER / NEW RECORD / 0000300**。
+- **物理 LB 成功**（fresh state）：12:06:09.667 的一次 L1 在恢复前被正确拒绝
+  （`L1: UDP GET_STATUS 没返回 PLAYING 游戏`）；窗口内 10.294 / 12.151 / 14.311
+  `trigger L1 (X5 Lite mirror) keyCode=102 deviceId=26` →
+  `L1: execute profile=mame:grdians action=attack_combo mirror=false events=8
+  keyMap=B=54 deviceId=1` → `timeline finished in 691/691/698ms`。
+  `grdPhysLB_single_a/b/c.png`：分数 210 → **04 HITS OVER / NEW RECORD / 0001410**，
+  Zeldia 把敌兵击倒。
+- 公开证据图：`docs/images/grdians-physical-rb.png`（RB 03 HITS）、
+  `docs/images/grdians-physical-lb.png`（LB 04 HITS）。
+- 结论：实体 GameSir X5 Lite 的 **RB、LB** 都经真实
+  `onKeyEvent → MacroRuntime → MacroProfiles(mame:grdians) → Shizuku UserService`
+  触发了 Attack×4 配置 action；完成 M1e 时“实体手柄只验过 SF2 / 电精2 只验过虚拟 uinput”
+  的缺口。LB/RB 被 onKeyEvent 消费，grdians 不用 Button5/6，故不占核心按键。
+- 待查现象：每次请用户“只按一下”的窗口内，日志均出现约 3 次
+  `trigger R1/L1`（间隔约 0.8–1.7s）。用户称只按一次；尚未确认是手动多次还是手柄
+  turbo/重复上报。两次重叠被 busy 保护忽略（`R1 ignored: macro already running`），
+  未发现损坏；后续需排查，已列入 README 下一步。

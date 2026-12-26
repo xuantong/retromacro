@@ -29,8 +29,12 @@ Android 复古街机按键宏原型：通过 **AccessibilityService** 捕获手�
 - **真实拔线**触发 `input device removed → cancel macro`；时间表执行中的取消/释放由虚拟 uinput 手柄验证（`l3exit 170`）。
 - **《电精2》可加载/真实键位**：MAME 2003-Plus 的 `grdians.zip` 正常运行；实测 **z=Attack、x=Jump、a=Shot/能量**。这是 MAME2003-Plus Classic Gamepad 映射（RetroPad B→Button1、A→Button2、Y→Button3）的结果，和 RetroArch 字面上的 A/B 不同。grdians 只使用 Button1–3；Button4（RetroPad X→s）及 Button5/6（RetroPad L/R→LB/RB）是空闲键。
 - **《电精2》Attack×4 连段**：fps60、5 帧按/7 帧间隔（约 83/117ms）。直接序列探针同流程两次截图 SHA-256 完全一致（**03 HITS / 70**）；新的 `MacroRuntime → Shizuku UserService` 执行得到 **04 HITS OVER / NEW RECORD，0000190**（`grdRuntimeCombo2.png`）。虚拟 uinput 手柄 **L1（LB）** 经真实 `MacroAccessibilityService → MacroRuntime → profile → UserService` 得到同样的 **04 HITS / 0000190**。
+- **实体 GameSir X5 Lite 复测《电精2》**：设备 `GameSir-X5 Lite`（id=26）。物理 **RB（keyCode=103）** → `trigger R1 ...` → `execute profile=mame:grdians action=attack_combo ... events=8 keyMap=B=54`（690/693/697ms）；`grdPhysRB_single_c.png` 拍到 **03 HITS OVER / NEW RECORD / 0000300**。物理 **LB（keyCode=102）** 同样成功（691/691/698ms）；`grdPhysLB_single_b.png` 拍到 **04 HITS OVER / NEW RECORD / 0001410**。RB/LB 仍被消费，不占核心 A/B/C。
 
 详细过程、日志摘录与失败分析见 [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md)；《电精2》侦察/键位/连段证据见 [docs/GRDIANS_RECON.md](docs/GRDIANS_RECON.md)。
+
+![实体 GameSir RB 触发《电精2》03 HITS](docs/images/grdians-physical-rb.png)
+![实体 GameSir LB 触发《电精2》04 HITS](docs/images/grdians-physical-lb.png)
 
 ## 工作原理
 
@@ -103,7 +107,7 @@ APK 输出：`app/build/outputs/apk/debug/app-debug.apk`（`0.2.0-m1f`，version
 
 GameSir X5 Lite 的 LB/RB 会被 RetroArch 的自动配置映射成游戏动作；本应用在 `onKeyEvent` 中对它们返回 `true` **消费**，只让宏使用。R3/L3 和其他键仍返回 `false` 透传。
 
-> 注意：在 SF2 里占用 LB/RB 会挤压本就不够用的六键操作，这个方案只作为 M1 验证。对电精2，MAME 驱动只定义 Button1–3（RetroPad B/A/Y → z/x/a），LB/RB 对应 Button5/6 属空闲，因此 **LB/RB 触发不占核心操作键**（A/B/C 仍可用）。电精2 的 LB 触发通过虚拟 uinput 手柄验证；实体 GameSir 的 SF2 触发已在 M1 验证。
+> 注意：在 SF2 里占用 LB/RB 会挤压本就不够用的六键操作，这个方案只作为 M1 验证。对电精2，MAME 驱动只定义 Button1–3（RetroPad B/A/Y → z/x/a），LB/RB 对应 Button5/6 属空闲，因此 **LB/RB 触发不占核心操作键**（A/B/C 仍可用）。电精2 的 LB/RB 已用实体 GameSir X5 Lite 复测（RB 03 HITS / LB 04 HITS），此前也用虚拟 uinput 手柄验证；实体 GameSir 的 SF2 触发已在 M1 验证。
 
 ## 电精2 实测键位
 
@@ -119,7 +123,8 @@ GameSir X5 Lite 的 LB/RB 会被 RetroArch 的自动配置映射成游戏动作�
 - profile 目前是内置 Kotlin 数据（`MacroProfiles.all` 里的 `Sf2Hadoken` / `GrdiansCombo`），没有外部 profile 编辑/导入 UI；`MacroScheduler` 是单段绝对偏移时间表。
 - 仅支持一次触发、单段执行；计划中的 `early_cancel`/`loop` 未实现。
 - 电精2 目前只实测了 Zeldia 的原地 Attack×4；方向+Attack、前冲、移位跳、A+B/A+C 保险等尚未验证。
-- 只在 Android 14 + OnePlus 8T + RetroArch 1.22.2 上实测（SF2=FBNeo；电精2=MAME 2003-Plus）；电精2 的 LB 触发用虚拟 uinput 手柄，未用实体 GameSir 重测。不同厂商的悬浮窗/游戏助手可能影响前台 gate。
+- 只在 Android 14 + OnePlus 8T + RetroArch 1.22.2 上实测（SF2=FBNeo；电精2=MAME 2003-Plus）；电精2 的 LB/RB 已用实体 GameSir X5 Lite（id=26）复测。不同厂商的悬浮窗/游戏助手可能影响前台 gate。
+- 实体手柄复测中每个“按一下”窗口日志出现约 3 次 R1/L1 trigger（间隔约 0.8–1.7s），用户称只按一次；尚未确认是手动多次还是手柄 turbo/重复上报，后续需排查。重叠触发由 busy 保护忽略（`R1 ignored: macro already running`），未造成破坏。
 - 当前没有预编译 APK release，也没有正式签名流程。
 - 宏属于自动化输入，不适合在线对战/竞技场景使用；请只在单机或允许的使用范围内使用。
 
@@ -127,7 +132,7 @@ GameSir X5 Lite 的 LB/RB 会被 RetroArch 的自动配置映射成游戏动作�
 
 1. 给《电精2》补更多实战动作（→+Attack、前冲、移位跳、A+B/A+C 等）并逐帧验证。
 2. 把内置 profile 外置成可导入的 JSON/文件配置与 UI，并增加更安全的时序校验。
-3. 用实体 GameSir X5 Lite 复测电精2的 LB/RB 触发（目前为虚拟 uinput 手柄验证）。
+3. 排查实体 GameSir X5 Lite 复测时一次按压出现多次 trigger 的原因。
 4. 之后再考虑更多游戏模板、release 构建与签名。
 
 ## 许可
