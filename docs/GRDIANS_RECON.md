@@ -212,3 +212,66 @@ A/B/C 核心操作。** 注意 RA 全局热键里 L2=慢动作、R2=快进；LB/
   `trigger R1/L1`（间隔约 0.8–1.7s）。用户称只按一次；尚未确认是手动多次还是手柄
   turbo/重复上报。两次重叠被 busy 保护忽略（`R1 ignored: macro already running`），
   未发现损坏；后续需排查，已列入 README 下一步。
+
+## Round 8：m1g 默认快捷宏（8 角色通用输入）+ 方向排查
+
+### 默认快捷宏（v0.2.0-m1g，versionCode 7）
+
+用户选择“四肩键直通”。8 名可选角色全部共用以下输入（以游戏键名 A/B/C）：
+
+- 攻击连打、`按住 A + ←→`（通用必杀1）、`按住 A + ↓↑`（通用必杀2）、
+  保险 `A+B`、大保险 `A+C`、前冲 `→→`、移位跳 `方向+B`。
+- 完整角色/招式名对照与来源见新文档 `docs/GRDIANS_MOVES.md`。
+
+`GrdiansCombo` 默认绑定（MacroTrigger 新增 L2/R2）：
+
+| 键 | action id | 当前状态 |
+|---|---|---|
+| RB R1 | `attack_combo` | 早先已验证 |
+| LB L1 | `universal_special_lr`（Hold-A+←→） | 已验证 |
+| RT R2 | `universal_special_du`（Hold-A+↓↑） | 已验证 |
+| LT L2 | `guard_attack_ab`（A+B） | 已验证 |
+| R3 | `guard_attack_ac`（A+C） | 已定义未单独验证 |
+| L3 | `dash_forward`（→→） | 已定义未单独验证 |
+
+还定义了未绑定的 `dash_back`、`jump_shift_forward`、`jump_shift_back`。
+`MacroAccessibilityService` 现在消费 R1/L1/R2/L2 四个肩键（DOWN/UP）并分别把
+L2/R2 传给 `MacroTrigger.L2/R2`；RA 原先的 LT 慢动作 / RT 快进热键被让给宏。
+面键 A/B/X/Y 仍透传。`MacroTrigger` 增加 R2/L2，SF2 的绑定不变。
+
+新宏验证（m1g 安装后 `--es trigger` 调试广播，Zeldia fresh state）：
+- L1 → `execute profile=mame:grdians action=universal_special_lr ... events=6
+  keyMap=B=54,LEFT=21,RIGHT=22` → 255–292ms；`grdSpecialLR_b.png` 出现螺旋旋击/敌兵浮空，
+  分数 0000240。
+- R2 → `action=universal_special_du ... keyMap=B=54,DOWN=20,UP=19` → 255ms；
+  `grdSpecialDU_b.png` 展翼升空、敌兵被顶飞，0000800。
+- L2 → `action=guard_attack_ab ... events=4 keyMap=A=52,B=54` → 88ms；
+  `grdGuardAB_a.png` 范围爆炸/耗能量，0000040。
+- 回滚显式 h0 绑定与 analog0 后（final：retropad、analog_dpad_mode=1、无显式 h0、
+  skip_disclaimer enabled）再次广播 L1：同 action 成功（255ms）。
+- 测试：`core` JVM 32 个通过（GrdiansProfileTest 8），`:app:assembleDebug` BUILD SUCCESSFUL；
+  APK 0.2.0-m1g 已装。
+
+### 实体 GameSir 方向 → 仍未解决（不能宣称修好）
+
+- `getevent -lt /dev/input/event9` 能抓到 GameSir 的 `ABS_HAT0X 1/0`（真实按住时
+  HAT0X 稳定=1；早先的1/0交替是多次点按/触碰），`getevent -pl` 也能看到设备有
+  ABS_HAT0X/Y 和 KEY_LEFT/RIGHT。
+- 键盘注入 `KEYCODE_DPAD_RIGHT=22`：simultaneous 下 500ms 会纯右移（score0）；
+  retropad 下 250ms 纯右移、500ms 会因 Android key repeat 被当 →→ 前冲而出现 HITS。
+  证明 RA config 的 direction 可用；HAT 却不行。
+- 试过（均未让 GameSir/合成 HAT 横移）：
+  * `input_player1_analog_dpad_mode` 1→0（已知 issue #1780 “analog_dpad_mode=1 禁用
+    SNES D-pad”）；1/0 都试；
+  * `mame2003-plus_input_interface` simultaneous→retropad（官方推荐默认）；
+  * 显式 `input_player1_{up,down,left,right}_btn="h0up/h0down/h0left/h0right"`；
+  * `sendevent /dev/input/event9 3 16 1`（ABS_HAT0X=1，带 SYN）在 LOAD_STATE 后
+    0.45s；`getevent` 确认合成事件被内核读到，但 Zeldia 仍原位（score0 TIME36）；
+  * 先 PAUSED 按住再恢复的做法后来发现有方法论问题：RA 暂停时可能忽略输入，
+    不能据此判定；之后改为恢复后再发/LOAD 后发 HAT，仍未移动。
+- 最终手机配置：`input_player1_analog_dpad_mode=1`，`input_player1_*_btn` 恢复 `nul`，
+  `mame2003-plus_input_interface=retropad`，`mame2003-plus_skip_disclaimer=enabled`，
+  `input_player1_*` 键盘方向仍为方向键。
+- 仍需继续（不再让用户陪测）：更严格验证 sendevent 是否到 InputReader、用 uinput 虚拟
+  GameSir 同名同 VID/PID 做 HAT 注入、查 RetroArch Android HAT 映射/版本已知问题、
+  或暂时在 app 层做方向方案。

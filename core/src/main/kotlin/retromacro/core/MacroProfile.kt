@@ -5,7 +5,9 @@ enum class MacroTrigger(val token: String) {
     R3("R3"),
     L3("L3"),
     R1("R1"),
-    L1("L1");
+    L1("L1"),
+    R2("R2"),
+    L2("L2");
 
     companion object {
         fun fromToken(token: String): MacroTrigger? =

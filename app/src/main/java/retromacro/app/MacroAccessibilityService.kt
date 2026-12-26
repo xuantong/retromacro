@@ -39,13 +39,15 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
     override fun onKeyEvent(event: KeyEvent): Boolean {
         if ((event.source and InputDevice.SOURCE_GAMEPAD) == 0) return false
 
-        // X5 Lite has no L3/R3, so LB/RB are its macro triggers. RetroArch's
-        // port-1 auto-config also maps RB to a game action (observed: a kick),
-        // which would interrupt the macro's own key timeline. Consume LB/RB
-        // (both DOWN and UP) so only the macro sees them; R3/L3 and all other
-        // keys still return false and pass through unchanged.
-        val x5Trigger = event.keyCode == KeyEvent.KEYCODE_BUTTON_R1 ||
-                event.keyCode == KeyEvent.KEYCODE_BUTTON_L1
+        // GameSir X5 Lite has no L3/R3: its four shoulder buttons (LB/RB/LT/RT)
+        // are the macro triggers. RetroArch would otherwise map RB to a game
+        // action and LT/RT to slow motion/fast forward. Consume all four
+        // shoulder keys (DOWN and UP) so only the macro sees them; face
+        // buttons/dpad/Start/Select return false and pass through unchanged.
+        val shoulderTrigger = event.keyCode == KeyEvent.KEYCODE_BUTTON_R1 ||
+                event.keyCode == KeyEvent.KEYCODE_BUTTON_L1 ||
+                event.keyCode == KeyEvent.KEYCODE_BUTTON_R2 ||
+                event.keyCode == KeyEvent.KEYCODE_BUTTON_L2
 
         if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
             when (event.keyCode) {
@@ -69,11 +71,19 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
                     MacroRuntime.log("trigger L1 (X5 Lite mirror) keyCode=${event.keyCode} deviceId=${event.deviceId}")
                     MacroRuntime.trigger(MacroTrigger.L1, source = "L1")
                 }
+                KeyEvent.KEYCODE_BUTTON_R2 -> {
+                    MacroRuntime.log("trigger R2 (X5 Lite universal special 2) keyCode=${event.keyCode} deviceId=${event.deviceId}")
+                    MacroRuntime.trigger(MacroTrigger.R2, source = "R2")
+                }
+                KeyEvent.KEYCODE_BUTTON_L2 -> {
+                    MacroRuntime.log("trigger L2 (X5 Lite guard A+B) keyCode=${event.keyCode} deviceId=${event.deviceId}")
+                    MacroRuntime.trigger(MacroTrigger.L2, source = "L2")
+                }
                 else -> MacroRuntime.log("gamepad DOWN keyCode=${event.keyCode} deviceId=${event.deviceId} " +
                         "source=0x${Integer.toHexString(event.source)}")
             }
         }
-        return x5Trigger
+        return shoulderTrigger
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
