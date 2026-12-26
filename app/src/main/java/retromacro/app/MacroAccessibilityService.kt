@@ -10,6 +10,7 @@ import android.os.Looper
 import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
+import retromacro.core.MacroTrigger
 
 /**
  * M1 input trigger + foreground gate.
@@ -50,11 +51,11 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
             when (event.keyCode) {
                 KeyEvent.KEYCODE_BUTTON_THUMBR -> {
                     MacroRuntime.log("trigger R3 keyCode=${event.keyCode} deviceId=${event.deviceId}")
-                    MacroRuntime.trigger(mirror = false, source = "R3")
+                    MacroRuntime.trigger(MacroTrigger.R3, source = "R3")
                 }
                 KeyEvent.KEYCODE_BUTTON_THUMBL -> {
                     MacroRuntime.log("trigger L3 mirror keyCode=${event.keyCode} deviceId=${event.deviceId}")
-                    MacroRuntime.trigger(mirror = true, source = "L3")
+                    MacroRuntime.trigger(MacroTrigger.L3, source = "L3")
                 }
                 // GameSir X5 Lite has no clickable sticks (no R3/L3). Its LB/RB
                 // produce KEYCODE_BUTTON_L1/R1; use them as the physical
@@ -62,11 +63,11 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
                 // so these are not gameplay buttons for this setup.
                 KeyEvent.KEYCODE_BUTTON_R1 -> {
                     MacroRuntime.log("trigger R1 (X5 Lite forward) keyCode=${event.keyCode} deviceId=${event.deviceId}")
-                    MacroRuntime.trigger(mirror = false, source = "R1")
+                    MacroRuntime.trigger(MacroTrigger.R1, source = "R1")
                 }
                 KeyEvent.KEYCODE_BUTTON_L1 -> {
                     MacroRuntime.log("trigger L1 (X5 Lite mirror) keyCode=${event.keyCode} deviceId=${event.deviceId}")
-                    MacroRuntime.trigger(mirror = true, source = "L1")
+                    MacroRuntime.trigger(MacroTrigger.L1, source = "L1")
                 }
                 else -> MacroRuntime.log("gamepad DOWN keyCode=${event.keyCode} deviceId=${event.deviceId} " +
                         "source=0x${Integer.toHexString(event.source)}")

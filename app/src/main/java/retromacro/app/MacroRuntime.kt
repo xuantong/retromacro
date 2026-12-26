@@ -6,11 +6,13 @@ import android.view.InputDevice
 import android.view.KeyEvent
 import retromacro.core.GameContext
 import retromacro.core.KeyAction
+import retromacro.core.MacroAction
+import retromacro.core.MacroProfiles
 import retromacro.core.MacroScheduler
+import retromacro.core.MacroTrigger
 import retromacro.core.RetroArchGameResolver
 import retromacro.core.RetroArchKeyboard
 import retromacro.core.RetroPadButton
-import retromacro.core.Sf2Hadoken
 import java.io.File
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
@@ -70,7 +72,7 @@ object MacroRuntime {
     }
 
     /** Manual diagnostics entry points bypass the foreground check, but never the UDP match. */
-    fun trigger(mirror: Boolean, source: String, force: Boolean = false): Boolean {
+    fun trigger(trigger: MacroTrigger, source: String, force: Boolean = false): Boolean {
         if (!force && !retroArchForeground) {
             log("$source blocked: RetroArch is not foreground")
             return false
@@ -81,13 +83,17 @@ object MacroRuntime {
         }
         worker.execute {
             try {
-                runTrigger(mirror, source)
+                runTrigger(trigger, source)
             } finally {
                 busy.set(false)
             }
         }
         return true
     }
+
+    /** Legacy call shape used by the UI/debug receiver: false=R3, true=L3. */
+    fun trigger(mirror: Boolean, source: String, force: Boolean = false): Boolean =
+        trigger(if (mirror) MacroTrigger.L3 else MacroTrigger.R3, source, force)
 
     fun cancel(reason: String) {
         log("cancel: $reason")
@@ -97,8 +103,8 @@ object MacroRuntime {
 
     fun configFile(): File = File(CONFIG_PATH)
 
-    /** Read the actual RA keyboard config and resolve the four buttons used by SF2. */
-    fun resolveSf2KeyMap(): Map<RetroPadButton, Int> {
+    /** Read the actual RA keyboard config and resolve the requested RetroPad buttons. */
+    fun resolveKeyMap(buttons: Set<RetroPadButton>): Map<RetroPadButton, Int> {
         val file = configFile()
         val text = if (file.canRead()) {
             file.readText()
@@ -107,20 +113,20 @@ object MacroRuntime {
             ShizukuManager.readText(CONFIG_PATH)
         }
         val config = RetroArchKeyboard.parseConfig(text)
-        return RetroArchKeyboard.resolveKeyMap(
-            config,
-            setOf(RetroPadButton.DOWN, RetroPadButton.LEFT, RetroPadButton.RIGHT, RetroPadButton.Y)
-        )
+        return RetroArchKeyboard.resolveKeyMap(config, buttons)
     }
 
     fun describeKeyMap(): String = try {
-        val map = resolveSf2KeyMap()
+        val needed = MacroProfiles.all
+            .flatMap { p -> p.actions.flatMap { a -> MacroProfiles.requiredButtons(a) } }
+            .toSet()
+        val map = resolveKeyMap(needed)
         map.entries.joinToString(", ") { "${it.key}->${it.value}" }
     } catch (t: Throwable) {
         "RA config 读取/解析失败: ${t.javaClass.simpleName}: ${t.message}"
     }
 
-    private fun runTrigger(mirror: Boolean, source: String) {
+    private fun runTrigger(trigger: MacroTrigger, source: String) {
         try {
             val game = RetroArchGameResolver().getCurrentGame()
             lastGame = game
@@ -128,9 +134,14 @@ object MacroRuntime {
                 log("$source: UDP GET_STATUS 没返回 PLAYING 游戏")
                 return
             }
-            val profile = Sf2Hadoken.profile
-            if (!profile.matches(game)) {
-                log("$source: 当前游戏不匹配 core=${game.core} rom=${game.rom} crc=${game.crc32}")
+            val profile = MacroProfiles.find(game)
+            if (profile == null) {
+                log("$source: 当前游戏无匹配 profile core=${game.core} rom=${game.rom} crc=${game.crc32}")
+                return
+            }
+            val action = profile.actionFor(trigger)
+            if (action == null) {
+                log("$source: trigger=${trigger.token} 未绑定 profile=${profile.id}")
                 return
             }
             val service = ShizukuManager.service
@@ -138,9 +149,9 @@ object MacroRuntime {
                 log("$source: Shizuku UserService 未绑定")
                 return
             }
-            val keyMap = resolveSf2KeyMap()
+            val keyMap = resolveKeyMap(MacroProfiles.requiredButtons(action))
             val timeline = MacroScheduler.compile(
-                profile.steps, profile.fps, mirrorHorizontal = mirror, keyMap = keyMap
+                action.steps, profile.fps, mirrorHorizontal = action.mirrorHorizontal, keyMap = keyMap
             )
             val offsets = timeline.map { it.offsetNanos }.toLongArray()
             val actions = timeline.map {
@@ -148,7 +159,8 @@ object MacroRuntime {
             }.toIntArray()
             val keys = timeline.map { it.keyCode }.toIntArray()
             val started = SystemClock.elapsedRealtimeNanos()
-            log("$source: execute mirror=$mirror events=${timeline.size} " +
+            log("$source: execute profile=${profile.id} action=${action.id} " +
+                    "mirror=${action.mirrorHorizontal} events=${timeline.size} " +
                     "keyMap=${keyMap.entries.joinToString(",")} deviceId=${deviceId()}")
             service.execute(offsets, actions, keys, InputDevice.SOURCE_KEYBOARD, deviceId())
             val elapsedMs = (SystemClock.elapsedRealtimeNanos() - started) / 1_000_000

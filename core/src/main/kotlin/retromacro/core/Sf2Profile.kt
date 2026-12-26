@@ -1,34 +1,11 @@
 package retromacro.core
 
 /**
- * A single-game MVP macro profile. The schema mirrors retroarch/v1's important fields,
- * but this object is built in code for M1; JSON import/export is M2 work.
- */
-data class MacroProfile(
-    val id: String,
-    val title: String,
-    val fps: Double,
-    val coreAliases: Set<String>,
-    val romPatterns: List<String>,
-    val crc32Patterns: List<String> = emptyList(),
-    val steps: List<MacroStep>
-) {
-    fun matches(context: GameContext): Boolean {
-        val core = context.core.trim().lowercase()
-        val rom = context.romStem.trim().lowercase()
-        val coreMatches = coreAliases.any { core == it.trim().lowercase() }
-        val romMatches = romPatterns.any { pattern ->
-            rom == pattern.trim().lowercase().removeSuffix(".zip")
-        }
-        val crcMatches = crc32Patterns.isEmpty() ||
-            context.crc32?.lowercase() in crc32Patterns.map { it.lowercase() }
-        return coreMatches && romMatches && crcMatches
-    }
-}
-
-/**
- * M1's only built-in macro: Ryu's light-punch Hadoken facing right.
- * R3 triggers this profile as-is, L3 compiles it with horizontal mirroring.
+ * M1's Street Fighter II macro profile: Ryu's light-punch Hadoken.
+ *
+ * "hadoken" faces right, "hadoken_mirror" is compiled with horizontal mirroring.
+ * R3/R1 (and L3/L1 for mirror) are bound by triggerBindings for GameSir X5 Lite
+ * (no L3/R3) as well as clickable-stick gamepads.
  */
 object Sf2Hadoken {
     const val ID = "fbneo:sf2"
@@ -37,6 +14,14 @@ object Sf2Hadoken {
     const val TRIGGER_KEYCODE_NAME = "KEYCODE_BUTTON_THUMBR"
     const val MIRROR_TRIGGER_KEYCODE_NAME = "KEYCODE_BUTTON_THUMBL"
 
+    private val steps = listOf(
+        MacroStep(delay = 0, duration = 2, inputs = setOf(RetroPadButton.DOWN)),
+        MacroStep(delay = 0, duration = 2, inputs = setOf(RetroPadButton.DOWN, RetroPadButton.RIGHT)),
+        MacroStep(delay = 0, duration = 2, inputs = setOf(RetroPadButton.RIGHT)),
+        // FBNeo "Classic" scheme: Y is a punch (keyboard token 'a').
+        MacroStep(delay = 0, duration = 2, inputs = setOf(RetroPadButton.RIGHT, RetroPadButton.Y))
+    )
+
     val profile = MacroProfile(
         id = ID,
         title = TITLE,
@@ -44,13 +29,15 @@ object Sf2Hadoken {
         // RetroArch 1.22.2 returns fb_alpha at runtime; older/profile docs use fbneo.
         coreAliases = setOf("fb_alpha", "fbneo"),
         romPatterns = listOf("sf2", "sf2ce", "sf2hf"),
-        crc32Patterns = emptyList(),
-        steps = listOf(
-            MacroStep(delay = 0, duration = 2, inputs = setOf(RetroPadButton.DOWN)),
-            MacroStep(delay = 0, duration = 2, inputs = setOf(RetroPadButton.DOWN, RetroPadButton.RIGHT)),
-            MacroStep(delay = 0, duration = 2, inputs = setOf(RetroPadButton.RIGHT)),
-            // FBNeo "Classic" scheme: Y is a punch (keyboard token 'a').
-            MacroStep(delay = 0, duration = 2, inputs = setOf(RetroPadButton.RIGHT, RetroPadButton.Y))
+        actions = listOf(
+            MacroAction("hadoken", "Hadoken (facing right)", steps, mirrorHorizontal = false),
+            MacroAction("hadoken_mirror", "Hadoken (horizontal mirror)", steps, mirrorHorizontal = true)
+        ),
+        triggerBindings = mapOf(
+            MacroTrigger.R3 to "hadoken",
+            MacroTrigger.R1 to "hadoken",
+            MacroTrigger.L3 to "hadoken_mirror",
+            MacroTrigger.L1 to "hadoken_mirror"
         )
     )
 }

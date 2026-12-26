@@ -18,7 +18,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import retromacro.core.RetroArchGameResolver
-import retromacro.core.Sf2Hadoken
+import retromacro.core.MacroProfiles
 import java.io.File
 import kotlin.concurrent.thread
 
@@ -116,19 +116,20 @@ class MainActivity : Activity() {
             }
         })
 
-        root.addView(section("3. SF2 宏"))
+        root.addView(section("3. 内置宏 profile"))
         root.addView(label(
-            "Street Fighter II · Hadoken（轻拳）\n" +
-                "R3 → 朝右；L3 ← 水平镜像（写死 R3/L3，M1 仅单手招式）\n" +
-                "match: core fb_alpha/fbneo，ROM sf2/sf2ce/sf2hf\n" +
-                "steps: 4 步 × 2 帧，fps=${Sf2Hadoken.FPS}，Single-shot only\n" +
+            "已注册: " + MacroProfiles.all.joinToString(" | ") { it.title } + "\n" +
+                "按 UDP GET_STATUS(PLAYING) 的 core/rom 自动选择 profile。\n" +
+                "SF2: R3/R1→正向 Hadoken；L3/L1→镜像 Hadoken。\n" +
+                "电精2: 任一触发→Zeldia Attack×4 连段（已验证 3 HITS）。\n" +
+                "fps: " + MacroProfiles.all.joinToString { "${it.id}=${it.fps}" } + " · Single-shot only\n" +
                 "按键映射从 RA config 实际读取（缺失/nul 会拒绝触发）",
             14f
         ))
-        root.addView(button("诊断：2 秒后触发向右波动拳（期间请切回 RetroArch）") {
+        root.addView(button("诊断：2 秒后触发 R3 绑定动作（期间请切回 RetroArch）") {
             scheduleUiTrigger(false)
         })
-        root.addView(button("诊断：2 秒后触发镜像 ← 波动拳（期间请切回 RetroArch）") {
+        root.addView(button("诊断：2 秒后触发 L3 绑定动作（期间请切回 RetroArch）") {
             scheduleUiTrigger(true)
         })
 

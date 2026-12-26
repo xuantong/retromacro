@@ -3,10 +3,12 @@ package retromacro.app
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import retromacro.core.MacroTrigger
 
 /**
  * DEBUG-only diagnostic trigger; disabled by BuildConfig.DEBUG guard in release.
  *
+ * adb shell am broadcast -a retromacro.app.TRIGGER_TEST --es trigger R1
  * adb shell am broadcast -a retromacro.app.TRIGGER_TEST --ez mirror false
  * adb shell am broadcast -a retromacro.app.TRIGGER_TEST --ez cancel true
  */
@@ -18,8 +20,16 @@ class MacroTestReceiver : BroadcastReceiver() {
             MacroRuntime.cancel("debug broadcast")
             return
         }
-        val mirror = intent.getBooleanExtra("mirror", false)
-        MacroRuntime.trigger(mirror = mirror, source = "debug-broadcast", force = true)
+        val explicit = intent.getStringExtra("trigger")
+        val trigger = if (explicit != null) {
+            MacroTrigger.fromToken(explicit) ?: run {
+                MacroRuntime.log("debug-broadcast: unknown trigger=$explicit")
+                return
+            }
+        } else {
+            if (intent.getBooleanExtra("mirror", false)) MacroTrigger.L3 else MacroTrigger.R3
+        }
+        MacroRuntime.trigger(trigger, source = "debug-broadcast", force = true)
     }
 
     companion object {

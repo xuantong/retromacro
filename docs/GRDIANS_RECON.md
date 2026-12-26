@@ -1,0 +1,180 @@
+# 《电精2》(Guardians / Denjin Makai II) 适配侦察记录
+
+状态：进行中（Goal round 1）。目标是配置驱动 profile + 不占核心游戏按键的触发方式；目前只完成加载/入口/选角/暂停存档。
+
+## 加载与核心
+
+- ROM: `/storage/emulated/0/ROMs/mame2003_plus/grdians.zip` (14,199,857 bytes)
+- Core: `/data/data/com.retroarch.aarch64/cores/mame2003_plus_libretro_android.so`
+- 启动：
+  `am start -n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture -e ROM <rom> -e LIBRETRO <core>`
+- `GET_STATUS` 返回 **`GET_STATUS PLAYING mame,grdians`** —— 注意 core 字段是 **`mame`**，不是 `mame2003_plus`。profile 匹配要按实际返回值。
+- 启动后画面顺序（约几十秒）：MAME 自检（ROM/RAM OK）→ Guardians logo → 若干角色介绍/演示 → attract 游戏画面（底部 CREDIT(S) 0）→ 投币后进入角色选择。
+- 证据：`device-assets/phone/grdians_recon/grdians_load1.png`（自检）、`grdians_load2.png`（logo）、
+  `grdians_load3.png`（attract 游戏）、`grdians_fresh_after1.png`（角色选择）、`grdians_fresh_stage4.png`（关卡）。
+
+## 进入游戏的按键（已实测）
+
+MAME 2003-Plus 的 core option 里 `mame2003-plus_input_interface="simultaneous"`、`mame_remapping="enabled"`。
+- 用 RetroArch 键盘映射的 `input_player1_select`=T 和 `input_player1_start`=Enter 投币/开始没有成功。
+- **改用 MAME 原始键盘约定：Android KEYCODE_5(12) = 投币，KEYCODE_1(8) = 1P Start，成功。**
+  发送后进入角色选择（`grdians_fresh_after1.png`）。
+- 角色选择中 `input_player1_a`（键盘 x / Android KEYCODE_X=52，RetroPad A）确认 Zeldia。
+  确认后需要连续等约 2 秒通过过渡才进关卡；**过渡中发 NCI PAUSE_TOGGLE 会回退到选角**（观察：1P 光标消失后恢复又回来），
+  所以流程必须是：`x → 等约 2.2s 进入关卡 → 再暂停`。
+- 成功后 `GET_STATUS PAUSED mame,grdians`，已保存 slot0:
+  `/storage/emulated/0/RetroArch/states/MAME 2003-Plus/grdians.state`（42325B, 2026-12-26 10:46）。
+  画面 `grdians_fresh_stage4.png`：1P ZELDIA ×1、TIME 37、关卡内、PAUSED。
+
+## 角色选择顶部指令表（放大图：grdians_commands_crop.png）
+
+资料确认（公开攻略/百科与 MiSTer MRA）：
+
+| 游戏键 | 作用 |
+|---|---|
+| A | 攻击（按 A 可防御? 攻略写“防御: 按住A”） |
+| B | 跳跃 |
+| C | 能量/飞行道具（Shot） |
+| Y | Pause（MiSTer 默认；待实测） |
+
+共通操作（资料，待实测）：
+- 前冲：→→
+- 移位跳：方向键 + B
+- 组合拳：原地连续 A / 按住↑+连续 A / 按住→+连续 A / 按住↓+连续 A
+- 保险：A+B（耗能量）
+- 大保险：A+C（耗血）
+
+### 真实按键映射（Round 3 实测 + 源码确认）
+
+**重要：steam 攻略/街机面板上的 A/B/C 是游戏自己的键名，不等于 RetroArch 的 A/B/C。**
+
+- `mame2003-plus-libretro/src/mame2003/mame2003.c` 的 Classic Gamepad 映射：
+  RetroPad **B→MAME P1 Button1**，**A→Button2**，**Y→Button3**，**X→Button4**，
+  L→Button5，R→Button6，L2→7，R2→8，L3→9，R3→10。
+- `src/drivers/seta2.c` 的 `INPUT_PORTS_START( grdians )` 只用 **IPT_BUTTON1/2/3**
+  （另外有 START/COIN），没有用 Button4+。
+- 我们的 `retroarch.cfg` 键盘映射：`input_player1_a=x(52), b=z(54), x=s(47), y=a(29), l=q, r=w`。
+  综上，实际键盘操作是：
+
+| 游戏动作（街机键名） | MAME | RetroPad | RetroArch 键盘 | Android KEYCODE |
+|---|---|---|---|---|
+| Attack 攻击（A） | Button1 | B | **z** | 54 |
+| Jump 跳跃（B） | Button2 | A | **x** | 52 |
+| Shot/能量（C） | Button3 | Y | **a** | 29 |
+| 未使用 | Button4 | X | **s** | 47 |
+
+实机证据：
+- 发 `z` → `grdB_early/mid/late.png` 中段出现蓝色击打特效、分数 +10 → **Attack**。
+- 发 `x` → `grdXjumpB2.png` Zeldia 离地、影子在地上 → **Jump**。
+- 发 `a` → `grdYshot.png` 出现与攻击/跳跃不同的低位展翼前冲/能量动作 → **Button3（Shot/能量）**。
+  （未逐帧拆解是否飞行道具，但其键位与实际响应对应 Button3。）
+
+**空闲键（供宏触发选择）**：grdians 只读 Button1..3；所以
+Button4=`s`、Button5/6=`RetroPad L/R`（X5 Lite 的 LB/RB 对应 R1/L1→RetroPad L/R）、
+Button7/8（L2/R2）等都不在游戏输入里。**候选：LB/RB 作为电精2的宏触发，不占
+A/B/C 核心操作。** 注意 RA 全局热键里 L2=慢动作、R2=快进；LB/RB(Button5/6) 更干净。
+
+## 下一步（Goal 剩余部分）
+
+1. ~~逐键验证 A/B/C~~（Round 3 已完成：z=Attack, x=Jump, a=Shot）。
+2. 验证可复现连段（先试 Attack 连打 / →→前冲 / →+Attack 等）。
+3. 实测空闲键（LB/RB 等）是否对游戏无副作用；做不占核心游戏键的触发方案。
+4. 设计配置驱动 profile（core=mame, rom=grdians, 按键/时序/触发）并写代码真机验证。
+
+## 既有参考（旧 SF2 阶段）
+
+- SF2 最终版本 v0.2.0-m1e (versionCode 5)，21 个 core 测试通过。
+- 公开仓库：GitHub xuantong/retromacro（commit 4a25f2d），Gitee xuantong11607/retromacro。
+- 公共仓库不含 device-assets（本记录中的截图在本机 device-assets/phone/grdians_recon/）。
+
+## Round 2/3 过程与修正（避免重犯）
+
+- `grdians.state` 是在角色选择确认后、Zeldia 正在动作时保存的（TIME37，×1）；
+  不是稳定 idle 状态。
+- **NCI `LOAD_STATE` 的暂停/加载顺序很挑**：在 PAUSED 下发 LOAD_STATE 后画面没有回到 TIME37；
+  在 PLAYING 下发 LOAD_STATE 成功恢复到 TIME36–37（`grd_loadcheck.png`）。
+  `LOAD_STATE` 后不能再用固定 sleeps 夹 PAUSE，否则会被后续加载/过渡覆盖；
+  恢复后先 GET_STATUS，再单独做 PAUSE_TOGGLE。
+- 实测发现：先 PAUSE_TOGGLE→马上 LOAD_STATE→阻塞注入 `x`，截图与上一张**字节相同**
+  （`grdXjump.png` == `grdAlt.png`），说明上述链里游戏当时并未响应按键；
+  改成“当前已是加载好的画面→只 PAUSE_TOGGLE→阻塞注入”才拍到 `x=Jump`。
+  **以后做按键实验：先稳定在已加载状态，只做一次 PAUSE_TOGGLE + 注入，不再把 LOAD 塞进同一链。**
+- 之前把 `z` 当 `input_player1_b` 以为是 Jump，但 mame2003+ 的 Classic 布局是
+  RetroPad B→Button1、A→Button2。因此 z 的蓝爆/+10 实际是 Attack，x 的确认后入场动作是 Jump。
+  以上“小结论”已在本文件真实按键映射节更正。
+- 存档已被打乱过（TIME31 倒地、TIME38 ×0 等）；需要的话可重新从选角流程建立新
+  `grdians.state`。当前 PAUSED 在 TIME35/36 一带，状态由最新 LOAD/暂停决定。
+
+## Round 4：可复现连段
+
+- 新增 `probe/SequenceKeyProbe.java`（javac+d8，jar 放 `/data/local/tmp/seqkeyprobe.jar`）：
+  `SequenceKeyProbe <deviceId> <holdMs> <gapMs> <modifierCode|0> <code1,code2,...>`
+  可按固定毫秒间隔顺序按多个键，并可全程按住一个 modifier（如 RIGHT=22）。
+- 连段测试：从 `grdians.state` 恢复后执行
+  `SequenceKeyProbe 1 80 120 0 54,54,54,54`（z=Attack 连按 4 次，间隔120ms）。
+  结果 `grdComboA.png`：分数 **0000070**，屏幕 **03 HITS OVER / NEW RECORD**，
+  Zeldia 蓝色击打特效打中敌兵——单发 z 只有 +10/1 hit，连打 4 次产生 3-hit 连段。
+- 重复性：同流程再做一遍得到 `grdComboB.png`，与 A **SHA-256 完全相同**
+  (`3a01bb6903ed8a4244019f69f7b0178bd8fdae1238c5bc589ce6d4e59ae77bf5`)，
+  证明在该存档上该时序可精确复现。
+- 目前这是“原地连续按 Attack”的共通组合拳之一；资料里的
+  ↑/→/↓ + 连续A、前冲、移位跳、A+B（保险）、A+C（大保险）尚未逐个验证。
+- 下一步：验证空闲触发键（LB/RB→RetroPad L/R→MAME Button5/6，grdians 不理）
+  是否完全不影响游戏；然后实现配置驱动 profile / 触发并把连段接进 MacroRuntime。
+
+## Round 5：配置驱动 profile + 不占核心按键的触发（v0.2.0-m1f）
+
+### 代码改动（core/app）
+
+- 新 `core/MacroProfile.kt`：`MacroTrigger{R3,L3,R1,L1}`、`MacroAction(id,title,steps,mirrorHorizontal)`、
+  `MacroProfile(..., actions, triggerBindings)` + `actionFor(trigger)`。profile 不再是单 steps。
+- `Sf2Hadoken`：actions = `hadoken` (mirror false) / `hadoken_mirror` (mirror true)；
+  R3/R1→hadoken，L3/L1→hadoken_mirror（保持旧行为）。
+- 新 `GrdiansCombo`：id `mame:grdians`，coreAliases=`mame`，romPatterns=`grdians`，
+  action `attack_combo`：4×`MacroStep` 只按 RetroPad B（fps60：5 帧按/7 帧间隔 ≈83/117ms），
+  四个 trigger（含 R1/L1 = LB/RB）都绑定它。
+- 新 `MacroProfiles`：`find(game)` 列表匹配 + `requiredButtons(action)`（镜像后）。
+- `MacroRuntime`：`trigger(trigger: MacroTrigger...)` 按 UDP 游戏找 profile、按 trigger 找 action，
+  只解析该 action 需要的 RA config 键，compile(action.steps, profile.fps, action.mirrorHorizontal)；
+  旧 Boolean mirror 重载保留。`MacroAccessibilityService` 四个物理键分别传 MacroTrigger。
+  `MacroTestReceiver` 新增 `--es trigger R1`（旧 `--ez mirror` 仍可用）。
+- `MainActivity` 改为显示动态 profile 列表。
+- 测试：新增 `GrdiansProfileTest`（匹配/绑定/时间线; down offsets 0/200/400/600ms，
+  last=683.333ms，只按 B=54）与 `MacroProfilesTest`（按 game 选 profile、SF2 绑定、
+  requiredButtons/mirror）。`gradle :core:test :app:assembleDebug` BUILD SUCCESSFUL，
+  versionCode=6/versionName=`0.2.0-m1f`，root pm install 成功。
+- 重装后 Shizuku binder 曾掉（not running）；按 root 启动 UI 提示操作前先给 Magisk
+  uid10148 policy=2（allow）授权，然后 Shizuku “启动”成功（`shizuku_server` root）；
+  RetroMacro 自动 connected（UserService pid19487 uid0）。
+
+### 端到端验证（新 MacroRuntime，不是 app_process 探针）
+
+1. `--es trigger R1` 调试广播（force=true）；从 `grdians.state` LOAD 后：
+   - `debug-broadcast: execute profile=mame:grdians action=attack_combo mirror=false
+     events=8 keyMap=B=54 deviceId=1` → `timeline finished in 712ms`
+   - `grdRuntimeCombo2.png`：**04 HITS OVER / NEW RECORD，分数 0000190**（说明
+     `MacroScheduler` 的 5帧按/7帧间隔与直接序列探针一致能出 combo）。
+2. 虚拟 uinput 手柄 id=24，`echo l1 > vp_ctl`（KEYCODE_BUTTON_L1=102）：
+   - `trigger L1 ... keyCode=102 deviceId=24` → `L1: execute profile=mame:grdians
+     action=attack_combo ... events=8 keyMap=B=54` → `timeline finished in 696ms`
+   - `grdL1combo1.png`：**04 HITS OVER / 0000190**。
+   - R1/L1 在 onKeyEvent 中仍被消费（return true），RA 收不到；grdians 驱动只定义
+     IPT_BUTTON1..3，Button5/6（RetroPad L/R、LB/RB）闲置。所以对电精2来说，
+     **LB/RB 触发不占任何核心游戏按键**（操作仍可 A/B/C=z/x/a）。
+3. 下一步：做 SF2 回归验证（重构后仍要正向/镜像 Hadoken），更新 README 并提交/推送
+   到 GitHub/Gitee；之后再考虑给电精2增加第二个动作/更全 combo 或角色。
+
+## Round 6：配置驱动重构后的 SF2 回归
+
+- 启动 FBNeo `sf2.zip`（重装后 RA 重启内容，GET_STATUS `PLAYING fb_alpha,sf2`）。
+- **forward**：载入 left/fullHP 状态后 `--es trigger R3` →
+  `profile=fbneo:sf2 action=hadoken mirror=false events=6 keyMap=DOWN=20,RIGHT=22,Y=29`
+  → `timeline finished in 145ms`。`sf2_reg_fwd4.png` 清楚看到 Ryu 向右的蓝色波动拳
+  （`sf2_reg_fwd3.png` 是早一帧前摇）。
+- **mirror**：载入 right/fullHP 状态（Ryu 在 KEN 右侧朝左）后 `--es trigger L3` →
+  `profile=fbneo:sf2 action=hadoken_mirror mirror=true events=6 keyMap=DOWN=20,LEFT=21,Y=29`
+  → `timeline finished in 146ms`。`sf2_reg_mir2.png` 看到 Ryu 在右侧朝左出招、KEN 被击中。
+- 结论：从 `Sf2Hadoken.profile` 单 steps 重构到 `actions+triggerBindings`
+  之后，SF2 的正向/镜像动作与之前行为一致，回归通过。
+- 测试统计：core 共 **28** 个 JVM 测试通过（原 21 + GrdiansProfileTest 4 + MacroProfilesTest 3）。
+- README 已更新为双 profile 状态；本 recon 文档与 `docs/images/grdians-combo.png` 一起进入公开仓库。
