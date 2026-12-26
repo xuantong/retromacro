@@ -2,7 +2,7 @@
 
 Android 复古街机按键宏原型：通过 **AccessibilityService** 捕获手柄触发键，读取 RetroArch 的 UDP 状态与键盘配置，再经由 **Shizuku UserService** 注入带绝对时码的键盘事件。
 
-> 当前是 **M1 验证原型（v0.2.0-m1g）**：内置《街头霸王2》与《电精2》（Guardians / Denjin Makai II，`grdians.zip`）两个数据驱动 profile。profile 目前仍写在 Kotlin 代码中，还没有外部配置文件导入/编辑 UI，也不是通用脚本平台。
+> 当前是 **M1 验证原型（v0.2.0-m1h）**：内置《街头霸王2》与《电精2》（Guardians / Denjin Makai II，`grdians.zip`）两个数据驱动 profile。profile 目前仍写在 Kotlin 代码中，还没有外部配置文件导入/编辑 UI，也不是通用脚本平台。
 
 ![SF2 正向波动拳](docs/images/sf2-forward.png)
 ![SF2 反向波动拳](docs/images/sf2-mirror.png)
@@ -16,6 +16,7 @@ Android 复古街机按键宏原型：通过 **AccessibilityService** 捕获手�
 - **绝对偏移时间表**：一整个宏作为一次 Binder 调用交给 `UserService`，按微秒偏移注入键盘事件。
 - **可取消、可释放**：离开游戏、服务中断、输入设备移除都会触发取消；`TimelineExecutor.finally` 释放所有按下的键，避免卡键。
 - **可配置的物理触发键**：支持 R3/L3/R1/R2/L1/L2。GameSir X5 Lite 的四个肩键（LB/RB/LT/RT）是宏触发；m1g 的《电精2》默认宏为 RB=攻击连段、LB=通用必杀1、RT=通用必杀2、LT=保险。四个肩键都会被消费，不会同时触发 RA 的游戏动作/慢动作/快进；A/B/X/Y 面键正常透传。
+- **GameSir 方向 relay（m1h）**：RetroArch 1.22.2 没有把 GameSir 的 HAT/左摇杆轴转成方向；`AccessibilityService.onMotionEvent` 收到 `SOURCE_JOYSTICK`（0x1000010）的 HAT/轴后，经独立 AIDL `holdDirectionKey/releaseDirectionKey` 注入键盘方向键 down/up。离开 RA / cancel 时统一释放，避免卡键。
 - **极小的权限面**：AccessibilityService 只处理 window-state（判断前台包名）和 gamepad 按键；不读取屏幕内容。
 
 ## 已验证
@@ -31,12 +32,14 @@ Android 复古街机按键宏原型：通过 **AccessibilityService** 捕获手�
 - **《电精2》Attack×4 连段**：fps60、5 帧按/7 帧间隔（约 83/117ms）。直接序列探针同流程两次截图 SHA-256 完全一致（**03 HITS / 70**）；新的 `MacroRuntime → Shizuku UserService` 执行得到 **04 HITS OVER / NEW RECORD，0000190**（`grdRuntimeCombo2.png`）。m1f 时虚拟 uinput 手柄 L1 也曾触发它；**m1g 起 L1 改为通用必杀1**（见下）。
 - **实体 GameSir X5 Lite 复测《电精2》**：设备 `GameSir-X5 Lite`（id=26）。物理 **RB（keyCode=103）** → `trigger R1 ...` → `execute profile=mame:grdians action=attack_combo ... events=8 keyMap=B=54`（690/693/697ms）；`grdPhysRB_single_c.png` 拍到 **03 HITS OVER / NEW RECORD / 0000300**。物理 **LB（keyCode=102）** 同样成功（691/691/698ms）；`grdPhysLB_single_b.png` 拍到 **04 HITS OVER / NEW RECORD / 0001410**。RB/LB 仍被消费，不占核心 A/B/C。
 - **m1g 默认快捷宏（广播自动触发验证）**：`trigger L1` → `action=universal_special_lr`（Hold-A+←→；`grdSpecialLR_b.png` 有 Zeldia 螺旋旋击、分数 0000240）；`trigger R2` → `action=universal_special_du`（Hold-A+↓↑；`grdSpecialDU_b.png` 展翼升空、敌兵浮空，0000800）；`trigger L2` → `action=guard_attack_ab`（A+B；`grdGuardAB_a.png` 范围爆炸/耗能量，0000040）。R3 大保险 A+C、L3 前冲已定义、尚未单独真机验证。
-- **尚未解决 —— 实体 GameSir 方向**：十字键/摇杆左右在《电精2》中仍不能横移。`getevent` 确认 GameSir 发出 `ABS_HAT0X=1`；键盘 LEFT/RIGHT 注入能清楚横移（simultaneous 与 retropad 都验证）。已试过 `analog_dpad_mode=1/0`、`input_interface=simultaneous/retropad`、显式 `input_player1_*_btn="h0*"`、`sendevent` 合成 HAT，均未让角色横移。根因待查，不能宣称修复。详见 `docs/GRDIANS_RECON.md`。
+- **方向已修复（m1h，app 层 relay）**：RA 1.22.2 的 HAT/轴路径不把 GameSir 方向送进游戏（`getevent` 证明 GameSir 会发 `ABS_HAT0X`；键盘方向注入可走）。`AccessibilityService.onMotionEvent` 实测能收到 `source=0x1000010` 的 HAT 事件（hatx=1.0）。relay 已用**同名同 VID/PID 的虚拟 GameSir** 端到端验证：HAT 右→`held directions 0x0→0x8`，Zeldia 从 x≈430 移到≈650；HAT 左→`0x0→0x4`，她左移到≈350；左摇杆 ABS_X 右→`0x0→0x8` 同样右移。截图：`grdRelayHat_a/b.png`、`grdRelayHatLeft_a.png`、`grdRelayStick_a.png`。实体 GameSir 此次后段未重连，但物理 HAT 的 getevent 事件已测到，源码同一路径。
 
 详细过程、日志摘录与失败分析见 [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md)；《电精2》侦察/键位/连段证据见 [docs/GRDIANS_RECON.md](docs/GRDIANS_RECON.md)；8 角色与默认快捷宏见 [docs/GRDIANS_MOVES.md](docs/GRDIANS_MOVES.md)。
 
 ![实体 GameSir RB 触发《电精2》03 HITS](docs/images/grdians-physical-rb.png)
 ![实体 GameSir LB 触发《电精2》04 HITS](docs/images/grdians-physical-lb.png)
+![方向 relay：HAT 右，Zeldia 右移](docs/images/grdians-direction-relay-right.png)
+![方向 relay：HAT 左，Zeldia 左移](docs/images/grdians-direction-relay-left.png)
 
 ## 工作原理
 
@@ -86,7 +89,7 @@ RetroArch → FBNeo/SF2 或 MAME 2003-Plus/《电精2》
 # Windows: gradlew.bat :core:test :app:assembleDebug
 ```
 
-APK 输出：`app/build/outputs/apk/debug/app-debug.apk`（`0.2.0-m1g`，versionCode 7）。当前只有 debug 构建，使用仓库中的 debug keystore，**不要用于发布签名**。
+APK 输出：`app/build/outputs/apk/debug/app-debug.apk`（`0.2.0-m1h`，versionCode 8）。当前只有 debug 构建，使用仓库中的 debug keystore，**不要用于发布签名**。
 
 ## 运行前提
 
@@ -134,7 +137,8 @@ GameSir X5 Lite 的四个肩键（LB/RB/LT/RT）现在都是宏触发；本应�
 - profile 目前是内置 Kotlin 数据（`MacroProfiles.all` 里的 `Sf2Hadoken` / `GrdiansCombo`），没有外部 profile 编辑/导入 UI；`MacroScheduler` 是单段绝对偏移时间表。
 - 仅支持一次触发、单段执行；计划中的 `early_cancel`/`loop` 未实现。
 - 电精2 默认宏已测：攻击×4、通用必杀1、通用必杀2、保险 A+B；大保险 A+C 与前冲只定义未单独验证；方向宏（后撤/移位跳）已写进 profile 但没有触发绑定、未真机验证。
-- **未解决**：实体 GameSir 的十字键/摇杆左右在《电精2》中仍不能横移（键盘 LEFT/RIGHT 注入可以）。已排除/试过 analog_dpad_mode 1/0、retropad/simultaneous、显式 h0 绑定、sendevent HAT；仍需继续定位。此问题不影响上面的肩键宏。
+- 方向 relay 只在 `retroArchForeground` 时生效；它注入的 19/20/21/22 对应目前 RA config 的方向键绑定。若改 RA 的 `input_player1_{up,down,left,right}` 键盘绑定，relay 的代码需同步/改进为读配置。m1h 的方向验证用虚拟 GameSir（同名同 VID/PID），实体手柄后段断开未再复测。
+- GameSir 的 HAT/左摇杆不再由 RA 直接读（RA 1.22.2 上实际没生效）；relay 同时处理 HAT 与左摇杆轴（deadzone 0.5，Y 负=上）。A/B/X/Y 面键仍走 RA autoconfig。
 - 只在 Android 14 + OnePlus 8T + RetroArch 1.22.2 上实测（SF2=FBNeo；电精2=MAME 2003-Plus）；电精2 的 LB/RB 已用实体 GameSir X5 Lite（id=26）复测。不同厂商的悬浮窗/游戏助手可能影响前台 gate。
 - 实体手柄复测中每个“按一下”窗口日志出现约 3 次 R1/L1 trigger（间隔约 0.8–1.7s），用户称只按一次；尚未确认是手动多次还是手柄 turbo/重复上报，后续需排查。重叠触发由 busy 保护忽略（`R1 ignored: macro already running`），未造成破坏。
 - 当前没有预编译 APK release，也没有正式签名流程。
@@ -142,7 +146,7 @@ GameSir X5 Lite 的四个肩键（LB/RB/LT/RT）现在都是宏触发；本应�
 
 ## 下一步
 
-1. 继续定位实体 GameSir 方向问题（键盘方向已经有效；retropad/simultaneous、analog_dpad_mode、显式 h0 绑定、sendevent 合成都已试）。
+1. 下次实体 GameSir 连上时做一次自然游玩确认方向 relay；并验证多个方向/斜向（mask 1..15）与离开 RA 的释放（清除 held directions）。
 2. 为 R3/L3 的大保险、前冲以及未绑定的方向宏做真机验证；再补每个角色专属超必杀。
 3. 把内置 profile 外置成可导入的 JSON/文件配置与 UI，并增加更安全的时序校验。
 4. 之后再考虑更多游戏模板、release 构建与签名。

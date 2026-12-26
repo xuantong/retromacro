@@ -121,7 +121,8 @@ class MainActivity : Activity() {
             "已注册: " + MacroProfiles.all.joinToString(" | ") { it.title } + "\n" +
                 "按 UDP GET_STATUS(PLAYING) 的 core/rom 自动选择 profile。\n" +
                 "SF2: R3/R1→正向 Hadoken；L3/L1→镜像 Hadoken。\n" +
-                "电精2: 任一触发→Zeldia Attack×4 连段（已验证 3 HITS）。\n" +
+                "电精2: RB=攻击连段；LB=通用必杀1(攻击+←→)；RT=通用必杀2(攻击+↓↑)；LT=保险(A+B)；R3=大保险；L3=前冲。\n" +
+                "GameSir 方向由 onMotionEvent relay（HAT/左摇杆→键盘方向）。\n" +
                 "fps: " + MacroProfiles.all.joinToString { "${it.id}=${it.fps}" } + " · Single-shot only\n" +
                 "按键映射从 RA config 实际读取（缺失/nul 会拒绝触发）",
             14f

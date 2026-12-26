@@ -9,6 +9,7 @@ import android.os.Handler
 import android.os.Looper
 import android.view.InputDevice
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.accessibility.AccessibilityEvent
 import retromacro.core.MacroTrigger
 
@@ -21,6 +22,7 @@ import retromacro.core.MacroTrigger
  */
 class MacroAccessibilityService : AccessibilityService(), InputManager.InputDeviceListener {
     private var inputManager: InputManager? = null
+    private var directionMask = 0
 
     override fun onServiceConnected() {
         serviceInfo = serviceInfo.apply {
@@ -53,11 +55,11 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
             when (event.keyCode) {
                 KeyEvent.KEYCODE_BUTTON_THUMBR -> {
                     MacroRuntime.log("trigger R3 keyCode=${event.keyCode} deviceId=${event.deviceId}")
-                    MacroRuntime.trigger(MacroTrigger.R3, source = "R3")
+                    dispatchMacro(MacroTrigger.R3, "R3")
                 }
                 KeyEvent.KEYCODE_BUTTON_THUMBL -> {
                     MacroRuntime.log("trigger L3 mirror keyCode=${event.keyCode} deviceId=${event.deviceId}")
-                    MacroRuntime.trigger(MacroTrigger.L3, source = "L3")
+                    dispatchMacro(MacroTrigger.L3, "L3")
                 }
                 // GameSir X5 Lite has no clickable sticks (no R3/L3). Its LB/RB
                 // produce KEYCODE_BUTTON_L1/R1; use them as the physical
@@ -65,25 +67,60 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
                 // so these are not gameplay buttons for this setup.
                 KeyEvent.KEYCODE_BUTTON_R1 -> {
                     MacroRuntime.log("trigger R1 (X5 Lite forward) keyCode=${event.keyCode} deviceId=${event.deviceId}")
-                    MacroRuntime.trigger(MacroTrigger.R1, source = "R1")
+                    dispatchMacro(MacroTrigger.R1, "R1")
                 }
                 KeyEvent.KEYCODE_BUTTON_L1 -> {
                     MacroRuntime.log("trigger L1 (X5 Lite mirror) keyCode=${event.keyCode} deviceId=${event.deviceId}")
-                    MacroRuntime.trigger(MacroTrigger.L1, source = "L1")
+                    dispatchMacro(MacroTrigger.L1, "L1")
                 }
                 KeyEvent.KEYCODE_BUTTON_R2 -> {
                     MacroRuntime.log("trigger R2 (X5 Lite universal special 2) keyCode=${event.keyCode} deviceId=${event.deviceId}")
-                    MacroRuntime.trigger(MacroTrigger.R2, source = "R2")
+                    dispatchMacro(MacroTrigger.R2, "R2")
                 }
                 KeyEvent.KEYCODE_BUTTON_L2 -> {
                     MacroRuntime.log("trigger L2 (X5 Lite guard A+B) keyCode=${event.keyCode} deviceId=${event.deviceId}")
-                    MacroRuntime.trigger(MacroTrigger.L2, source = "L2")
+                    dispatchMacro(MacroTrigger.L2, "L2")
                 }
                 else -> MacroRuntime.log("gamepad DOWN keyCode=${event.keyCode} deviceId=${event.deviceId} " +
                         "source=0x${Integer.toHexString(event.source)}")
             }
         }
         return shoulderTrigger
+    }
+
+    private fun dispatchMacro(trigger: MacroTrigger, source: String) {
+        // Release relay-held directions before a macro timeline uses direction
+        // keys itself; a held HAT/stick can otherwise fight the macro timeline.
+        directionMask = 0
+        MacroRuntime.updateDirectionMask(0)
+        MacroRuntime.trigger(trigger, source = source)
+    }
+
+    /**
+     * RetroArch 1.22.2's Android driver did not act on GameSir X5 Lite
+     * ABS_HAT0X/Y or left-stick axes in our tests, but AccessibilityService
+     * does receive those MotionEvents (source 0x1000010, SOURCE_JOYSTICK).
+     * Relay HAT and left-stick directions as keyboard arrow down/up events.
+     * mask bits: 0=up, 1=down, 2=left, 3=right.
+     */
+    override fun onMotionEvent(event: MotionEvent) {
+        val source = event.source
+        if ((source and (InputDevice.SOURCE_GAMEPAD or InputDevice.SOURCE_JOYSTICK)) != 0) {
+            val hatx = event.getAxisValue(MotionEvent.AXIS_HAT_X)
+            val haty = event.getAxisValue(MotionEvent.AXIS_HAT_Y)
+            val sx = event.getAxisValue(MotionEvent.AXIS_X)
+            val sy = event.getAxisValue(MotionEvent.AXIS_Y)
+            var mask = 0
+            if (hatx <= -0.5f || sx <= -0.5f) mask = mask or 4
+            if (hatx >= 0.5f || sx >= 0.5f) mask = mask or 8
+            if (haty <= -0.5f || sy <= -0.5f) mask = mask or 1
+            if (haty >= 0.5f || sy >= 0.5f) mask = mask or 2
+            if (mask != directionMask) {
+                directionMask = mask
+                MacroRuntime.updateDirectionMask(mask)
+            }
+        }
+        super.onMotionEvent(event)
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
@@ -97,6 +134,7 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
             if (pkg in IGNORED_OVERLAY_PACKAGES) return
             if (pkg != MacroRuntime.lastForegroundPackage) {
                 MacroRuntime.onForegroundPackage(pkg)
+                directionMask = 0
                 MacroRuntime.log("WINDOW $pkg")
             }
         }

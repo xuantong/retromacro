@@ -1,6 +1,8 @@
 package retromacro.app
 
+import android.os.SystemClock
 import android.util.Log
+import android.view.KeyEvent
 import java.io.File
 import kotlin.system.exitProcess
 
@@ -10,6 +12,9 @@ import kotlin.system.exitProcess
  */
 class UserService : IUserService.Stub() {
     private val executor = TimelineExecutor { event -> InputInjector.inject(event) }
+    private data class HeldDirection(val downTime: Long, val source: Int, val deviceId: Int)
+    private val directionLock = Any()
+    private val heldDirections = mutableMapOf<Int, HeldDirection>()
 
     override fun execute(
         offsetsNanos: LongArray,
@@ -32,11 +37,13 @@ class UserService : IUserService.Stub() {
     override fun cancel() {
         Log.i(TAG, "cancel requested")
         executor.cancelAndRelease()
+        releaseAllDirectionKeys()
     }
 
     override fun getInfo(): String =
         "pid=${android.os.Process.myPid()} uid=${android.os.Process.myUid()} " +
             "running=${executor.isRunning()} failures=${executor.lastFailureCount} " +
+            "directions=${synchronized(directionLock) { heldDirections.size }} " +
             InputInjector.describe()
 
     override fun readText(path: String): String {
@@ -46,9 +53,47 @@ class UserService : IUserService.Stub() {
         return file.readText()
     }
 
+    override fun holdDirectionKey(keyCode: Int, source: Int, deviceId: Int) {
+        synchronized(directionLock) {
+            if (heldDirections.containsKey(keyCode)) return
+            val now = SystemClock.uptimeMillis()
+            val down = KeyEvent(now, now, KeyEvent.ACTION_DOWN, keyCode,
+                    0, 0, deviceId, 0, 0, source)
+            val ok = runCatching { InputInjector.inject(down) }.getOrDefault(false)
+            if (ok) heldDirections[keyCode] = HeldDirection(now, source, deviceId)
+            Log.i(TAG, "holdDirection key=$keyCode ok=$ok held=${heldDirections.size}")
+        }
+    }
+
+    override fun releaseDirectionKey(keyCode: Int) {
+        synchronized(directionLock) {
+            val held = heldDirections.remove(keyCode) ?: return
+            val now = SystemClock.uptimeMillis()
+            val up = KeyEvent(held.downTime, now, KeyEvent.ACTION_UP, keyCode,
+                    0, 0, held.deviceId, 0, 0, held.source)
+            runCatching { InputInjector.inject(up) }
+            Log.i(TAG, "releaseDirection key=$keyCode held=${heldDirections.size}")
+        }
+    }
+
+    override fun releaseAllDirectionKeys() {
+        synchronized(directionLock) {
+            if (heldDirections.isEmpty()) return
+            val now = SystemClock.uptimeMillis()
+            for ((keyCode, held) in heldDirections.entries.toList()) {
+                val up = KeyEvent(held.downTime, now, KeyEvent.ACTION_UP, keyCode,
+                        0, 0, held.deviceId, 0, 0, held.source)
+                runCatching { InputInjector.inject(up) }
+            }
+            Log.i(TAG, "releaseAllDirections count=${heldDirections.size}")
+            heldDirections.clear()
+        }
+    }
+
     override fun destroy() {
         Log.i(TAG, "destroy")
         executor.cancelAndRelease()
+        releaseAllDirectionKeys()
         exitProcess(0)
     }
 

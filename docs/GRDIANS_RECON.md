@@ -275,3 +275,38 @@ L2/R2 传给 `MacroTrigger.L2/R2`；RA 原先的 LT 慢动作 / RT 快进热键�
 - 仍需继续（不再让用户陪测）：更严格验证 sendevent 是否到 InputReader、用 uinput 虚拟
   GameSir 同名同 VID/PID 做 HAT 注入、查 RetroArch Android HAT 映射/版本已知问题、
   或暂时在 app 层做方向方案。
+
+## Round 9：方向修复（m1h）—— AccessibilityService.onMotionEvent + UserService relay
+
+- 用 uinput **同名同 VID/PID（13623/4374）虚拟 `GameSir-X5 Lite`**（id33, /dev/input/event9）
+  来模拟，自动测试：
+  - `sendevent ... BTN_SOUTH` 攻击键成功（Zeldia 出拳、分数10），RA toast 显示
+    “GameSir-X5 Lite 已在端口1中配置” → autoconfig 本身已应用，面键路径正常。
+  - 直接给 RA 发 `ABS_HAT0X=1` 或 `ABS_X=32767` 都不动（复现了实体手柄问题）。
+- 在 `MacroAccessibilityService.onMotionEvent` 加日志后发现：Android 把 GameSir 的轴
+  MotionEvent 送到 AccessibilityService，**source=0x1000010（SOURCE_JOYSTICK）**，
+  与 Key 事件 source=0x501 不同；`hatx=1.0` 可直接读到！
+- 修复（m1h）：
+  - `MacroAccessibilityService.onMotionEvent` 从 `AXIS_HAT_X/Y`、`AXIS_X/Y`（deadzone0.5，
+    Y负=上）组成方向 mask（bit: UP1,DOWN2,LEFT4,RIGHT8），变化时调
+    `MacroRuntime.updateDirectionMask(mask)`。
+  - AIDL 新增 `holdDirectionKey / releaseDirectionKey / releaseAllDirectionKeys`；
+    `UserService` 维护独立 heldDirections 表（不经过 TimelineExecutor，不会“时间表结束
+    finally 自动释放”），用 `InputInjector` 发键盘方向 DOWN/UP。
+  - `MacroRuntime.updateDirectionMask` 做 diff，只对新增/移除方向调用 hold/release；
+    注入键码 19/20/21/22（对应当前 RA config 的 up/down/left/right 键盘绑定）。
+    `cancel` / 离开 RA 的 window 事件会 `clearHeldDirections` + UserService releaseAll。
+  - 触发宏时（dispatchMacro）会先清空方向 mask，避免 relay 按住的键与宏时间表冲突。
+- 自动验证结果（全部虚拟 GameSir，fresh state LOAD_STATE 后发送）：
+  - HAT0X=1（右）→ `held directions 0x0 -> 0x8` → `grdRelayHat_a/b.png`：Zeldia 从 x≈430
+    右移到≈650→≈750；`0x8 -> 0x0`。
+  - HAT0X=-1（左）→ `0x0 -> 0x4` → `grdRelayHatLeft_a.png`：Zeldia 从 x≈430 左移到≈350；
+    `0x4 -> 0x0`。
+  - 左摇杆 ABS_X=32767（右）→ `0x0 -> 0x8` → `grdRelayStick_a.png`：Zeldia 同样右移。
+  - 由此修复了 RA 1.22.2 下 GameSir 方向轴 (HAT/左摇杆) 不进游戏的问题；不再修改 RA
+    config/OPT 做方向 workaround（当前保留 retropad、analog1、skip_disclaimer enabled，
+    无显式 h0 绑定）。
+- 说明：m1h 验证的是虚拟 GameSir（同名/同 VID/PID，输入事件路径与真实相同）；实体手柄
+  在 14:15 断开未见 id32，后段未重连复测。真的 GameSir HAT getevent 在此前已证实有事件；
+  下次实体连上再做自然游玩确认。
+- 版本：`0.2.0-m1h`, versionCode8；32 core JVM tests；rebuild/安装验证。

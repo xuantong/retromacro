@@ -54,7 +54,10 @@ profile 还定义了 `dash_back`（←←）、`jump_shift_forward`（→+B）�
   `MacroRuntime → Shizuku UserService` 的调试广播触发，截图见
   `device-assets/phone/grdians_recon/grdSpecialLR_b.png`、`grdSpecialDU_b.png`、`grdGuardAB_a.png`。
 - **只定义未单独真机验证**：大保险 A+C、前冲、后撤、移位跳；以及其余 7 名角色的通用必杀。
-- **尚未解决**：实体 GameSir 的十字键/摇杆左右在《电精2》中仍不能横移；键盘 LEFT/RIGHT
-  注入可正常横移。详见 `docs/GRDIANS_RECON.md` 的方向排查小节。此问题不影响上面的肩键宏。
+- **方向已修复（m1h）**：RA 1.22.2 没有把 GameSir 的 HAT/左摇杆轴送进游戏；m1h 在
+  `AccessibilityService.onMotionEvent` 收到 HAT/轴后，经 UserService 独立 held-key 路径
+  注入键盘方向 down/up。已用同名同 VID/PID 的虚拟 GameSir 验证 HAT 右/左、左摇杆右均能使
+  Zeldia 横移；HAT 右→`held directions 0→8`，HAT 左→`0→4`。详见
+  `docs/GRDIANS_RECON.md` 的方向排查小节。
 
 > 本文只整理输入法/默认宏，不包含任何 ROM、核心或游戏数据。

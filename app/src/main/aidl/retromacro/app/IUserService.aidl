@@ -15,4 +15,10 @@ interface IUserService {
     // MANAGE_EXTERNAL_STORAGE; the shell-UID UserService can, so it reads the
     // real RetroArch config for us.
     String readText(in String path) = 4;
+
+    // Independent held direction keys for the GameSir HAT/axis relay. Unlike
+    // execute(), these stay down until released (no timeline finally-release).
+    void holdDirectionKey(int keyCode, int source, int deviceId) = 5;
+    void releaseDirectionKey(int keyCode) = 6;
+    void releaseAllDirectionKeys() = 7;
 }
