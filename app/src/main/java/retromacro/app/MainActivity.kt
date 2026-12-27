@@ -1,6 +1,8 @@
 package retromacro.app
 
 import android.app.Activity
+import android.app.AlertDialog
+import retromacro.core.ArcadePack
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -119,7 +121,23 @@ class MainActivity : Activity() {
             }
         })
 
-        root.addView(section("3. 内置宏 profile"))
+        root.addView(section("3. 游戏与按键"))
+        root.addView(button("热门街机 · 修改或分享四肩键") {
+            AlertDialog.Builder(this).setTitle("选择游戏编辑 · 运行时自动识别")
+                .setItems(ArcadePack.games.map { it.title }.toTypedArray()) { _, i ->
+                    editLayout(MacroRuntime.arcadeLayout(ArcadePack.games[i]))
+                }.show()
+        })
+        root.addView(button("粘贴分享码") {
+            val input = EditText(this).apply { hint = "RM1/…"; setSingleLine() }
+            AlertDialog.Builder(this).setTitle("导入四肩键").setView(input)
+                .setPositiveButton("预览") { _, _ ->
+                    val layout = ArcadePack.parse(input.text.toString())
+                    if (layout == null) toast("分享码不完整，或包含不支持的游戏或动作")
+                    else editLayout(layout)
+                }.setNegativeButton("取消", null).show()
+        })
+        root.addView(label("恐龙快打 · 名将 · 惩罚者 · 快打旋风 · 三国志Ⅱ · 圆桌骑士\n默认 RB 连打、LT 解围（可能耗血）。LB 和 RT 依游戏而定。", 14f))
         val facingButton = button("朝向模式：${MacroRuntime.facingMode()}（点击切换）") { }
         facingButton.setOnClickListener {
             val modes = MacroRuntime.FacingMode.entries
@@ -157,7 +175,7 @@ class MainActivity : Activity() {
             isChecked = MacroRuntime.recoveryEnabled()
             setOnCheckedChangeListener { _, enabled -> MacroRuntime.setRecovery(enabled) }
         })
-        root.addView(label("FOLLOW_INPUT 按最近横向输入推测朝向，水平必杀在一次按住攻击内尝试两个方向。LEFT / RIGHT 固定朝向。", 13f))
+        root.addView(label("FOLLOW_INPUT 按最近横向输入推测朝向，电精2 水平必杀尝试两个方向。LEFT / RIGHT 固定朝向。", 13f))
         root.addView(label(
             "已注册: " + MacroProfiles.all.joinToString(" | ") { it.title } + "\n" +
                 "按 UDP GET_STATUS(PLAYING) 的 core/rom 自动选择 profile。\n" +
@@ -205,6 +223,49 @@ class MainActivity : Activity() {
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+
+    private fun editLayout(initial: ArcadePack.Layout) {
+        val game = initial.game
+        val draft = initial.keys.toMutableMap()
+        val panel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(18), dp(6), dp(18), dp(6))
+        }
+        panel.addView(label("MAME 2003-Plus · ${game.romPatterns.single()}.zip · 试用配置\n点肩键换招。保存仅修改本游戏。", 14f))
+        val bindings = ArcadePack.shoulders.map { (key, name) ->
+            val row = button("") {}
+            fun refresh() { row.text = "$name · " + game.action(draft.getValue(key))!!.title }
+            row.setOnClickListener {
+                AlertDialog.Builder(this).setTitle("${game.title} · $name")
+                    .setItems(game.actions.map { it.title }.toTypedArray()) { _, i ->
+                        draft[key] = game.actions[i].id
+                        refresh()
+                    }.show()
+            }
+            panel.addView(row)
+            refresh()
+            ::refresh
+        }
+        panel.addView(button("恢复默认按键") {
+            draft.putAll(game.triggerBindings)
+            bindings.forEach { it() }
+        })
+        AlertDialog.Builder(this).setTitle(game.title)
+            .setView(ScrollView(this).apply { addView(panel) })
+            .setNeutralButton("复制分享码", null)
+            .setNegativeButton("取消", null)
+            .setPositiveButton("保存") { _, _ ->
+                MacroRuntime.saveLayout(ArcadePack.Layout(game, draft.toMap()))
+                toast("已保存${game.title}按键")
+            }.show().apply {
+                getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+                    val code = ArcadePack.Layout(game, draft.toMap()).code
+                    getSystemService(android.content.ClipboardManager::class.java)
+                        .setPrimaryClip(android.content.ClipData.newPlainText(game.title, code))
+                    toast("已复制当前布局的分享码")
+                }
+            }
+    }
 
     private fun label(text: String, size: Float): TextView = TextView(this).apply {
         this.text = text

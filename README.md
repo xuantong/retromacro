@@ -2,7 +2,22 @@
 
 Android 复古街机按键宏原型：通过 **AccessibilityService** 捕获手柄触发键，读取 RetroArch 的 UDP 状态与键盘配置，再经由 **Shizuku UserService** 注入带绝对时码的键盘事件。
 
-> 当前是 **M1 诊断开发版（v0.2.7-m1q）**：用户实测的连续施放、朝向与映射不足问题尚未完成游戏级验收。内置 SF2 和《电精2》两个 profile，仍为 Kotlin 数据，支持在手机上按角色改绑，尚无外部配置导入。
+**v0.3.0 · 热门街机四肩键试用版**，新增六款横版过关游戏，保留《电精2》和 SF2。适配 RetroArch + MAME 2003-Plus 的 Classic Gamepad 布局。新游戏尚待逐招实机验证。
+
+打开「热门街机 · 修改或分享四肩键」选游戏、换招、保存。启动游戏后自动匹配。默认 **RB 连打，LT 双键解围（可能耗血）**，下表的 LB 和 RT 各有不同。复制任意一条完整分享码，发给同样安装了 0.3.0 的朋友，在「粘贴分享码」中预览并保存。
+
+| 游戏 | LB | RT | 默认分享码 |
+|---|---|---|---|
+| 恐龙快打 | 下上必杀 | 冲刺攻击 | `RM1/dino/rise/combo/escape/rush` |
+| 名将 | 冲刺跳攻 | 冲刺攻击 | `RM1/captcomm/cannon/combo/escape/rush` |
+| 惩罚者 | 下上必杀 | 前跳攻击 | `RM1/punisher/rise/combo/escape/fly` |
+| 快打旋风 | 空中下击 | 前跳攻击 | `RM1/ffight/drop/combo/escape/fly` |
+| 三国志Ⅱ · 赤壁之战 | 下上必杀 | 前跳攻击 | `RM1/wof/rise/combo/escape/fly` |
+| 圆桌骑士 | 重斩 | 格挡 | `RM1/knights/heavy/combo/escape/block` |
+
+《惩罚者》想改成 RT 跳投手雷，可用 `RM1/punisher/rise/combo/escape/bomb`。每次成功投掷会消耗手雷。详见[适配说明与出招参考](docs/ARCADE_PACK.md)。
+
+### 早期版本验收
 
 **m1q** 在 36 组存档双发中有 32 组能看到两段动作。修复胧天明自动模式反向估计时不出鞭的问题。在开场档对照中，分段输入后能看到鞭子两次伸出。新增连续截图、能量条读取及单发对照。详见[游戏画面验收](docs/GUARDIANS_MOTION.md)。其他场景仍需复测。
 
@@ -19,7 +34,7 @@ m1j 新增逐事件输入报告、晚点中止、有界重触发和相对朝向�
 ## 特性
 
 - **只对正确的前台游戏生效**：RetroArch 前台、`GET_STATUS` 返回 PLAYING、游戏 profile 匹配三者缺一不可。
-- **配置驱动的 profile**：`MacroProfile` 含多个 `MacroAction` 与 `triggerBindings`；按 UDP `GET_STATUS` 的 core/rom 选游戏，再按物理触发选 action。已有 `fbneo:sf2` 与 `mame:grdians`。
+- **配置驱动的 profile**：`MacroProfile` 含多个 `MacroAction` 与 `triggerBindings`；按 UDP `GET_STATUS` 的 core/rom 选游戏，再按物理触发选 action。已注册 8 个游戏配置。
 - **不写死键位**：从 RetroArch 的实际 `input_player1_*` 配置解析每个 action 所需的 RetroPad 键（SF2 用 `DOWN/LEFT/RIGHT/Y`；电精2 根据动作使用方向和 `B/A/Y`）；缺失或 `nul` 会拒绝触发。
 - **绝对偏移时间表**：一整个宏作为一次 Binder 调用交给 `UserService`，按微秒偏移注入键盘事件。
 - **可取消、可释放**：离开游戏、服务中断、输入设备移除都会触发取消；`TimelineExecutor.finally` 释放所有按下的键，避免卡键。
@@ -97,7 +112,7 @@ RetroArch → FBNeo/SF2 或 MAME 2003-Plus/《电精2》
 # Windows: gradlew.bat :core:test :app:assembleDebug
 ```
 
-APK 输出：`app/build/outputs/apk/debug/app-debug.apk`（`0.2.7-m1q`，versionCode 18）。使用仓库中的 debug keystore，**不要用于发布签名**。`:app:assembleRelease` 可构建未签名 release APK；正式发布签名尚未配置。
+APK 输出：`app/build/outputs/apk/debug/app-debug.apk`（`0.3.0`，versionCode 19）。使用仓库中的 debug keystore，**不要用于发布签名**。`:app:assembleRelease` 可构建未签名 release APK；正式发布签名尚未配置。
 
 ## 运行前提
 

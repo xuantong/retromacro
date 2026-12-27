@@ -5,6 +5,8 @@ import android.app.KeyguardManager
 import android.os.SystemClock
 import android.view.InputDevice
 import android.view.KeyEvent
+import retromacro.core.ArcadePack
+import retromacro.core.MacroProfile
 import retromacro.core.GameContext
 import retromacro.core.KeyAction
 import retromacro.core.MacroProfiles
@@ -55,6 +57,14 @@ object MacroRuntime {
     @Volatile private var injecting = false
 
     private val settings get() = appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    fun arcadeLayout(game: MacroProfile): ArcadePack.Layout =
+        ArcadePack.parse(settings.getString("layout.${game.id}", null).orEmpty())
+            ?.takeIf { it.game == game } ?: ArcadePack.Layout(game)
+
+    fun saveLayout(layout: ArcadePack.Layout) {
+        settings.edit().putString("layout.${layout.game.id}", layout.code).apply()
+    }
+
     fun guardian(): Guardian = Guardian.entries.firstOrNull { it.name == settings.getString("guardian", null) }
         ?: Guardian.ZELDIA
 
@@ -371,6 +381,7 @@ object MacroRuntime {
             }
             val guardianGame = profile.id == GrdiansCombo.ID
             val base = if (guardianGame) GuardianMoves.actions(request.hero).firstOrNull { it.id == request.move }
+                else if (profile in ArcadePack.games) arcadeLayout(profile).keys[trigger]?.let { profile.action(it) }
                 else profile.actionFor(trigger)
             val action = if (guardianGame && request.follow && base != null) GuardianMoves.adaptive(base, request.hero) else base
             if (action == null) {

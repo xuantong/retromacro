@@ -2,7 +2,7 @@ package retromacro.core
 
 /** The built-in game profiles and the small amount of shared lookup logic. */
 object MacroProfiles {
-    val all: List<MacroProfile> = listOf(Sf2Hadoken.profile, GrdiansCombo.profile)
+    val all: List<MacroProfile> = listOf(Sf2Hadoken.profile, GrdiansCombo.profile) + ArcadePack.games
 
     fun find(game: GameContext): MacroProfile? = all.firstOrNull { it.matches(game) }
 
