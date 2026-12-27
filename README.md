@@ -12,40 +12,40 @@
 
 ## 先试一局
 
-**当前为 0.3.1 源码试用版，尚未发布正式签名 APK。** 有开发环境可按[构建说明](docs/BUILD.md)生成测试包。已有测试包的玩家从下面开始。
+**当前为 0.3.2 源码试用版，尚未发布正式签名 APK。** 有开发环境可按[构建说明](docs/BUILD.md)生成测试包。已有测试包的玩家从下面开始。
 
 1. 安装 [RetroArch Android 64 位版](https://www.retroarch.com/?page=platforms)，选 MAME 2003-Plus 核心，打开网络命令，端口保留 55355。
 2. 按 [Shizuku 启动指南](https://shizuku.rikka.app/zh-hans/guide/setup/)启动服务。Android 11 及以上可用无线调试，无需 Root。
 3. 打开 RetroMacro，跟随首页提示连接 Shizuku、启用「RetroMacro 手柄宏」。程序自动读取键位。
-4. 用自己的游戏文件加载《恐龙快打》原版 `dino.zip`，进入可操作画面后轻按 **RB** 试连打。切到其他支持的游戏，无需手动切换配置。
+4. 用自己的游戏文件加载《恐龙快打》原版 `dino.zip`，进入可操作画面后轻按 **RB** 试下上必杀，按 **LB** 试四连打。切到其他支持的游戏，无需手动切换配置。
 
 首次使用遇到问题？查看[安装检查表](docs/INSTALL.md)。方向转发需要 Android 14 及以上。游戏中的动作、命中和连段取决于角色、时机与距离。
 
 ## 选游戏，抄一条分享码
 
-下面六款默认 **RB 连打、LT 双键解围**。解围可能耗血。LB 和 RT 留给每款游戏的特色动作，四键都可改绑。六款配置已做输入序列测试，游戏内效果仍需逐招验证。
+左手掌方向，右手放招。**RB、RT** 优先放需要快速换向或衔接的招式。六款游戏统一用 **LB** 连按四次攻击，**LT** 同按攻击和跳跃解围，可能耗血。四键都可改绑。六款配置已做输入序列测试，游戏内效果仍需逐招验证。
 
-| 游戏 | LB | RT | 默认分享码 |
+| 游戏 | RB | RT | 默认分享码 |
 |---|---|---|---|
-| 恐龙快打 | 下上必杀 | 冲刺攻击 | `RM1/dino/rise/combo/escape/rush` |
-| 名将 | 冲刺跳攻 | 冲刺攻击 | `RM1/captcomm/cannon/combo/escape/rush` |
-| 惩罚者 | 下上必杀 | 前跳攻击 | `RM1/punisher/rise/combo/escape/fly` |
-| 快打旋风 | 空中下击 | 前跳攻击 | `RM1/ffight/drop/combo/escape/fly` |
-| 三国志Ⅱ · 赤壁之战 | 下上必杀 | 前跳攻击 | `RM1/wof/rise/combo/escape/fly` |
-| 圆桌骑士 | 重斩 | 格挡 | `RM1/knights/heavy/combo/escape/block` |
+| 恐龙快打 | 下上必杀 | 冲刺攻击 | `RM1/dino/combo/rise/escape/rush` |
+| 名将 | 冲刺跳攻（队长喷火） | 冲刺攻击 | `RM1/captcomm/combo/cannon/escape/rush` |
+| 惩罚者 | 下上必杀 | 三拳接反摔 | `RM1/punisher/combo/rise/escape/backthrow` |
+| 快打旋风 | 两拳接上摔 | 空中下击（角色限定） | `RM1/ffight/combo/throwup/escape/drop` |
+| 三国志Ⅱ · 赤壁之战 | 下上必杀 | 冲撞接下上杀（赵云、黄忠） | `RM1/wof/combo/rise/escape/tacklerise` |
+| 圆桌骑士 | 重斩 | 格挡 | `RM1/knights/combo/heavy/escape/block` |
 
-例如，把《惩罚者》的 RT 换成跳投手雷，复制下面这行分享码。
+**想在《赤壁之战》自己把握出招时机？** 复制下面这行，RT 单独出下杀（↓＋跳冲撞），RB 出下上杀（↓、↑＋攻）。[查看马战、抓人和赵云空擒配置](docs/ARCADE_PACK.md)
 
 ```text
-RM1/punisher/rise/combo/escape/bomb
+RM1/wof/combo/rise/escape/tackle
 ```
 
-在 **粘贴分享码 → 预览 → 保存** 确认游戏和按键。手雷会消耗库存。也可以进入「热门街机 · 修改或分享四肩键」，换招后点「复制分享码」。短码只引用内置动作，保存仅修改这款游戏。
+在 **粘贴分享码 → 预览 → 保存** 确认游戏和按键。升级会保留已保存的布局。想用新版按键，请在对应游戏点「恢复默认按键」再保存。也可以进入「热门街机 · 修改或分享四肩键」，换招后点「复制分享码」。短码只引用内置动作，保存仅修改这款游戏。
 
 ## 还有两款实测游戏
 
-- **《电精2》** 支持八名角色独立改键。默认 LB 水平必杀、RT 垂直必杀、RB 连打、LT 保险。在同一台手机上，36 组双发有 32 组看清两段动作。[查看实测结果和未通过项](docs/GUARDIANS_MOTION.md)
-- **《街头霸王Ⅱ》** 用 FBNeo 加载 `sf2.zip`。RB 发右向波动拳，LB 发左向波动拳。此配置用于方向测试，可能占用原来的格斗按键。[查看按键记录](docs/PROJECT_NOTES.md)
+- **《电精2》** 支持八名角色独立改键。默认 RB 水平必杀、RT 垂直必杀、LB 连打、LT 保险。在同一台手机上，36 组双发有 32 组看清两段动作。[查看实测结果和未通过项](docs/GUARDIANS_MOTION.md)
+- **《街头霸王Ⅱ》** 用 FBNeo 加载 `sf2.zip`。RB 发右向波动拳，RT 发左向波动拳（兼容 LB）。此配置用于方向测试，可能占用原来的格斗按键。[查看按键记录](docs/PROJECT_NOTES.md)
 
 ## 帮下一位玩家少试几次
 

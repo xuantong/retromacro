@@ -37,7 +37,8 @@ object Sf2Hadoken {
             MacroTrigger.R3 to "hadoken",
             MacroTrigger.R1 to "hadoken",
             MacroTrigger.L3 to "hadoken_mirror",
-            MacroTrigger.L1 to "hadoken_mirror"
+            MacroTrigger.L1 to "hadoken_mirror",
+            MacroTrigger.R2 to "hadoken_mirror"
         )
     )
 }

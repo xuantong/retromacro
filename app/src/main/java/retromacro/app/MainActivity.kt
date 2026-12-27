@@ -133,7 +133,7 @@ class MainActivity : Activity() {
                     else editLayout(layout)
                 }.setNegativeButton("取消", null).show()
         })
-        root.addView(label("恐龙快打 · 名将 · 惩罚者 · 快打旋风 · 三国志Ⅱ · 圆桌骑士\n默认 RB 连打、LT 解围（可能耗血）。LB 和 RT 依游戏而定。", 14f))
+        root.addView(label("恐龙快打 · 名将 · 惩罚者 · 快打旋风 · 三国志Ⅱ · 圆桌骑士\nRB / RT 主招式 · LB 连打 · LT 攻+跳解围（可能耗血）", 14f))
         val facingButton = button("朝向模式：${MacroRuntime.facingMode()}（点击切换）") { }
         facingButton.setOnClickListener {
             val modes = MacroRuntime.FacingMode.entries
@@ -152,8 +152,8 @@ class MainActivity : Activity() {
         })
         val hero = MacroRuntime.guardian()
         val moves = GuardianMoves.actions(hero)
-        for ((trigger, name) in listOf(MacroTrigger.L1 to "LB", MacroTrigger.R1 to "RB",
-                MacroTrigger.L2 to "LT", MacroTrigger.R2 to "RT", MacroTrigger.L3 to "L3", MacroTrigger.R3 to "R3")) {
+        for ((trigger, name) in listOf(MacroTrigger.R1 to "RB", MacroTrigger.R2 to "RT",
+                MacroTrigger.L1 to "LB", MacroTrigger.L2 to "LT", MacroTrigger.L3 to "L3", MacroTrigger.R3 to "R3")) {
             val selected = moves.firstOrNull { it.id == MacroRuntime.guardianBinding(hero, trigger) }
             val binding = button("$name · ${selected?.title ?: "未绑定"}") {}
             binding.setOnClickListener {
@@ -175,8 +175,8 @@ class MainActivity : Activity() {
         advanced.addView(label(
             "已注册: " + MacroProfiles.all.joinToString(" | ") { it.title } + "\n" +
                 "按 UDP GET_STATUS(PLAYING) 的 core/rom 自动选择 profile。\n" +
-                "SF2: R3/R1→正向 Hadoken；L3/L1→镜像 Hadoken。\n" +
-                "电精2 默认: RB=攻击连段；LB=必杀1(攻击+后→前)；RT=必杀2(攻击+↓↑)；LT=保险(A+B)；R3=大保险；L3=前冲。\n" +
+                "SF2: R3/R1→正向 Hadoken；L3/L1/R2→镜像 Hadoken。\n" +
+                "电精2 默认: LB=攻击连段；RB=必杀1(攻击+后→前)；RT=必杀2(攻击+↓↑)；LT=保险(A+B)；R3=大保险；L3=前冲。\n" +
                 "GameSir 方向由 onMotionEvent relay（HAT/左摇杆→键盘方向）。\n" +
                 "fps: " + MacroProfiles.all.joinToString { "${it.id}=${it.fps}" } + " · Single-shot only\n" +
                 "按键映射从 RA config 实际读取（缺失/nul 会拒绝触发）",
@@ -224,7 +224,11 @@ class MainActivity : Activity() {
             setPadding(dp(18), dp(6), dp(18), dp(6))
         }
         panel.addView(label("MAME 2003-Plus · ${game.romPatterns.single()}.zip · 试用配置\n点肩键换招。保存仅修改本游戏。", 14f))
-        val bindings = ArcadePack.shoulders.map { (key, name) ->
+        if (game.id == "mame:wof") {
+            panel.addView(label("步战按 RB 出下上杀，RT 冲撞接必杀需掌握距离。骑马时可改绑真空波和旋风斩。", 14f))
+        }
+        val bindings = ArcadePack.displayOrder.map { key ->
+            val name = ArcadePack.shoulders.getValue(key)
             val row = button("") {}
             fun refresh() { row.text = "$name · " + game.action(draft.getValue(key))!!.title }
             row.setOnClickListener {

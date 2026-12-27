@@ -6,7 +6,7 @@
 
 在 RetroMacro 的「内置宏 profile」中点「电精2 · 角色与按键」，选游戏里实际使用的角色，再点 LB、RB、LT 或 RT，把列表中的任一动作分配给该键。每位角色单独保存，重新选人可切回自己的布局。角色选择只改变宏，游戏中的角色仍由玩家选择。X5 Lite 不需要有可按下的摇杆才能用大保险或超必杀，直接改绑肩键即可。注意大保险耗血，挑衅会发送 Start。
 
-默认 LB 水平必杀，RT 垂直必杀，RB 原地连拳，LT 双键保险。L3 默认前冲，R3 默认大保险。选回默认动作即可恢复。连按实验开关控制两种必杀技，其他动作不会按此间隔排队。
+0.3.2 起默认 RB 水平必杀，RT 垂直必杀，LB 原地连拳，LT 双键保险。L3 默认前冲，R3 默认大保险。选回默认动作即可恢复。连按实验开关控制两种必杀技，其他动作不会按此间隔排队。
 
 ## 动作范围
 
@@ -67,7 +67,7 @@ python scripts/replay_guardian_pairs.py --serial $serial --slot 3 --interval 100
 
 ## Android 虚拟手柄
 
-[Android uinput](https://android.googlesource.com/platform/frameworks/base/+/android14-mainline-wifi-release/cmds/uinput/) 允许在支持它的调试设备上临时注册虚拟输入设备。验证前选泽尔迪亚，保持 LB 默认水平必杀，开启 FOLLOW_INPUT，无障碍服务必须可用。在游戏中选槽 3 或 4 后暂停。脚本发送十字键左右、摇杆左右、回中和短按 LB，检查方向估计及来自 L1 的真实无障碍回调。退出时关闭标准输入并注销测试设备。虚拟设备不复制 X5 Lite 的 USB 标识，不能替代真手柄的断连、抖动与固件兼容性验收。
+[Android uinput](https://android.googlesource.com/platform/frameworks/base/+/android14-mainline-wifi-release/cmds/uinput/) 允许在支持它的调试设备上临时注册虚拟输入设备。验证前选泽尔迪亚，保持 RB 默认水平必杀，开启 FOLLOW_INPUT，无障碍服务必须可用。在游戏中选槽 3 或 4 后暂停。脚本发送十字键左右、摇杆左右、回中和短按 RB，检查方向估计及来自 R1 的真实无障碍回调。复测旧布局可加 `--horizontal L1`。历史记录中的 LB 仍指旧版水平必杀。退出时关闭标准输入并注销测试设备。虚拟设备不复制 X5 Lite 的 USB 标识，不能替代真手柄的断连、抖动与固件兼容性验收。
 
 ```powershell
 python scripts/guardian_virtual_pad.py --serial $serial --slot 3 --output device-assets/virtual-pad

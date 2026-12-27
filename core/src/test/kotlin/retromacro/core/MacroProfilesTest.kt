@@ -21,6 +21,7 @@ class MacroProfilesTest {
         assertEquals("hadoken", p.actionFor(MacroTrigger.R1)?.id)
         assertEquals("hadoken_mirror", p.actionFor(MacroTrigger.L3)?.id)
         assertEquals("hadoken_mirror", p.actionFor(MacroTrigger.L1)?.id)
+        assertEquals("hadoken_mirror", p.actionFor(MacroTrigger.R2)?.id)
     }
 
     @Test

@@ -118,6 +118,17 @@ object MacroRuntime {
 
     fun init(context: Context) {
         appContext = context.applicationContext
+        // Preserve the other key of an existing partially customized LB/RB pair.
+        if (!settings.getBoolean("guardian.rightHandDefaults", false)) {
+            val edit = settings.edit()
+            for (hero in Guardian.entries) {
+                val lb = "move.${hero.name}.L1"
+                val rb = "move.${hero.name}.R1"
+                if (settings.contains(lb) && !settings.contains(rb)) edit.putString(rb, GrdiansCombo.ACTION_ATTACK_COMBO)
+                if (settings.contains(rb) && !settings.contains(lb)) edit.putString(lb, GrdiansCombo.ACTION_SPECIAL_LR)
+            }
+            edit.putBoolean("guardian.rightHandDefaults", true).apply()
+        }
         focusMonitor.scheduleWithFixedDelay({ runCatching { verifyForegroundNow() } }, 0, 250, TimeUnit.MILLISECONDS)
     }
 

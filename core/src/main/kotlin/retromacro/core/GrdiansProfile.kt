@@ -16,8 +16,8 @@ package retromacro.core
  *   Their specific move names differ per character; see docs/GRDIANS_MOVES.md.
  *
  * Default trigger layout chosen by the user (four shoulders, direct):
- *   R1 (RB) = Attack x4 combo
- *   L1 (LB) = universal special 1 (hold A + left,right)
+ *   L1 (LB) = Attack x4 combo
+ *   R1 (RB) = universal special 1 (hold A + left,right)
  *   R2 (RT) = universal special 2 (hold A + down,up)
  *   L2 (LT) = A+B guard attack
  *   R3      = A+C big guard attack (only gamepads with clickable sticks)
@@ -119,8 +119,8 @@ object GrdiansCombo {
             MacroAction(ACTION_JUMP_SHIFT_BACK, "移位跳：后+跳", jumpShiftBackSteps, relativeToFacing = true)
         ),
         triggerBindings = mapOf(
-            MacroTrigger.R1 to ACTION_ATTACK_COMBO,
-            MacroTrigger.L1 to ACTION_SPECIAL_LR,
+            MacroTrigger.L1 to ACTION_ATTACK_COMBO,
+            MacroTrigger.R1 to ACTION_SPECIAL_LR,
             MacroTrigger.R2 to ACTION_SPECIAL_DU,
             MacroTrigger.L2 to ACTION_GUARD_AB,
             MacroTrigger.R3 to ACTION_GUARD_AC,

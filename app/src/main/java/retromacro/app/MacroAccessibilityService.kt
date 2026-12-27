@@ -76,19 +76,19 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
                 // forward/mirror triggers. RA config has player1 l/r_btn=nul,
                 // so these are not gameplay buttons for this setup.
                 KeyEvent.KEYCODE_BUTTON_R1 -> {
-                    MacroRuntime.log("trigger R1 (X5 Lite forward) keyCode=${event.keyCode} deviceId=${event.deviceId}")
+                    MacroRuntime.log("trigger R1 keyCode=${event.keyCode} deviceId=${event.deviceId}")
                     dispatchMacro(MacroTrigger.R1, "R1")
                 }
                 KeyEvent.KEYCODE_BUTTON_L1 -> {
-                    MacroRuntime.log("trigger L1 (X5 Lite mirror) keyCode=${event.keyCode} deviceId=${event.deviceId}")
+                    MacroRuntime.log("trigger L1 keyCode=${event.keyCode} deviceId=${event.deviceId}")
                     dispatchMacro(MacroTrigger.L1, "L1")
                 }
                 KeyEvent.KEYCODE_BUTTON_R2 -> {
-                    MacroRuntime.log("trigger R2 (X5 Lite universal special 2) keyCode=${event.keyCode} deviceId=${event.deviceId}")
+                    MacroRuntime.log("trigger R2 keyCode=${event.keyCode} deviceId=${event.deviceId}")
                     dispatchMacro(MacroTrigger.R2, "R2")
                 }
                 KeyEvent.KEYCODE_BUTTON_L2 -> {
-                    MacroRuntime.log("trigger L2 (X5 Lite guard A+B) keyCode=${event.keyCode} deviceId=${event.deviceId}")
+                    MacroRuntime.log("trigger L2 keyCode=${event.keyCode} deviceId=${event.deviceId}")
                     dispatchMacro(MacroTrigger.L2, "L2")
                 }
                 else -> MacroRuntime.log("gamepad DOWN keyCode=${event.keyCode} deviceId=${event.deviceId} " +

@@ -24,8 +24,8 @@ class GrdiansProfileTest {
 
     @Test
     fun `four shoulder defaults map to the shared quick macros`() {
-        assertEquals(GrdiansCombo.ACTION_ATTACK_COMBO, profile.actionFor(MacroTrigger.R1)?.id)
-        assertEquals(GrdiansCombo.ACTION_SPECIAL_LR, profile.actionFor(MacroTrigger.L1)?.id)
+        assertEquals(GrdiansCombo.ACTION_ATTACK_COMBO, profile.actionFor(MacroTrigger.L1)?.id)
+        assertEquals(GrdiansCombo.ACTION_SPECIAL_LR, profile.actionFor(MacroTrigger.R1)?.id)
         assertEquals(GrdiansCombo.ACTION_SPECIAL_DU, profile.actionFor(MacroTrigger.R2)?.id)
         assertEquals(GrdiansCombo.ACTION_GUARD_AB, profile.actionFor(MacroTrigger.L2)?.id)
         // Extra bindings for gamepads with clickable sticks.

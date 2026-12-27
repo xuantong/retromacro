@@ -24,6 +24,8 @@ def main():
     parser.add_argument("--adb", default="adb")
     parser.add_argument("--serial", required=True)
     parser.add_argument("--slot", type=int, choices=[3, 4], required=True)
+    parser.add_argument("--horizontal", choices=["R1", "L1"], default="R1",
+                        help="physical binding for horizontal special, L1 for older builds")
     parser.add_argument("--turn", action="store_true", help="hold HAT, double tap and reverse while buffered")
     parser.add_argument("--late", action="store_true", help="reverse near the end of recovery with --turn")
     parser.add_argument("--output", type=Path, required=True)
@@ -58,9 +60,10 @@ def main():
         send(dict(id=1, command="inject", events=[t, code, value, 0, 0, 0]))
 
     def tap():
-        event(1, 310, 1)
+        key = 311 if args.horizontal == "R1" else 310
+        event(1, key, 1)
         time.sleep(.055)
-        event(1, 310, 0)
+        event(1, key, 0)
 
     proc = subprocess.Popen(adb + ["shell", "-T", "uinput", "-"], stdin=subprocess.PIPE)
     try:
@@ -108,14 +111,14 @@ def main():
                 trace = command("run-as retromacro.app tail -n 2 files/execution-history.jsonl")
                 first, second = [json.loads(line) for line in trace.splitlines()]
                 if (first.get("facing") != expected or first.get("sessionId") != r.get("sessionId")
-                        or first.get("sourceLabel") != "L1" or first.get("requestId") != previous["requestId"] + 1
+                        or first.get("sourceLabel") != args.horizontal or first.get("requestId") != previous["requestId"] + 1
                         or second != r or verify(first) or not r.get("waitedForRecovery")
                         or r["startedNanos"] - first["startedNanos"] < 1_200_000_000):
                     raise RuntimeError("unexpected buffered repeat: " + label)
                 (args.output / (label + "-first.json")).write_text(json.dumps(first, indent=2), encoding="utf8")
                 expected = "RIGHT" if value < 0 else "LEFT"
             if (r["sessionId"] != previous["sessionId"] or r["requestId"] != previous["requestId"] + (2 if args.turn else 1)
-                    or r.get("sourceLabel") != "L1" or r.get("facing") != expected or not r.get("adaptiveHorizontal")
+                    or r.get("sourceLabel") != args.horizontal or r.get("facing") != expected or not r.get("adaptiveHorizontal")
                     or r.get("guardian") != "ZELDIA" or verify(r)):
                 raise RuntimeError("unexpected gamepad report: " + label)
             print(label, r["requestId"], r["outcome"], flush=True)

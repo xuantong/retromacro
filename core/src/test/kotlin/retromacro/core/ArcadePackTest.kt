@@ -27,6 +27,44 @@ class ArcadePackTest {
         }
     }
 
+    @Test fun rightHandDefaultsKeepTheOriginalShareCodeOrder() {
+        val right = mapOf("dino" to "rise/rush", "captcomm" to "cannon/rush",
+            "ffight" to "throwup/drop", "punisher" to "rise/backthrow",
+            "wof" to "rise/tacklerise", "knights" to "heavy/block")
+        for (game in ArcadePack.games) {
+            val rom = game.romPatterns.single()
+            val (rb, rt) = right.getValue(rom).split("/")
+            val layout = ArcadePack.Layout(game)
+            assertEquals("RM1/$rom/combo/$rb/escape/$rt", layout.code)
+            assertTrue(layout.description.startsWith("RB "))
+            assertEquals(setOf(RetroPadButton.A, RetroPadButton.B),
+                game.actionFor(MacroTrigger.L2)!!.steps.single().inputs)
+            assertTrue(ArcadePack.parse("RM1/$rom/$rb/combo/escape/fly") != null)
+        }
+        val old = ArcadePack.parse("RM1/wof/rise/combo/escape/fly")!!
+        assertEquals("fly", old.keys[MacroTrigger.R2])
+        assertEquals("combo", old.keys[MacroTrigger.R1])
+    }
+
+    @Test fun warriorsCommandsSeparateTackleFromRiseAndMirrorOnlyHorizontalSteps() {
+        val game = MacroProfiles.findById("mame:wof")!!
+        fun sequence(id: String, facing: Facing): List<Set<String>> {
+            val move = game.action(id)!!
+            return move.steps.map { step -> step.inputs.map {
+                (if (move.shouldMirror(facing)) it.mirrorHorizontal() else it).token
+            }.toSet() }
+        }
+        for (face in Facing.entries) {
+            assertEquals(listOf(setOf("DOWN","A"), emptySet(), setOf("DOWN"), emptySet(), setOf("UP","B")),
+                sequence("tacklerise", face))
+        }
+        assertEquals(setOf("UP","LEFT","B"), sequence("reachrise", Facing.LEFT).last())
+        assertEquals(setOf("RIGHT"), sequence("wave", Facing.LEFT).first())
+        assertEquals(setOf("LEFT","B"), sequence("wave", Facing.LEFT).last())
+        assertEquals("RM1/wof/combo/wave/escape/spin",
+            ArcadePack.parse("RM1/wof/combo/wave/escape/spin")!!.code)
+    }
+
     @Test fun shareCodeRejectsForeignActionsAndTrailingCommands() {
         val code = "RM1/dino/rise/combo/escape/rush"
         assertEquals(code, ArcadePack.parse(" $code\n")?.code)

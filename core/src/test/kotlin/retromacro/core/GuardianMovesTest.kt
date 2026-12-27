@@ -64,9 +64,9 @@ class GuardianMovesTest {
 
     @Test fun recoveryFollowsReassignedActionAndNeverLeaksToOtherHeroes() {
         val timer = ZeldiaRecovery()
-        timer.completed(GrdiansCombo.ID, MacroTrigger.R1, 1, 0, Guardian.ZELDIA, GrdiansCombo.ACTION_SPECIAL_LR)
-        assertEquals(1_200_000_000L, timer.remaining(MacroTrigger.L1, 1, 0))
-        assertEquals(0L, timer.remaining(MacroTrigger.R1, 1, 0))
-        assertEquals(0L, timer.remaining(MacroTrigger.L1, 1, 0, Guardian.ROU))
+        timer.completed(GrdiansCombo.ID, MacroTrigger.L1, 1, 0, Guardian.ZELDIA, GrdiansCombo.ACTION_SPECIAL_LR)
+        assertEquals(1_200_000_000L, timer.remaining(MacroTrigger.R1, 1, 0))
+        assertEquals(0L, timer.remaining(MacroTrigger.L1, 1, 0))
+        assertEquals(0L, timer.remaining(MacroTrigger.R1, 1, 0, Guardian.ROU))
     }
 }
