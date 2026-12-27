@@ -7,7 +7,7 @@
 - Android 11 及以上。手柄肩键需要能上报按键事件。Android 14 及以上可转发十字键和摇杆方向，低版本依赖 RetroArch 自己识别方向。
 - 推荐 [RetroArch Android 64 位版](https://www.retroarch.com/?page=platforms)，包名 `com.retroarch.aarch64`。当前只读取该版本的主配置。其他包名或分身可能找不到配置。
 - [Shizuku](https://shizuku.rikka.app/zh-hans/guide/setup/) 需要保持运行。有 Root 可用 Root 启动，没有 Root 可用无线调试。无线调试启动的服务在手机重启后需要重新启动。
-- 0.3.2 尚未发布正式 APK。自行构建的调试包只用于开发测试。请勿把陌生人转发的调试包当作官方发行包。
+- 0.3.3 尚未发布正式 APK。自行构建的调试包只用于开发测试。请勿把陌生人转发的调试包当作官方发行包。
 
 ## 第一次运行
 

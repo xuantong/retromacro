@@ -39,9 +39,13 @@ object ArcadePack {
     private val runningJump = cannon.copy(id = "runjump", title = "冲刺跳攻 · 前前跳攻")
     private val tackle = move("tackle", "下杀 · ↓+跳冲撞（步战）", step(6, DOWN, A))
     private val tackleRise = move("tacklerise", "冲撞接下上杀 · 赵云/黄忠",
-        step(6, DOWN, A), step(5), *rising.steps.toTypedArray())
+        step(6, DOWN, A), step(19), *rising.steps.toTypedArray())
     private val reachRise = move("reachrise", "前移必杀 · ↓ ↗+攻",
         step(5, DOWN), step(1), step(6, UP, RIGHT, B))
+    // The third punch must follow the second hit, with the throw direction already held.
+    private fun wofThrow(id: String, title: String, dir: RetroPadButton) =
+        if (dir == UP) move(id, title, step(5, B), step(11), step(5, B), step(11, dir), step(7, dir, B))
+        else move(id, title, step(5, B), step(9), step(5, B), step(9, dir), step(7, dir, B))
     private val grabRise = move("grabrise", "抓住后两拳接下上杀 · 非张飞",
         step(5, B), step(7), step(5, B), step(5), *rising.steps.toTypedArray())
     private val skyGrab = move("skygrab", "赵云空擒 · 空中近敌",
@@ -71,7 +75,8 @@ object ArcadePack {
         game("ffight", "快打旋风", upperThrow, down, lowerThrow,
             move("driver", "哈格打桩 · 先抓住敌人", step(5, A), step(12), step(6, B))),
         game("wof", "三国志Ⅱ · 赤壁之战", rising, tackleRise, tackle, reachRise,
-            upperThrow, lowerThrow, grabRise, skyGrab, horseWave, horseSpin, horseThrow, horseBack),
+            wofThrow("throwup", upperThrow.title, UP), wofThrow("throwdown", lowerThrow.title, DOWN),
+            grabRise, skyGrab, horseWave, horseSpin, horseThrow, horseBack),
         game("knights", "圆桌骑士", heavy, block,
             move("upper", "上挑/弹腿 · 攻后按上", step(3, B), step(8, B, UP)))
     )

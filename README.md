@@ -4,7 +4,7 @@
 
 **8 款内置游戏** · **6 款支持分享码** · Android 11+ · MIT 开源
 
-[安装与排错](docs/INSTALL.md) · [查看六款配置](docs/ARCADE_PACK.md) · [电精2 八角色](docs/GUARDIANS_ROSTER.md) · [提交你常用的招式](CONTRIBUTING.md)
+[安装与排错](docs/INSTALL.md) · [查看六款配置](docs/ARCADE_PACK.md) · [赤壁之战五武将](docs/WOF.md) · [电精2 八角色](docs/GUARDIANS_ROSTER.md) · [提交你常用的招式](CONTRIBUTING.md)
 
 | 《电精2》手柄连击 | 《街头霸王Ⅱ》波动拳 |
 |:---:|:---:|
@@ -12,7 +12,7 @@
 
 ## 先试一局
 
-**当前为 0.3.2 源码试用版，尚未发布正式签名 APK。** 有开发环境可按[构建说明](docs/BUILD.md)生成测试包。已有测试包的玩家从下面开始。
+**当前为 0.3.3 源码试用版，尚未发布正式签名 APK。** 有开发环境可按[构建说明](docs/BUILD.md)生成测试包。已有测试包的玩家从下面开始。
 
 1. 安装 [RetroArch Android 64 位版](https://www.retroarch.com/?page=platforms)，选 MAME 2003-Plus 核心，打开网络命令，端口保留 55355。
 2. 按 [Shizuku 启动指南](https://shizuku.rikka.app/zh-hans/guide/setup/)启动服务。Android 11 及以上可用无线调试，无需 Root。
@@ -34,7 +34,9 @@
 | 三国志Ⅱ · 赤壁之战 | 下上必杀 | 冲撞接下上杀（赵云、黄忠） | `RM1/wof/combo/rise/escape/tacklerise` |
 | 圆桌骑士 | 重斩 | 格挡 | `RM1/knights/combo/heavy/escape/block` |
 
-**想在《赤壁之战》自己把握出招时机？** 复制下面这行，RT 单独出下杀（↓＋跳冲撞），RB 出下上杀（↓、↑＋攻）。[查看马战、抓人和赵云空擒配置](docs/ARCADE_PACK.md)
+**《赤壁之战》可以按武将换招。** 在「热门街机 · 修改或分享四肩键」选三国志Ⅱ，点武将后保存。关羽、张飞、赵云、黄忠、魏延各有一套独立按键，通用布局也会保留。[看五人配置与实机结果](docs/WOF.md)
+
+**想自己把握出招时机？** 复制下面这行，RT 单独出下杀（↓＋跳冲撞），RB 出下上杀（↓、↑＋攻）。[查看马战、抓人和赵云空擒配置](docs/ARCADE_PACK.md)
 
 ```text
 RM1/wof/combo/rise/escape/tackle

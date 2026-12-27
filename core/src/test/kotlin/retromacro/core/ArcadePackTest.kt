@@ -4,6 +4,30 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ArcadePackTest {
+    @Test fun warriorsHaveSeparatePresetsWithCompatibleCodes() {
+        val rt = listOf("throwdown", "throwup", "rise", "tacklerise", "throwup")
+        assertEquals(5, WofHero.entries.size)
+        for ((index, hero) in WofHero.entries.withIndex()) {
+            val layout = hero.defaults()
+            val rb = if (hero == WofHero.ZHAO) "reachrise" else "rise"
+            assertEquals("RM1/wof/combo/$rb/escape/${rt[index]}", layout.code)
+            assertEquals(layout, ArcadePack.parse(layout.code))
+        }
+        assertEquals("RM1/wof/combo/rise/escape/tacklerise", ArcadePack.Layout(WofHero.game).code)
+    }
+
+    @Test fun warriorsWaitForTheHitBeforeFinishing() {
+        val game = WofHero.game
+        assertEquals(listOf(6,19,5,1,6), game.action("tacklerise")!!.steps.map { it.duration })
+        for ((id, gap) in mapOf("throwdown" to 9, "throwup" to 11)) {
+            val steps = game.action(id)!!.steps
+            assertEquals(listOf(5,gap,5,gap,7), steps.map { it.duration })
+            val dir = if (id == "throwdown") RetroPadButton.DOWN else RetroPadButton.UP
+            assertEquals(setOf(dir), steps[3].inputs)
+            assertEquals(setOf(dir, RetroPadButton.B), steps[4].inputs)
+        }
+    }
+
     @Test fun recipesMatchExactlyAndEveryBindingRoundTrips() {
         assertEquals(6, ArcadePack.games.size)
         for (game in ArcadePack.games) {

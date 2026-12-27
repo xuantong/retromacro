@@ -3,6 +3,7 @@ package retromacro.app
 import android.app.Activity
 import android.app.AlertDialog
 import retromacro.core.ArcadePack
+import retromacro.core.WofHero
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
@@ -121,7 +122,8 @@ class MainActivity : Activity() {
         root.addView(button("热门街机 · 修改或分享四肩键") {
             AlertDialog.Builder(this).setTitle("选择游戏编辑 · 运行时自动识别")
                 .setItems(ArcadePack.games.map { it.title }.toTypedArray()) { _, i ->
-                    editLayout(MacroRuntime.arcadeLayout(ArcadePack.games[i]))
+                    val game = ArcadePack.games[i]
+                    if (game.id == WofHero.ID) chooseWof() else editLayout(MacroRuntime.arcadeLayout(game))
                 }.show()
         })
         root.addView(button("粘贴分享码") {
@@ -130,7 +132,7 @@ class MainActivity : Activity() {
                 .setPositiveButton("预览") { _, _ ->
                     val layout = ArcadePack.parse(input.text.toString())
                     if (layout == null) toast("分享码不完整，或包含不支持的游戏或动作")
-                    else editLayout(layout)
+                    else if (layout.game.id == WofHero.ID) chooseWof(layout) else editLayout(layout)
                 }.setNegativeButton("取消", null).show()
         })
         root.addView(label("恐龙快打 · 名将 · 惩罚者 · 快打旋风 · 三国志Ⅱ · 圆桌骑士\nRB / RT 主招式 · LB 连打 · LT 攻+跳解围（可能耗血）", 14f))
@@ -216,7 +218,21 @@ class MainActivity : Activity() {
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
-    private fun editLayout(initial: ArcadePack.Layout) {
+    private fun chooseWof(imported: ArcadePack.Layout? = null) {
+        val choices = listOf(null) + WofHero.entries
+        val selected = MacroRuntime.wofHero()
+        val names = choices.map { hero ->
+            (if (hero == selected) "✓ " else "") + (hero?.title ?: "通用布局") +
+                (hero?.let { "\n${it.hint}" } ?: "")
+        }
+        AlertDialog.Builder(this).setTitle(if (imported == null) "选择武将 · 保存后启用" else "导入到哪位武将？")
+            .setItems(names.toTypedArray()) { _, i ->
+                val hero = choices[i]
+                editLayout(imported ?: MacroRuntime.arcadeLayout(WofHero.game, hero), hero)
+            }.show()
+    }
+
+    private fun editLayout(initial: ArcadePack.Layout, hero: WofHero? = null) {
         val game = initial.game
         val draft = initial.keys.toMutableMap()
         val panel = LinearLayout(this).apply {
@@ -224,7 +240,9 @@ class MainActivity : Activity() {
             setPadding(dp(18), dp(6), dp(18), dp(6))
         }
         panel.addView(label("MAME 2003-Plus · ${game.romPatterns.single()}.zip · 试用配置\n点肩键换招。保存仅修改本游戏。", 14f))
-        if (game.id == "mame:wof") {
+        if (hero != null) {
+            panel.addView(label("默认：${hero.hint}\n保存后启用本武将的布局，游戏内需自行选人。分享码仅包含按键。", 14f))
+        } else if (game.id == "mame:wof") {
             panel.addView(label("步战按 RB 出下上杀，RT 冲撞接必杀需掌握距离。骑马时可改绑真空波和旋风斩。", 14f))
         }
         val bindings = ArcadePack.displayOrder.map { key ->
@@ -243,16 +261,17 @@ class MainActivity : Activity() {
             ::refresh
         }
         panel.addView(button("恢复默认按键") {
-            draft.putAll(game.triggerBindings)
+            draft.putAll(hero?.defaults()?.keys ?: game.triggerBindings)
             bindings.forEach { it() }
         })
-        AlertDialog.Builder(this).setTitle(game.title)
+        val title = game.title + (hero?.let { " · ${it.title}" } ?: "")
+        AlertDialog.Builder(this).setTitle(title)
             .setView(ScrollView(this).apply { addView(panel) })
             .setNeutralButton("复制分享码", null)
             .setNegativeButton("取消", null)
             .setPositiveButton("保存") { _, _ ->
-                MacroRuntime.saveLayout(ArcadePack.Layout(game, draft.toMap()))
-                toast("已保存${game.title}按键")
+                MacroRuntime.saveLayout(ArcadePack.Layout(game, draft.toMap()), hero)
+                toast("已启用${title}按键")
             }.show().apply {
                 getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
                     val code = ArcadePack.Layout(game, draft.toMap()).code

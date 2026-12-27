@@ -6,6 +6,7 @@ import android.os.SystemClock
 import android.view.InputDevice
 import android.view.KeyEvent
 import retromacro.core.ArcadePack
+import retromacro.core.WofHero
 import retromacro.core.MacroProfile
 import retromacro.core.GameContext
 import retromacro.core.KeyAction
@@ -57,12 +58,21 @@ object MacroRuntime {
     @Volatile private var injecting = false
 
     private val settings get() = appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-    fun arcadeLayout(game: MacroProfile): ArcadePack.Layout =
-        ArcadePack.parse(settings.getString("layout.${game.id}", null).orEmpty())
-            ?.takeIf { it.game == game } ?: ArcadePack.Layout(game)
+    fun wofHero() = WofHero.entries.find { it.name == settings.getString("wof.hero", null) }
 
-    fun saveLayout(layout: ArcadePack.Layout) {
-        settings.edit().putString("layout.${layout.game.id}", layout.code).apply()
+    fun arcadeLayout(game: MacroProfile, hero: WofHero? = if (game.id == WofHero.ID) wofHero() else null): ArcadePack.Layout =
+        ArcadePack.parse(settings.getString(layoutKey(game, hero), null).orEmpty())
+            ?.takeIf { it.game == game } ?: hero?.defaults() ?: ArcadePack.Layout(game)
+
+    private fun layoutKey(game: MacroProfile, hero: WofHero?): String {
+        require(hero == null || game.id == WofHero.ID)
+        return "layout.${game.id}" + (hero?.let { ".${it.name}" } ?: "")
+    }
+
+    fun saveLayout(layout: ArcadePack.Layout, hero: WofHero?) {
+        val edit = settings.edit().putString(layoutKey(layout.game, hero), layout.code)
+        if (layout.game.id == WofHero.ID) edit.putString("wof.hero", hero?.name)
+        edit.apply()
     }
 
     fun guardian(): Guardian = Guardian.entries.firstOrNull { it.name == settings.getString("guardian", null) }
@@ -392,6 +402,8 @@ object MacroRuntime {
             }
             val guardianGame = profile.id == GrdiansCombo.ID
             val base = if (guardianGame) GuardianMoves.actions(request.hero).firstOrNull { it.id == request.move }
+                else if (BuildConfig.DEBUG && profile.id == WofHero.ID && request.move.startsWith("wof:"))
+                    WofHero.entries.find { request.move == "wof:${it.name}" }?.defaults()?.keys?.get(trigger)?.let { profile.action(it) }
                 else if (profile in ArcadePack.games) arcadeLayout(profile).keys[trigger]?.let { profile.action(it) }
                 else profile.actionFor(trigger)
             val action = if (guardianGame && request.follow && base != null) GuardianMoves.adaptive(base, request.hero) else base
