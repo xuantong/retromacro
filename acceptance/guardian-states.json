@@ -1,0 +1,56 @@
+[
+  {
+    "slot": 3,
+    "guardian": "ZELDIA",
+    "facing": "RIGHT",
+    "sha256": "13db563c35e89b26c4249928208ec208307aedc48fb2972a41f8a7854629684a"
+  },
+  {
+    "slot": 4,
+    "guardian": "ZELDIA",
+    "facing": "LEFT",
+    "sha256": "7ba1c6710b86cf567ea00475507103596028f94806eef359285c6aa49263c40c"
+  },
+  {
+    "slot": 6,
+    "guardian": "JINREI",
+    "facing": "RIGHT",
+    "sha256": "bf6a6c5880396f0cd8debb6113f987331412fcb94f5878306121fa5b178d58d9"
+  },
+  {
+    "slot": 7,
+    "guardian": "SKULLBYULE",
+    "facing": "RIGHT",
+    "sha256": "ab4229e38191a96e224d20e1dcc5c7fa81b0a32ccb2eb3bd1512a228a6e9a9b6"
+  },
+  {
+    "slot": 10,
+    "guardian": "BELVA",
+    "facing": "RIGHT",
+    "sha256": "62643611496f29012fd4bae2e647934cfec30a55b2e7b838980ce2f64cd15edf"
+  },
+  {
+    "slot": 11,
+    "guardian": "TULKS",
+    "facing": "RIGHT",
+    "sha256": "a6ed781510fde9ca08bfda6ea2f8e857f192dbe4250185207f206793b2a08c35"
+  },
+  {
+    "slot": 13,
+    "guardian": "GIRULIAN",
+    "facing": "RIGHT",
+    "sha256": "05d264852d54b43711b98cba1e3c2bd6935c682a7d04d64ada1324d5f4fdebdc"
+  },
+  {
+    "slot": 14,
+    "guardian": "ROU",
+    "facing": "RIGHT",
+    "sha256": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295"
+  },
+  {
+    "slot": 15,
+    "guardian": "KUROKISHI",
+    "facing": "RIGHT",
+    "sha256": "84d59cced7824317ec867b71aace9532ab3bb321d5234c34686c29206d5abd00"
+  }
+]

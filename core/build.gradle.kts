@@ -13,3 +13,12 @@ dependencies {
 tasks.test {
     useJUnit()
 }
+
+tasks.register<JavaExec>("guardianCatalog") {
+    group = "verification"
+    description = "Export the actual Android move recipes for device replay and review"
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("retromacro.core.GuardianCatalogKt")
+    args(layout.buildDirectory.file("guardian-catalog.tsv").get().asFile.absolutePath)
+}

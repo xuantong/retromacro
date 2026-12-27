@@ -1,23 +1,26 @@
 package retromacro.core
 
-/** Worker-owned, opt-in estimates for the stage-one Zeldia fixture at normal speed. */
+/** Start-to-start times at normal speed. Non-Zeldia values are provisional. */
 class ZeldiaRecovery {
-    private var previous: MacroTrigger? = null
+    private val specials = setOf(GrdiansCombo.ACTION_SPECIAL_LR, GrdiansCombo.ACTION_SPECIAL_DU)
+    private var previousHero: Guardian? = null
     private var generation = -1L
     private var readyAt = 0L
 
-    fun completed(profile: String, trigger: MacroTrigger, epoch: Long, startedNanos: Long) {
+    fun completed(profile: String, trigger: MacroTrigger, epoch: Long, startedNanos: Long,
+                  hero: Guardian = Guardian.ZELDIA, move: String = GrdiansCombo.profile.triggerBindings.getValue(trigger)) {
         val gapMs = when {
             profile != GrdiansCombo.ID -> 0L
-            trigger == MacroTrigger.L1 -> 1200L
-            trigger == MacroTrigger.R2 -> 1000L
+            move == GrdiansCombo.ACTION_SPECIAL_LR -> 1200L
+            move == GrdiansCombo.ACTION_SPECIAL_DU -> 1000L
             else -> 0L
         }
-        previous = trigger
+        previousHero = hero
         generation = epoch
         readyAt = startedNanos + gapMs * 1_000_000
     }
 
-    fun remaining(trigger: MacroTrigger, epoch: Long, now: Long): Long =
-        if (trigger != previous || epoch != generation) 0L else (readyAt - now).coerceAtLeast(0)
+    fun remaining(trigger: MacroTrigger, epoch: Long, now: Long, hero: Guardian = Guardian.ZELDIA,
+                  move: String = GrdiansCombo.profile.triggerBindings.getValue(trigger)): Long =
+        if (move !in specials || hero != previousHero || epoch != generation) 0L else (readyAt - now).coerceAtLeast(0)
 }

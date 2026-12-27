@@ -18,6 +18,9 @@ import android.widget.TextView
 import android.widget.Toast
 import retromacro.core.RetroArchGameResolver
 import retromacro.core.MacroProfiles
+import retromacro.core.Guardian
+import retromacro.core.GuardianMoves
+import retromacro.core.MacroTrigger
 import java.io.File
 import kotlin.concurrent.thread
 
@@ -125,17 +128,41 @@ class MainActivity : Activity() {
             facingButton.text = "朝向模式：$next（点击切换）"
         }
         root.addView(facingButton)
+        root.addView(button("电精2 · 角色与按键（${MacroRuntime.guardian().label}）") {
+            val heroes = Guardian.entries
+            android.app.AlertDialog.Builder(this).setTitle("选择当前角色，按角色保存键位")
+                .setItems(heroes.map { it.label }.toTypedArray()) { _, index ->
+                    MacroRuntime.selectGuardian(heroes[index])
+                    recreate()
+                }.show()
+        })
+        val hero = MacroRuntime.guardian()
+        val moves = GuardianMoves.actions(hero)
+        for ((trigger, name) in listOf(MacroTrigger.L1 to "LB", MacroTrigger.R1 to "RB",
+                MacroTrigger.L2 to "LT", MacroTrigger.R2 to "RT", MacroTrigger.L3 to "L3", MacroTrigger.R3 to "R3")) {
+            val selected = moves.firstOrNull { it.id == MacroRuntime.guardianBinding(hero, trigger) }
+            val binding = button("$name · ${selected?.title ?: "未绑定"}") {}
+            binding.setOnClickListener {
+                android.app.AlertDialog.Builder(this).setTitle("${hero.label} · $name")
+                    .setItems(moves.map { it.title }.toTypedArray()) { _, i ->
+                        MacroRuntime.bindGuardian(hero, trigger, moves[i].id)
+                        binding.text = "$name · ${moves[i].title}"
+                    }.show()
+            }
+            root.addView(binding)
+        }
+        root.addView(label("按游戏实际选人设置。满气、持武器、抓取和命中技需满足前提，时机需实测。", 13f))
         root.addView(android.widget.CheckBox(this).apply {
-            text = "电精2 · 泽尔迪亚连续施放（实验）\n同招连按仅补最后一次，LB 间隔约 1.2 秒，RT 约 1 秒。其他角色建议关闭。"
+            text = "电精2 · 连续施放（实验）\n两种必杀连按仅补最后一次，水平必杀约 1.2 秒，垂直必杀约 1 秒。其他角色间隔暂为估算。"
             isChecked = MacroRuntime.recoveryEnabled()
             setOnCheckedChangeListener { _, enabled -> MacroRuntime.setRecovery(enabled) }
         })
-        root.addView(label("FOLLOW_INPUT 仅按最近横向输入推测朝向；受击/锁定方向时可能不准。验收请固定 LEFT 或 RIGHT。", 13f))
+        root.addView(label("FOLLOW_INPUT 按最近横向输入推测朝向，水平必杀在一次按住攻击内尝试两个方向。LEFT / RIGHT 固定朝向。", 13f))
         root.addView(label(
             "已注册: " + MacroProfiles.all.joinToString(" | ") { it.title } + "\n" +
                 "按 UDP GET_STATUS(PLAYING) 的 core/rom 自动选择 profile。\n" +
                 "SF2: R3/R1→正向 Hadoken；L3/L1→镜像 Hadoken。\n" +
-                "电精2: RB=攻击连段；LB=必杀1(攻击+后→前)；RT=必杀2(攻击+↓↑)；LT=保险(A+B)；R3=大保险；L3=前冲。\n" +
+                "电精2 默认: RB=攻击连段；LB=必杀1(攻击+后→前)；RT=必杀2(攻击+↓↑)；LT=保险(A+B)；R3=大保险；L3=前冲。\n" +
                 "GameSir 方向由 onMotionEvent relay（HAT/左摇杆→键盘方向）。\n" +
                 "fps: " + MacroProfiles.all.joinToString { "${it.id}=${it.fps}" } + " · Single-shot only\n" +
                 "按键映射从 RA config 实际读取（缺失/nul 会拒绝触发）",

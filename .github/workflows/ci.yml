@@ -27,7 +27,9 @@ jobs:
       - name: Check required SDK packages
         run: sdkmanager 'platforms;android-35' 'build-tools;34.0.0'
       - name: JVM tests, Android builds and lint
-        run: bash ./gradlew --no-daemon :core:test :app:assembleDebug :app:lintDebug :app:assembleRelease
+        run: bash ./gradlew --no-daemon :core:test :core:guardianCatalog :app:assembleDebug :app:lintDebug :app:assembleRelease
+      - name: Verify published Guardians frame table
+        run: cmp profiles/guardians.tsv core/build/guardian-catalog.tsv
       - name: Input report gate tests
         run: python -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Save software validation evidence
@@ -37,6 +39,7 @@ jobs:
           name: software-baseline
           retention-days: 7
           path: |
+            core/build/guardian-catalog.tsv
             core/build/test-results/test/
             app/build/reports/lint-results-debug.*
             app/build/outputs/apk/debug/*.apk

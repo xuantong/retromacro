@@ -1,0 +1,282 @@
+guardian	id	title	relative	frames	steps
+ZELDIA	attack_combo	全员通用：攻击×4 连段	false	41	0,5,B;7,5,B;7,5,B;7,5,B
+ZELDIA	universal_special_lr	螺旋奔袭	true	15	0,3,B;0,5,B+LEFT;0,1,B;0,5,B+RIGHT;0,1,B
+ZELDIA	universal_special_du	羽翼折	false	15	0,3,B;0,5,B+DOWN;0,1,B;0,5,B+UP;0,1,B
+ZELDIA	guard_attack_ab	全员共通：保险 A+B（耗能量）	false	5	0,5,A+B
+ZELDIA	guard_attack_ac	全员共通：大保险 A+C（耗血）	false	5	0,5,B+Y
+ZELDIA	dash_forward	前冲：前前	true	10	0,4,RIGHT;2,4,RIGHT
+ZELDIA	dash_back	后撤：后后	true	10	0,4,LEFT;2,4,LEFT
+ZELDIA	jump_shift_forward	移位跳：前+跳	true	9	0,3,RIGHT;0,6,RIGHT+A
+ZELDIA	jump_shift_back	移位跳：后+跳	true	9	0,3,LEFT;0,6,LEFT+A
+ZELDIA	dash_ab	冲刺双键技	true	15	0,4,RIGHT;0,2,;0,4,RIGHT;0,5,RIGHT+B+A
+ZELDIA	dash_attack	冲刺攻击	true	16	0,4,RIGHT;0,2,;0,4,RIGHT;0,6,RIGHT+B
+ZELDIA	jump_attack	跳跃攻击	false	16	0,5,A;0,6,;0,5,B
+ZELDIA	jump_down	跳跃下击	false	17	0,5,A;0,6,;0,6,DOWN+B
+ZELDIA	jump_ab	跳跃双键技	false	16	0,5,A;0,6,;0,5,B+A
+ZELDIA	throw_jump	抓住后 · 跳投	false	5	0,5,A
+ZELDIA	throw_ab	抓住后 · 双键投	false	5	0,5,B+A
+ZELDIA	throw_dash	抓住后 · 前冲投	true	10	0,4,RIGHT;0,2,;0,4,RIGHT
+ZELDIA	shot	射击	false	5	0,5,Y
+ZELDIA	escape	受身 · 被抓时	false	32	0,5,B+A;0,3,;0,5,B+A;0,3,;0,5,B+A;0,3,;0,5,B+A;0,3,
+ZELDIA	guard	防御 · 限时按住攻击	false	36	0,36,B
+ZELDIA	quick_guard	快速防御	true	14	0,14,LEFT+B
+ZELDIA	rear_hit	背击	true	5	0,5,LEFT+B
+ZELDIA	chain_UP	上方向连拳	false	48	0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP
+ZELDIA	evade_UP	上闪避	false	10	0,4,UP;0,2,;0,4,UP
+ZELDIA	rise_UP	起身上躲避	false	22	0,22,UP
+ZELDIA	chain_DOWN	下方向连拳	false	48	0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN
+ZELDIA	evade_DOWN	下闪避	false	10	0,4,DOWN;0,2,;0,4,DOWN
+ZELDIA	rise_DOWN	起身下躲避	false	22	0,22,DOWN
+ZELDIA	chain_RIGHT	前方向连拳	true	48	0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT
+ZELDIA	super	极地风暴 · 满气	true	21	0,3,B;0,4,B+UP;0,2,B;0,4,B+DOWN;0,2,B;0,4,B+RIGHT;0,2,B
+ZELDIA	fly	滑翔	true	34	0,14,A;0,20,RIGHT+A
+ZELDIA	claw	冲刺飞爪	true	31	0,4,RIGHT;0,2,;0,4,RIGHT;0,16,RIGHT+A;0,5,B
+ZELDIA	spiral_hold	螺旋追加	true	37	0,3,B;0,5,B+LEFT;0,1,B;0,5,B+RIGHT;0,1,B;0,22,B
+ZELDIA	spiral_float	螺旋浮空	true	35	0,3,B;0,5,B+LEFT;0,1,B;0,5,B+RIGHT;0,1,B;0,20,A
+ZELDIA	sword	剑技 · 持剑	true	15	0,4,RIGHT;0,2,;0,4,RIGHT;0,5,B+A
+JINREI	attack_combo	全员通用：攻击×4 连段	false	41	0,5,B;7,5,B;7,5,B;7,5,B
+JINREI	universal_special_lr	天龙牙	true	15	0,3,B;0,5,B+LEFT;0,1,B;0,5,B+RIGHT;0,1,B
+JINREI	universal_special_du	光环对空	false	15	0,3,B;0,5,B+DOWN;0,1,B;0,5,B+UP;0,1,B
+JINREI	guard_attack_ab	全员共通：保险 A+B（耗能量）	false	5	0,5,A+B
+JINREI	guard_attack_ac	全员共通：大保险 A+C（耗血）	false	5	0,5,B+Y
+JINREI	dash_forward	前冲：前前	true	10	0,4,RIGHT;2,4,RIGHT
+JINREI	dash_back	后撤：后后	true	10	0,4,LEFT;2,4,LEFT
+JINREI	jump_shift_forward	移位跳：前+跳	true	9	0,3,RIGHT;0,6,RIGHT+A
+JINREI	jump_shift_back	移位跳：后+跳	true	9	0,3,LEFT;0,6,LEFT+A
+JINREI	dash_ab	双刃斩	true	15	0,4,RIGHT;0,2,;0,4,RIGHT;0,5,RIGHT+B+A
+JINREI	dash_attack	冲刺攻击	true	16	0,4,RIGHT;0,2,;0,4,RIGHT;0,6,RIGHT+B
+JINREI	jump_attack	跳跃攻击	false	16	0,5,A;0,6,;0,5,B
+JINREI	jump_down	跳跃下击	false	17	0,5,A;0,6,;0,6,DOWN+B
+JINREI	jump_ab	跳跃双键技	false	16	0,5,A;0,6,;0,5,B+A
+JINREI	throw_jump	抓住后 · 跳投	false	5	0,5,A
+JINREI	throw_ab	抓住后 · 双键投	false	5	0,5,B+A
+JINREI	throw_dash	抓住后 · 前冲投	true	10	0,4,RIGHT;0,2,;0,4,RIGHT
+JINREI	shot	射击	false	5	0,5,Y
+JINREI	escape	受身 · 被抓时	false	32	0,5,B+A;0,3,;0,5,B+A;0,3,;0,5,B+A;0,3,;0,5,B+A;0,3,
+JINREI	guard	防御 · 限时按住攻击	false	36	0,36,B
+JINREI	quick_guard	快速防御	true	14	0,14,LEFT+B
+JINREI	rear_hit	背击	true	5	0,5,LEFT+B
+JINREI	chain_UP	上方向连拳	false	48	0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP
+JINREI	evade_UP	上闪避	false	10	0,4,UP;0,2,;0,4,UP
+JINREI	rise_UP	起身上躲避	false	22	0,22,UP
+JINREI	chain_DOWN	下方向连拳	false	48	0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN
+JINREI	evade_DOWN	下闪避	false	10	0,4,DOWN;0,2,;0,4,DOWN
+JINREI	rise_DOWN	起身下躲避	false	22	0,22,DOWN
+JINREI	chain_RIGHT	前方向连拳	true	48	0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT
+JINREI	super	忍法妖火 · 满气	true	27	0,3,B;0,4,B+RIGHT;0,2,B;0,4,B+RIGHT;0,2,B;0,4,B+LEFT;0,2,B;0,4,B+RIGHT;0,2,B
+JINREI	rebound	前跳弹回追击 · 近身	true	29	0,6,RIGHT+A;0,7,;0,5,A;0,6,;0,5,B
+JINREI	vault	前跳翻越追击 · 近身	true	29	0,6,RIGHT+A;0,7,RIGHT;0,5,RIGHT+A;0,6,;0,5,B
+JINREI	wall	蹬墙 · 靠墙跳跃时	true	6	0,6,LEFT+A
+JINREI	sword	剑技 · 持剑	false	15	0,3,B;0,5,B+DOWN;0,1,B;0,5,B+UP;0,1,B
+BELVA	attack_combo	全员通用：攻击×4 连段	false	41	0,5,B;7,5,B;7,5,B;7,5,B
+BELVA	universal_special_lr	音速拳	true	15	0,3,B;0,5,B+LEFT;0,1,B;0,5,B+RIGHT;0,1,B
+BELVA	universal_special_du	升空扫击	false	15	0,3,B;0,5,B+DOWN;0,1,B;0,5,B+UP;0,1,B
+BELVA	guard_attack_ab	全员共通：保险 A+B（耗能量）	false	5	0,5,A+B
+BELVA	guard_attack_ac	全员共通：大保险 A+C（耗血）	false	5	0,5,B+Y
+BELVA	dash_forward	前冲：前前	true	10	0,4,RIGHT;2,4,RIGHT
+BELVA	dash_back	后撤：后后	true	10	0,4,LEFT;2,4,LEFT
+BELVA	jump_shift_forward	移位跳：前+跳	true	9	0,3,RIGHT;0,6,RIGHT+A
+BELVA	jump_shift_back	移位跳：后+跳	true	9	0,3,LEFT;0,6,LEFT+A
+BELVA	dash_ab	冲刺双键技	true	15	0,4,RIGHT;0,2,;0,4,RIGHT;0,5,RIGHT+B+A
+BELVA	dash_attack	冲刺攻击	true	16	0,4,RIGHT;0,2,;0,4,RIGHT;0,6,RIGHT+B
+BELVA	jump_attack	跳跃攻击	false	16	0,5,A;0,6,;0,5,B
+BELVA	jump_down	跳跃下击	false	17	0,5,A;0,6,;0,6,DOWN+B
+BELVA	jump_ab	跳跃双键技	false	16	0,5,A;0,6,;0,5,B+A
+BELVA	throw_jump	抓住后 · 跳投	false	5	0,5,A
+BELVA	throw_ab	抓住后 · 双键投	false	5	0,5,B+A
+BELVA	throw_dash	抓住后 · 前冲投	true	10	0,4,RIGHT;0,2,;0,4,RIGHT
+BELVA	shot	射击	false	5	0,5,Y
+BELVA	escape	受身 · 被抓时	false	32	0,5,B+A;0,3,;0,5,B+A;0,3,;0,5,B+A;0,3,;0,5,B+A;0,3,
+BELVA	guard	防御 · 限时按住攻击	false	36	0,36,B
+BELVA	quick_guard	快速防御	true	14	0,14,LEFT+B
+BELVA	rear_hit	背击	true	5	0,5,LEFT+B
+BELVA	chain_UP	上方向连拳	false	48	0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP
+BELVA	evade_UP	上闪避	false	10	0,4,UP;0,2,;0,4,UP
+BELVA	rise_UP	起身上躲避	false	22	0,22,UP
+BELVA	chain_DOWN	下方向连拳	false	48	0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN
+BELVA	evade_DOWN	下闪避	false	10	0,4,DOWN;0,2,;0,4,DOWN
+BELVA	rise_DOWN	起身下躲避	false	22	0,22,DOWN
+BELVA	chain_RIGHT	前方向连拳	true	48	0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT
+BELVA	super	超音速拳 · 满气冲刺命中	true	34	0,4,RIGHT;0,2,;0,4,RIGHT;0,9,B;0,3,B;0,4,B+LEFT;0,2,B;0,4,B+RIGHT;0,2,B
+BELVA	double_jump	二级跳	false	17	0,5,A;0,6,;0,6,A
+BELVA	sweep	升空下扫	false	39	0,3,B;0,5,B+DOWN;0,1,B;0,5,B+UP;0,1,B;0,12,;0,12,DOWN
+BELVA	sit	连续坐击 · 抓住后	false	50	0,4,A;0,6,;0,4,A;0,6,;0,4,A;0,6,;0,4,A;0,6,;0,4,A;0,6,
+BELVA	rush_chain	冲刺三击	true	37	0,4,RIGHT;0,2,;0,4,RIGHT;0,5,B+A;0,6,;0,5,B;0,6,;0,5,B
+SKULLBYULE	attack_combo	全员通用：攻击×4 连段	false	41	0,5,B;7,5,B;7,5,B;7,5,B
+SKULLBYULE	universal_special_lr	蜂刃	true	15	0,3,B;0,5,B+LEFT;0,1,B;0,5,B+RIGHT;0,1,B
+SKULLBYULE	universal_special_du	背刺	false	15	0,3,B;0,5,B+DOWN;0,1,B;0,5,B+UP;0,1,B
+SKULLBYULE	guard_attack_ab	全员共通：保险 A+B（耗能量）	false	5	0,5,A+B
+SKULLBYULE	guard_attack_ac	全员共通：大保险 A+C（耗血）	false	5	0,5,B+Y
+SKULLBYULE	dash_forward	前冲：前前	true	10	0,4,RIGHT;2,4,RIGHT
+SKULLBYULE	dash_back	后撤：后后	true	10	0,4,LEFT;2,4,LEFT
+SKULLBYULE	jump_shift_forward	移位跳：前+跳	true	9	0,3,RIGHT;0,6,RIGHT+A
+SKULLBYULE	jump_shift_back	移位跳：后+跳	true	9	0,3,LEFT;0,6,LEFT+A
+SKULLBYULE	dash_ab	冲刺双键技	true	15	0,4,RIGHT;0,2,;0,4,RIGHT;0,5,RIGHT+B+A
+SKULLBYULE	dash_attack	冲刺攻击	true	16	0,4,RIGHT;0,2,;0,4,RIGHT;0,6,RIGHT+B
+SKULLBYULE	jump_attack	跳跃攻击	false	16	0,5,A;0,6,;0,5,B
+SKULLBYULE	jump_down	跳跃下击	false	17	0,5,A;0,6,;0,6,DOWN+B
+SKULLBYULE	jump_ab	跳跃双键技	false	16	0,5,A;0,6,;0,5,B+A
+SKULLBYULE	throw_jump	抓住后 · 跳投	false	5	0,5,A
+SKULLBYULE	throw_ab	抓住后 · 双键投	false	5	0,5,B+A
+SKULLBYULE	throw_dash	抓住后 · 前冲投	true	10	0,4,RIGHT;0,2,;0,4,RIGHT
+SKULLBYULE	shot	射击	false	5	0,5,Y
+SKULLBYULE	escape	受身 · 被抓时	false	32	0,5,B+A;0,3,;0,5,B+A;0,3,;0,5,B+A;0,3,;0,5,B+A;0,3,
+SKULLBYULE	guard	防御 · 限时按住攻击	false	36	0,36,B
+SKULLBYULE	quick_guard	快速防御	true	14	0,14,LEFT+B
+SKULLBYULE	rear_hit	背击	true	5	0,5,LEFT+B
+SKULLBYULE	chain_UP	上方向连拳	false	48	0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP
+SKULLBYULE	evade_UP	上闪避	false	10	0,4,UP;0,2,;0,4,UP
+SKULLBYULE	rise_UP	起身上躲避	false	22	0,22,UP
+SKULLBYULE	chain_DOWN	下方向连拳	false	48	0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN
+SKULLBYULE	evade_DOWN	下闪避	false	10	0,4,DOWN;0,2,;0,4,DOWN
+SKULLBYULE	rise_DOWN	起身下躲避	false	22	0,22,DOWN
+SKULLBYULE	chain_RIGHT	前方向连拳	true	48	0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT
+SKULLBYULE	super	蜂刺 · 满气	true	27	0,3,B;0,4,B+RIGHT;0,2,B;0,4,B+RIGHT;0,2,B;0,4,B+LEFT;0,2,B;0,4,B+RIGHT;0,2,B
+SKULLBYULE	floor	倒地追加	false	15	0,3,B;0,4,B+DOWN;0,2,B;0,4,B+DOWN;0,2,B
+SKULLBYULE	air_ac	空中大保险 · 耗血	false	16	0,5,A;0,6,;0,5,B+Y
+SKULLBYULE	bomb	改装雷 · 持雷	false	5	0,5,B
+SKULLBYULE	bomb_air	空投改装雷 · 持雷	false	16	0,5,A;0,6,;0,5,B
+SKULLBYULE	throw_hit	抓投追打 · 抓住后	false	16	0,5,A;0,6,;0,5,B
+SKULLBYULE	bomb_ab	强化雷 · 持雷	false	5	0,5,B+A
+SKULLBYULE	pounce	冲刺追打	true	64	0,4,RIGHT;0,2,;0,4,RIGHT;0,5,B;0,4,;0,5,B;0,4,;0,5,B;0,4,;0,5,B;0,4,;0,5,B;0,4,;0,5,B;0,4,
+TULKS	attack_combo	全员通用：攻击×4 连段	false	41	0,5,B;7,5,B;7,5,B;7,5,B
+TULKS	universal_special_lr	火焰屐	true	15	0,3,B;0,5,B+LEFT;0,1,B;0,5,B+RIGHT;0,1,B
+TULKS	universal_special_du	暴力摔投（近身）	false	15	0,3,B;0,5,B+DOWN;0,1,B;0,5,B+UP;0,1,B
+TULKS	guard_attack_ab	全员共通：保险 A+B（耗能量）	false	5	0,5,A+B
+TULKS	guard_attack_ac	全员共通：大保险 A+C（耗血）	false	5	0,5,B+Y
+TULKS	dash_forward	前冲：前前	true	10	0,4,RIGHT;2,4,RIGHT
+TULKS	dash_back	后撤：后后	true	10	0,4,LEFT;2,4,LEFT
+TULKS	jump_shift_forward	移位跳：前+跳	true	9	0,3,RIGHT;0,6,RIGHT+A
+TULKS	jump_shift_back	移位跳：后+跳	true	9	0,3,LEFT;0,6,LEFT+A
+TULKS	dash_ab	冲刺双键技	true	15	0,4,RIGHT;0,2,;0,4,RIGHT;0,5,RIGHT+B+A
+TULKS	dash_attack	冲刺攻击	true	16	0,4,RIGHT;0,2,;0,4,RIGHT;0,6,RIGHT+B
+TULKS	jump_attack	跳跃攻击	false	16	0,5,A;0,6,;0,5,B
+TULKS	jump_down	跳跃下击	false	17	0,5,A;0,6,;0,6,DOWN+B
+TULKS	jump_ab	跳跃双键技	false	16	0,5,A;0,6,;0,5,B+A
+TULKS	throw_jump	抓住后 · 跳投	false	5	0,5,A
+TULKS	throw_ab	抓住后 · 双键投	false	5	0,5,B+A
+TULKS	throw_dash	抓住后 · 前冲投	true	10	0,4,RIGHT;0,2,;0,4,RIGHT
+TULKS	shot	射击	false	5	0,5,Y
+TULKS	escape	受身 · 被抓时	false	32	0,5,B+A;0,3,;0,5,B+A;0,3,;0,5,B+A;0,3,;0,5,B+A;0,3,
+TULKS	guard	防御 · 限时按住攻击	false	36	0,36,B
+TULKS	quick_guard	快速防御	true	14	0,14,LEFT+B
+TULKS	rear_hit	背击	true	5	0,5,LEFT+B
+TULKS	chain_UP	上方向连拳	false	48	0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP
+TULKS	evade_UP	上闪避	false	10	0,4,UP;0,2,;0,4,UP
+TULKS	rise_UP	起身上躲避	false	22	0,22,UP
+TULKS	chain_DOWN	下方向连拳	false	48	0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN
+TULKS	evade_DOWN	下闪避	false	10	0,4,DOWN;0,2,;0,4,DOWN
+TULKS	rise_DOWN	起身下躲避	false	22	0,22,DOWN
+TULKS	chain_RIGHT	前方向连拳	true	48	0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT
+TULKS	super	猛男搓背 · 满气近身	true	27	0,3,B;0,4,B+UP;0,2,B;0,4,B+LEFT;0,2,B;0,4,B+DOWN;0,2,B;0,4,B+RIGHT;0,2,B
+TULKS	wheel	炼狱火轮 · 满气抓住后	false	5	0,5,B+A
+TULKS	electric	电击	true	15	0,3,B;0,4,B+DOWN;0,2,B;0,4,B+RIGHT;0,2,B
+TULKS	drill	冲抓钻击	true	23	0,3,B;0,4,B+RIGHT;0,2,B;0,4,B+RIGHT;0,2,B;0,8,B+A
+TULKS	slam	抱摔追踢 · 冲抓近身	true	45	0,3,B;0,4,B+RIGHT;0,2,B;0,4,B+RIGHT;0,2,B;0,6,B+A;0,24,B
+TULKS	dive	前冲跳钻	true	38	0,4,RIGHT;0,2,;0,4,RIGHT;0,5,A;0,6,;0,12,DOWN+B;0,5,B+A
+TULKS	club	棍技 · 持棍	false	5	0,5,B+A
+ROU	attack_combo	全员通用：攻击×4 连段	false	41	0,5,B;7,5,B;7,5,B;7,5,B
+ROU	universal_special_lr	雷霆鞭袭	true	15	0,3,B;0,5,B+LEFT;0,1,B;0,5,B+RIGHT;0,1,B
+ROU	universal_special_du	腕电斩	false	15	0,3,B;0,5,B+DOWN;0,1,B;0,5,B+UP;0,1,B
+ROU	guard_attack_ab	全员共通：保险 A+B（耗能量）	false	5	0,5,A+B
+ROU	guard_attack_ac	全员共通：大保险 A+C（耗血）	false	5	0,5,B+Y
+ROU	dash_forward	前冲：前前	true	10	0,4,RIGHT;2,4,RIGHT
+ROU	dash_back	后撤：后后	true	10	0,4,LEFT;2,4,LEFT
+ROU	jump_shift_forward	移位跳：前+跳	true	9	0,3,RIGHT;0,6,RIGHT+A
+ROU	jump_shift_back	移位跳：后+跳	true	9	0,3,LEFT;0,6,LEFT+A
+ROU	dash_ab	冲刺双键技	true	15	0,4,RIGHT;0,2,;0,4,RIGHT;0,5,RIGHT+B+A
+ROU	dash_attack	冲刺攻击	true	16	0,4,RIGHT;0,2,;0,4,RIGHT;0,6,RIGHT+B
+ROU	jump_attack	跳跃攻击	false	16	0,5,A;0,6,;0,5,B
+ROU	jump_down	跳跃下击	false	17	0,5,A;0,6,;0,6,DOWN+B
+ROU	jump_ab	跳跃双键技	false	16	0,5,A;0,6,;0,5,B+A
+ROU	throw_jump	抓住后 · 跳投	false	5	0,5,A
+ROU	throw_ab	抓住后 · 双键投	false	5	0,5,B+A
+ROU	throw_dash	抓住后 · 前冲投	true	10	0,4,RIGHT;0,2,;0,4,RIGHT
+ROU	shot	射击	false	5	0,5,Y
+ROU	escape	受身 · 被抓时	false	32	0,5,B+A;0,3,;0,5,B+A;0,3,;0,5,B+A;0,3,;0,5,B+A;0,3,
+ROU	guard	防御 · 限时按住攻击	false	36	0,36,B
+ROU	quick_guard	快速防御	true	14	0,14,LEFT+B
+ROU	rear_hit	背击	true	5	0,5,LEFT+B
+ROU	chain_UP	上方向连拳	false	48	0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP
+ROU	evade_UP	上闪避	false	10	0,4,UP;0,2,;0,4,UP
+ROU	rise_UP	起身上躲避	false	22	0,22,UP
+ROU	chain_DOWN	下方向连拳	false	48	0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN
+ROU	evade_DOWN	下闪避	false	10	0,4,DOWN;0,2,;0,4,DOWN
+ROU	rise_DOWN	起身下躲避	false	22	0,22,DOWN
+ROU	chain_RIGHT	前方向连拳	true	48	0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT
+ROU	super	夺命追魂斩 · 满气冲刺命中	true	34	0,4,RIGHT;0,2,;0,4,RIGHT;0,9,B;0,3,B;0,4,B+DOWN;0,2,B;0,4,B+UP;0,2,B
+ROU	charge	快速集气 · 低于五格	false	15	0,3,B;0,4,B+UP;0,2,B;0,4,B+UP;0,2,B
+ROU	whip	鞭电	true	40	0,3,B;0,5,B+LEFT;0,1,B;0,5,B+RIGHT;0,1,B;0,25,B
+ROU	pull	鞭拉 · 命中	true	33	0,3,B;0,5,B+LEFT;0,1,B;0,5,B+RIGHT;0,1,B;0,10,B;0,8,B+LEFT
+ROU	lift	鞭挑 · 命中	true	33	0,3,B;0,5,B+LEFT;0,1,B;0,5,B+RIGHT;0,1,B;0,10,B;0,8,B+LEFT+UP
+ROU	weapon	剑或棍技 · 持武器	true	15	0,3,B;0,4,B+RIGHT;0,2,B;0,4,B+RIGHT;0,2,B
+GIRULIAN	attack_combo	全员通用：攻击×4 连段	false	41	0,5,B;7,5,B;7,5,B;7,5,B
+GIRULIAN	universal_special_lr	烈脚三连袭	true	15	0,3,B;0,5,B+LEFT;0,1,B;0,5,B+RIGHT;0,1,B
+GIRULIAN	universal_special_du	火烈弹	false	15	0,3,B;0,5,B+DOWN;0,1,B;0,5,B+UP;0,1,B
+GIRULIAN	guard_attack_ab	全员共通：保险 A+B（耗能量）	false	5	0,5,A+B
+GIRULIAN	guard_attack_ac	全员共通：大保险 A+C（耗血）	false	5	0,5,B+Y
+GIRULIAN	dash_forward	前冲：前前	true	10	0,4,RIGHT;2,4,RIGHT
+GIRULIAN	dash_back	后撤：后后	true	10	0,4,LEFT;2,4,LEFT
+GIRULIAN	jump_shift_forward	移位跳：前+跳	true	9	0,3,RIGHT;0,6,RIGHT+A
+GIRULIAN	jump_shift_back	移位跳：后+跳	true	9	0,3,LEFT;0,6,LEFT+A
+GIRULIAN	dash_ab	冲刺双键技	true	15	0,4,RIGHT;0,2,;0,4,RIGHT;0,5,RIGHT+B+A
+GIRULIAN	dash_attack	冲刺攻击	true	16	0,4,RIGHT;0,2,;0,4,RIGHT;0,6,RIGHT+B
+GIRULIAN	jump_attack	跳跃攻击	false	16	0,5,A;0,6,;0,5,B
+GIRULIAN	jump_down	跳跃下击	false	17	0,5,A;0,6,;0,6,DOWN+B
+GIRULIAN	jump_ab	跳跃双键技	false	16	0,5,A;0,6,;0,5,B+A
+GIRULIAN	throw_jump	抓住后 · 跳投	false	5	0,5,A
+GIRULIAN	throw_ab	抓住后 · 双键投	false	5	0,5,B+A
+GIRULIAN	throw_dash	抓住后 · 前冲投	true	10	0,4,RIGHT;0,2,;0,4,RIGHT
+GIRULIAN	shot	射击	false	5	0,5,Y
+GIRULIAN	escape	受身 · 被抓时	false	32	0,5,B+A;0,3,;0,5,B+A;0,3,;0,5,B+A;0,3,;0,5,B+A;0,3,
+GIRULIAN	guard	防御 · 限时按住攻击	false	36	0,36,B
+GIRULIAN	quick_guard	快速防御	true	14	0,14,LEFT+B
+GIRULIAN	rear_hit	背击	true	5	0,5,LEFT+B
+GIRULIAN	chain_UP	上方向连拳	false	48	0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP
+GIRULIAN	evade_UP	上闪避	false	10	0,4,UP;0,2,;0,4,UP
+GIRULIAN	rise_UP	起身上躲避	false	22	0,22,UP
+GIRULIAN	chain_DOWN	下方向连拳	false	48	0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN
+GIRULIAN	evade_DOWN	下闪避	false	10	0,4,DOWN;0,2,;0,4,DOWN
+GIRULIAN	rise_DOWN	起身下躲避	false	22	0,22,DOWN
+GIRULIAN	chain_RIGHT	前方向连拳	true	48	0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT
+GIRULIAN	super	三连袭改 · 满气	true	21	0,3,B;0,4,B+UP;0,2,B;0,4,B+DOWN;0,2,B;0,4,B+RIGHT;0,2,B
+GIRULIAN	kick	追加浮空踢	false	21	0,3,B;0,4,B+DOWN;0,2,B;0,4,B+DOWN;0,2,B;0,4,B+UP;0,2,B
+GIRULIAN	hover	浮空前移	true	28	0,14,A;0,5,A+RIGHT;0,3,A;0,6,A+RIGHT
+GIRULIAN	sword	剑技 · 持剑	false	15	0,3,B;0,5,B+DOWN;0,1,B;0,5,B+UP;0,1,B
+GIRULIAN	air_chain	空中连击	false	26	0,5,A;0,6,;0,5,B+A;0,5,;0,5,B
+KUROKISHI	attack_combo	全员通用：攻击×4 连段	false	41	0,5,B;7,5,B;7,5,B;7,5,B
+KUROKISHI	universal_special_lr	红莲肘	true	15	0,3,B;0,5,B+LEFT;0,1,B;0,5,B+RIGHT;0,1,B
+KUROKISHI	universal_special_du	通天碎	false	15	0,3,B;0,5,B+DOWN;0,1,B;0,5,B+UP;0,1,B
+KUROKISHI	guard_attack_ab	全员共通：保险 A+B（耗能量）	false	5	0,5,A+B
+KUROKISHI	guard_attack_ac	全员共通：大保险 A+C（耗血）	false	5	0,5,B+Y
+KUROKISHI	dash_forward	前冲：前前	true	10	0,4,RIGHT;2,4,RIGHT
+KUROKISHI	dash_back	后撤：后后	true	10	0,4,LEFT;2,4,LEFT
+KUROKISHI	jump_shift_forward	移位跳：前+跳	true	9	0,3,RIGHT;0,6,RIGHT+A
+KUROKISHI	jump_shift_back	移位跳：后+跳	true	9	0,3,LEFT;0,6,LEFT+A
+KUROKISHI	dash_ab	冲刺双键技	true	15	0,4,RIGHT;0,2,;0,4,RIGHT;0,5,RIGHT+B+A
+KUROKISHI	dash_attack	冲刺攻击	true	16	0,4,RIGHT;0,2,;0,4,RIGHT;0,6,RIGHT+B
+KUROKISHI	jump_attack	跳跃攻击	false	16	0,5,A;0,6,;0,5,B
+KUROKISHI	jump_down	跳跃下击	false	17	0,5,A;0,6,;0,6,DOWN+B
+KUROKISHI	jump_ab	跳跃双键技	false	16	0,5,A;0,6,;0,5,B+A
+KUROKISHI	throw_jump	抓住后 · 跳投	false	5	0,5,A
+KUROKISHI	throw_ab	抓住后 · 双键投	false	5	0,5,B+A
+KUROKISHI	throw_dash	抓住后 · 前冲投	true	10	0,4,RIGHT;0,2,;0,4,RIGHT
+KUROKISHI	shot	射击	false	5	0,5,Y
+KUROKISHI	escape	受身 · 被抓时	false	32	0,5,B+A;0,3,;0,5,B+A;0,3,;0,5,B+A;0,3,;0,5,B+A;0,3,
+KUROKISHI	guard	防御 · 限时按住攻击	false	36	0,36,B
+KUROKISHI	quick_guard	快速防御	true	14	0,14,LEFT+B
+KUROKISHI	rear_hit	背击	true	5	0,5,LEFT+B
+KUROKISHI	chain_UP	上方向连拳	false	48	0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP;0,5,UP+B;0,7,UP
+KUROKISHI	evade_UP	上闪避	false	10	0,4,UP;0,2,;0,4,UP
+KUROKISHI	rise_UP	起身上躲避	false	22	0,22,UP
+KUROKISHI	chain_DOWN	下方向连拳	false	48	0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN;0,5,DOWN+B;0,7,DOWN
+KUROKISHI	evade_DOWN	下闪避	false	10	0,4,DOWN;0,2,;0,4,DOWN
+KUROKISHI	rise_DOWN	起身下躲避	false	22	0,22,DOWN
+KUROKISHI	chain_RIGHT	前方向连拳	true	48	0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT;0,5,RIGHT+B;0,7,RIGHT
+KUROKISHI	super	红莲乱舞 · 满气冲刺命中	true	34	0,4,RIGHT;0,2,;0,4,RIGHT;0,9,B;0,3,B;0,4,B+LEFT;0,2,B;0,4,B+RIGHT;0,2,B
+KUROKISHI	super_air	空中红莲乱舞 · 满气冲刺命中	true	45	0,4,RIGHT;0,2,;0,4,RIGHT;0,5,A;0,6,;0,9,B;0,3,B;0,4,B+LEFT;0,2,B;0,4,B+RIGHT;0,2,B
+KUROKISHI	down_twice	下下技	false	15	0,3,B;0,4,B+DOWN;0,2,B;0,4,B+DOWN;0,2,B
+KUROKISHI	taunt	挑衅	false	5	0,5,B+START
+KUROKISHI	sword	剑技 · 持剑	true	15	0,3,B;0,5,B+LEFT;0,1,B;0,5,B+RIGHT;0,1,B
+KUROKISHI	wall	蹬墙 · 靠墙跳跃时	true	6	0,6,LEFT+A
+KUROKISHI	rush_chain	冲刺连打	true	105	0,4,RIGHT;0,2,;0,4,RIGHT;0,5,B+A;0,4,;0,5,B;0,4,;0,5,B;0,4,;0,5,B;0,4,;0,5,B;0,4,;0,5,B;0,4,;0,5,B;0,4,;0,5,B;0,4,;0,5,B;0,4,;0,5,B;0,4,;0,5,B

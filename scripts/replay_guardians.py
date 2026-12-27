@@ -26,6 +26,11 @@ def main():
     p.add_argument("--opposite", action="store_true",
                    help="negative control: send opposite LB mapping, keep --facing equal to actual fixture")
     p.add_argument("--trigger", choices=ACTIONS, default="L1")
+    p.add_argument("--second", choices=["L1", "R2"], help="second special for mixed repeat tests")
+    p.add_argument("--auto-estimate", choices=["LEFT", "RIGHT"],
+                   help="exercise FOLLOW_INPUT with a simulated last direction, even if opposite to the state")
+    p.add_argument("--guardian", choices=["ZELDIA", "JINREI", "BELVA", "SKULLBYULE", "TULKS",
+                                        "ROU", "GIRULIAN", "KUROKISHI"], default="ZELDIA")
     p.add_argument("--trials", type=int, default=1)
     p.add_argument("--intervals", type=int, nargs="+", default=[0],
                    help="0 for single, otherwise second broadcast delay in ms, actual interval recorded")
@@ -40,6 +45,11 @@ def main():
 
     if a.opposite and (a.trigger != "L1" or any(a.intervals)):
         p.error("--opposite is only for single LB controls")
+    if a.auto_estimate and a.opposite:
+        p.error("use --auto-estimate or --opposite separately")
+    if a.second and (a.trigger not in {"L1", "R2"} or not any(a.intervals)):
+        p.error("--second requires two special triggers and a positive interval")
+    second = a.second or a.trigger
     configured = ({"LEFT": "RIGHT", "RIGHT": "LEFT"}[a.facing] if a.opposite else a.facing)
 
     def adb(*args):
@@ -73,11 +83,16 @@ def main():
         for delay in a.intervals * a.trials:
             n = len(rows) + 1
             label = f"replay:{token}:{n}:"
-            cmd = f"{BROADCAST} --es facing {configured} --es trigger {a.trigger} --es requestLabel {label}"
+            mode = "FOLLOW_INPUT" if a.auto_estimate else configured
+
+            def press(trigger, index):
+                hint = f" --es estimate {a.auto_estimate}" if a.auto_estimate else ""
+                return (f"{BROADCAST} --es facing {mode} --es trigger {trigger} --es guardian {a.guardian}"
+                        f" --es move {ACTIONS[trigger]} --es requestLabel {label}{index}{hint}")
             # Run both broadcasts on-device, without the host/Wi-Fi round trip.
-            sequence = cmd + "1"
+            sequence = press(a.trigger, 1)
             if delay:
-                sequence += f" & first=$!; sleep {delay/1000}; {cmd}2; wait $first"
+                sequence += f" & first=$!; sleep {delay/1000}; {press(second, 2)}; wait $first"
             # Dispatch starts in parallel with the timer. Compensate only the
             # screenshot time. Use reported timestamps, never sleep, for the actual gap.
             minimum = {"L1": 1200, "R2": 1000}.get(a.trigger, 0) if recovery and delay else 0
@@ -133,9 +148,17 @@ def main():
             errors = []
             for j, report in enumerate(reports, 1):
                 report["caseId"] = ("retrigger-rapid" if delay <= 500 else "retrigger-game-recovery") if delay else case
+                if a.auto_estimate:
+                    report["caseId"] = "guardians-auto-retrigger" if delay else "guardians-auto-facing"
                 errors.extend(verify(report))
+                intended = a.trigger if j == 1 else second
+                if report.get("appBuildCode", 0) >= 15 and (
+                        report.get("guardian") != a.guardian or report.get("followInput") != bool(a.auto_estimate)
+                        or report.get("trigger") != intended
+                        or report.get("adaptiveHorizontal") != bool(a.auto_estimate and intended == "L1")):
+                    errors.append("unexpected character, binding or auto mode")
                 if (report.get("profileId"), report.get("actionId"), report.get("facing")) != (
-                        "mame:grdians", ACTIONS[a.trigger], configured):
+                        "mame:grdians", ACTIONS[intended], a.auto_estimate or configured):
                     errors.append("wrong action or facing")
                 (a.output / f"{stem}-{j}.json").write_text(json.dumps(report, indent=2), encoding="utf8")
             actual = (reports[-1]["triggerNanos"] - reports[0]["triggerNanos"]) / 1e6
@@ -151,6 +174,7 @@ def main():
                 check_slot()
     finally:
         (a.output / "summary.json").write_text(json.dumps(dict(slot=a.slot, sha256=a.sha256,
+            guardian=a.guardian, second=second, autoEstimate=a.auto_estimate,
             oppositeControl=a.opposite, configuredFacing=configured, recovery=recovery, facing=a.facing, trigger=a.trigger, captureMs=a.capture_ms, trials=rows), indent=2), encoding="utf8")
         shell(f"{BROADCAST} --es facing {original} --ez configureOnly true")
     return int(any(row["errors"] for row in rows))

@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import retromacro.core.MacroTrigger
+import retromacro.core.Guardian
 
 /**
  * DEBUG-only diagnostic trigger; disabled by BuildConfig.DEBUG guard in release.
@@ -38,7 +39,14 @@ class MacroTestReceiver : BroadcastReceiver() {
         } else {
             if (intent.getBooleanExtra("mirror", false)) MacroTrigger.L3 else MacroTrigger.R3
         }
-        MacroRuntime.trigger(trigger,
+        val hero = intent.getStringExtra("guardian")?.let { name ->
+            Guardian.entries.firstOrNull { it.name == name } ?: return
+        } ?: MacroRuntime.guardian()
+        val estimate = intent.getStringExtra("estimate")?.let { value ->
+            if (MacroRuntime.facingMode() != MacroRuntime.FacingMode.FOLLOW_INPUT) return
+            retromacro.core.Facing.entries.firstOrNull { it.name == value } ?: return
+        }
+        MacroRuntime.trigger(trigger, hero = hero, testEstimate = estimate, move = intent.getStringExtra("move"),
             source = intent.getStringExtra("requestLabel")?.take(80) ?: "debug-broadcast",
             force = intent.getBooleanExtra("force", false))
     }

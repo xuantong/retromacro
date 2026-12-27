@@ -2,7 +2,9 @@
 
 Android 复古街机按键宏原型：通过 **AccessibilityService** 捕获手柄触发键，读取 RetroArch 的 UDP 状态与键盘配置，再经由 **Shizuku UserService** 注入带绝对时码的键盘事件。
 
-> 当前是 **M1 诊断开发版（v0.2.4-m1l）**：用户实测的连续施放、朝向与映射不足问题尚未完成游戏级验收。内置 SF2 和《电精2》两个 profile，仍为 Kotlin 数据，尚无外部配置导入/编辑 UI。
+> 当前是 **M1 诊断开发版（v0.2.6-m1n）**：用户实测的连续施放、朝向与映射不足问题尚未完成游戏级验收。内置 SF2 和《电精2》两个 profile，仍为 Kotlin 数据，支持在手机上按角色改绑，尚无外部配置导入。
+
+**m1n** 支持《电精2》八角色选人、分角色保存按键和导出[帧表](profiles/guardians.tsv)。FOLLOW_INPUT 下水平必杀会在一次按住攻击内覆盖两个方向顺序。连按等待跟随实际动作，适用于同招和水平、垂直必杀交替。详见[八角色配置和复测](docs/GUARDIANS_ROSTER.md)。
 
 m1l 增加可选的泽尔迪亚同招连按等待（LB 1.2 秒、RT 1 秒）。m1l 的固定朝向 LB、RT 单发已在一台手机通过左右各 30 次画面核验，合计 120/120。自动朝向和连续双发稳定率待验收。见[真机回放与交接](docs/GUARDIANS_REPLAY.md)。
 
@@ -25,7 +27,7 @@ m1j 新增逐事件输入报告、晚点中止、有界重触发和相对朝向�
 
 ## 已验证
 
-- **62 个 JVM 单元测试**（`./gradlew :core:test`）：含 profile/trigger、电精2 时间线、IPC 校验、方向冲突、取消竞态、相对朝向、有界重触发与可控时钟执行测试。报告工具另有 Python 单元测试。
+- **65 个 JVM 单元测试**（`./gradlew :core:test`）：含 profile/trigger、电精2 时间线、IPC 校验、方向冲突、取消竞态、相对朝向、有界重触发与可控时钟执行测试。报告工具另有 Python 单元测试。
 - **正向波动拳**：10 个全新 SF2 对局，8/10 在截图中直接抓到蓝色火球；日志 10/10 均有 `execute`。
 - **反向波动拳**：满血 2P（Ryu vs 空闲 Ken）存档状态下循环 8 次，8/8 命中（FIRE 像素或 Ken 血条掉血）。
 - **配置驱动重构后的 SF2 回归**：`trigger R3` → `profile=fbneo:sf2 action=hadoken mirror=false keyMap DOWN=20,RIGHT=22,Y=29`，抓到向右火球；`trigger L3` → `action=hadoken_mirror mirror=true keyMap DOWN=20,LEFT=21,Y=29`，在右侧朝左出招并击中 KEN。
@@ -93,7 +95,7 @@ RetroArch → FBNeo/SF2 或 MAME 2003-Plus/《电精2》
 # Windows: gradlew.bat :core:test :app:assembleDebug
 ```
 
-APK 输出：`app/build/outputs/apk/debug/app-debug.apk`（`0.2.4-m1l`，versionCode 13）。使用仓库中的 debug keystore，**不要用于发布签名**。`:app:assembleRelease` 可构建未签名 release APK；正式发布签名尚未配置。
+APK 输出：`app/build/outputs/apk/debug/app-debug.apk`（`0.2.6-m1n`，versionCode 15）。使用仓库中的 debug keystore，**不要用于发布签名**。`:app:assembleRelease` 可构建未签名 release APK；正式发布签名尚未配置。
 
 ## 运行前提
 

@@ -14,6 +14,9 @@ import retromacro.core.RetroArchGameResolver
 import retromacro.core.RetroArchKeyboard
 import retromacro.core.RetroPadButton
 import retromacro.core.Facing
+import retromacro.core.Guardian
+import retromacro.core.GuardianMoves
+import retromacro.core.GrdiansCombo
 import retromacro.core.TriggerAdmission
 import retromacro.core.TriggerMailbox
 import retromacro.core.ZeldiaRecovery
@@ -37,7 +40,8 @@ object MacroRuntime {
     private const val KEY_FACING_MODE = "facing_mode"
     enum class FacingMode { FOLLOW_INPUT, LEFT, RIGHT }
     private data class TriggerRequest(val id: Long, val trigger: MacroTrigger, val source: String,
-        val force: Boolean, val epoch: Long, val receivedNanos: Long, val facing: Facing, val expectedGame: GameContext?)
+        val force: Boolean, val epoch: Long, val receivedNanos: Long, val facing: Facing, val expectedGame: GameContext?,
+        val hero: Guardian, val move: String, val follow: Boolean, val testEstimate: Facing?)
 
     private lateinit var appContext: Context
     private val worker = Executors.newSingleThreadExecutor { r ->
@@ -49,6 +53,23 @@ object MacroRuntime {
     private val requests = TriggerMailbox<TriggerRequest>()
     private val recovery = ZeldiaRecovery()
     @Volatile private var injecting = false
+
+    private val settings get() = appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    fun guardian(): Guardian = Guardian.entries.firstOrNull { it.name == settings.getString("guardian", null) }
+        ?: Guardian.ZELDIA
+
+    fun selectGuardian(hero: Guardian) {
+        settings.edit().putString("guardian", hero.name).apply()
+    }
+
+    fun guardianBinding(hero: Guardian, trigger: MacroTrigger): String =
+        settings.getString("move.${hero.name}.${trigger.token}", null)
+            ?: GrdiansCombo.profile.triggerBindings.getValue(trigger)
+
+    fun bindGuardian(hero: Guardian, trigger: MacroTrigger, id: String) {
+        require(GuardianMoves.actions(hero).any { it.id == id })
+        settings.edit().putString("move.${hero.name}.${trigger.token}", id).apply()
+    }
 
     fun recoveryEnabled() = appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         .getBoolean("zeldia_recovery", false)
@@ -167,10 +188,12 @@ object MacroRuntime {
     }
 
     /** Manual diagnostics entry points bypass the foreground check, but never the UDP match. */
-    fun trigger(trigger: MacroTrigger, source: String, force: Boolean = false): Boolean {
+    fun trigger(trigger: MacroTrigger, source: String, force: Boolean = false,
+                hero: Guardian = guardian(), move: String? = null, testEstimate: Facing? = null): Boolean {
         val request = TriggerRequest(requestIds.incrementAndGet(), trigger, source, force,
-            cancellationEpoch.get(), SystemClock.elapsedRealtimeNanos(), facing(),
-            if (requests.isRunning()) lastGame else null)
+            cancellationEpoch.get(), SystemClock.elapsedRealtimeNanos(), testEstimate ?: facing(),
+            if (requests.isRunning()) lastGame else null, hero, move ?: guardianBinding(hero, trigger),
+            facingMode() == FacingMode.FOLLOW_INPUT, testEstimate)
         val admission = requests.offer(request)
         log("request=${request.id} $source admission=$admission facing=${request.facing}")
         if (admission != TriggerAdmission.START) return true
@@ -287,7 +310,7 @@ object MacroRuntime {
         var request = initial
         var waited = false
         while (recoveryEnabled() && request.epoch == cancellationEpoch.get()) {
-            val remaining = recovery.remaining(request.trigger, request.epoch, SystemClock.elapsedRealtimeNanos())
+            val remaining = recovery.remaining(request.trigger, request.epoch, SystemClock.elapsedRealtimeNanos(), request.hero, request.move)
             if (remaining <= 0) break
             if (!waited) {
                 request = request.copy(expectedGame = lastGame)
@@ -300,7 +323,7 @@ object MacroRuntime {
             request = newer
         }
         // A direction change during a buffered repeat can turn the player before injection.
-        runTrigger(if (waited) request.copy(facing = facing()) else request, waited)
+        runTrigger(if (request.follow && request.testEstimate == null) request.copy(facing = lastInputFacing) else request, waited)
     }
 
     private fun runTrigger(request: TriggerRequest, waited: Boolean) {
@@ -345,7 +368,10 @@ object MacroRuntime {
                 recordAttempt(request, "NO_PROFILE")
                 return
             }
-            val action = profile.actionFor(trigger)
+            val guardianGame = profile.id == GrdiansCombo.ID
+            val base = if (guardianGame) GuardianMoves.actions(request.hero).firstOrNull { it.id == request.move }
+                else profile.actionFor(trigger)
+            val action = if (guardianGame && request.follow && base != null) GuardianMoves.adaptive(base) else base
             if (action == null) {
                 log("$source: trigger=${trigger.token} 未绑定 profile=${profile.id}")
                 recordAttempt(request, "UNBOUND_TRIGGER")
@@ -353,6 +379,7 @@ object MacroRuntime {
             }
             val mirror = action.shouldMirror(request.facing)
             val keyMap = resolveKeyMap(MacroProfiles.requiredButtons(action, request.facing))
+            require(keyMap.values.distinct().size == keyMap.size) { "Conflicting keyboard bindings for ${action.id}" }
             val timeline = MacroScheduler.compile(
                 action.steps, profile.fps, mirrorHorizontal = mirror, keyMap = keyMap
             )
@@ -375,8 +402,10 @@ object MacroRuntime {
             val report = JSONObject(service.execute(offsets, actions, keys, InputDevice.SOURCE_KEYBOARD,
                 deviceId(), generation, (1_000_000_000.0 / profile.fps).toLong().coerceAtLeast(1)))
             if (report.getString("outcome") == "COMPLETED_INPUT") {
-                recovery.completed(profile.id, trigger, epoch, started)
+                recovery.completed(profile.id, trigger, epoch, started, request.hero, action.id)
             }
+            if (guardianGame) report.put("guardian", request.hero.name).put("followInput", request.follow)
+                .put("adaptiveHorizontal", action !== base)
             report.put("profileId", profile.id).put("actionId", action.id).put("fps", profile.fps)
                 .put("startedNanos", started).put("waitedForRecovery", waited)
                 .put("queueNanos", preparationStarted - request.receivedNanos)

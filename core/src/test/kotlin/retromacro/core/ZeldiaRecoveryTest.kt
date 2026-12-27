@@ -17,7 +17,8 @@ class ZeldiaRecoveryTest {
     @Test fun cancelOtherActionsAndOtherProfilesNeverInheritDelay() {
         recovery.completed(GrdiansCombo.ID, MacroTrigger.L1, 1, 0)
         assertEquals(0L, recovery.remaining(MacroTrigger.L1, 2, 1))
-        assertEquals(0L, recovery.remaining(MacroTrigger.R2, 1, 1))
+        assertEquals(1_199_999_999L, recovery.remaining(MacroTrigger.R2, 1, 1))
+        assertEquals(0L, recovery.remaining(MacroTrigger.L2, 1, 1))
         recovery.completed("sf2", MacroTrigger.L1, 1, 0)
         assertEquals(0L, recovery.remaining(MacroTrigger.L1, 1, 1))
     }

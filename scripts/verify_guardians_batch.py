@@ -55,6 +55,8 @@ def audit(folder):
     cases = {"L1": "guardians-special-lr-idle", "R2": "guardians-special-du-idle"}
     if summary.get("oppositeControl"):
         raise ValueError("negative controls cannot be counted as confirmed single moves")
+    if summary.get("autoEstimate") or summary.get("guardian", "ZELDIA") != "ZELDIA":
+        raise ValueError("only fixed-mode Zeldia cases can use this baseline")
     if trigger not in cases or facing not in ("LEFT", "RIGHT"):
         raise ValueError("only fixed-facing LB/RT supported")
     if (env["saveStateChecksum"] != summary["sha256"] or env["actualFacing"] != facing
