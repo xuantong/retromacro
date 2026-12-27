@@ -1,5 +1,18 @@
 # 《电精2》存档回放与交接
 
+## m1l 单发验收
+
+构建 13，代码 b8565f2，开启泽尔迪亚连续施放。按[汇总](../acceptance/guardians-single-m1l.json)核对同一会话下 120 份输入报告和 120 张截图，逐张确认招式。四组均通过固定存档的单发门槛。
+
+| 动作 | 朝左 | 朝右 | 最大输入晚点 |
+|---|---|---|---|
+| LB 螺旋奔袭 | 30/30 | 30/30 | 1.109 ms |
+| RT 羽翼折 | 30/30 | 30/30 | 4.282 ms |
+
+固定实际朝向，故意反转 LB 方向顺序。左 3 次、右 3 次的输入均完成，但 420 ms 采样点均未见螺旋奔袭，角色留在原位。实战若角色和 FOLLOW_INPUT 估计不一致，优先核查这一点。当前无法直接观测游戏朝向。该对照不能证明受击、锁向、跨设备时同样有效。
+
+取消试验中两次 LB 请求相隔约 192 ms。第一招完成，等待期间发出取消，第二次报告 CANCELLED_BEFORE_PREPARATION，无第二组注入。结束后游戏暂停，槽位回到 0，原档 SHA-256 未变。手机保留测试槽 2/3/4、FOLLOW_INPUT 和已开启的实验开关。
+
 ## 已建立的对照
 
 OnePlus 8T KB2000，Android 14，Shizuku shell UID 2000，RetroArch 1.22.2_GIT，MAME 2003-Plus a60dad8，正常速度，音频同步开、视频同步关、线程视频开、输入轮询 2，关闭预运行与倒带。Classic / RetroPad 输入，键盘设备 1，B=z，左右上下为方向键。核心覆盖文件仅设置触摸布局和倒带，未发现该核心的 remap。使用 debug 广播，不需要接手柄。
@@ -44,3 +57,12 @@ LB 看水平冲刺、伸臂方向与紫色翼残影，RT 看羽翼上挑与腾�
 - [m1l 连按实测](../acceptance/guardians-repeat-m1l.json)含两侧、两招的 100/250/500/750/1000/1500 毫秒目标间隔，另有四组快速双按关键帧，共 28 组、56 份输入报告通过。约 100 毫秒快速双按的关键帧组，LB 实际起始间隔左 1233、右 1235 ms，RT 左 1039、右 1034 ms。可见水平冲刺或羽翼腾空在后段再次出现。截屏采样稀疏，尤其靠墙受遮挡，不能据此推算双发稳定率或认定每次都有两招。
 - 复跑关键帧可加 `--intervals 100 --frames`，每次尝试多取四张 PNG，慢速设备可能重复末帧。命令通过 ADB 捕获屏幕，保持游戏前台并避免通知露出个人信息。此机 screenrecord 连帮助命令也异常退出。正式双发验收需逐段确认起手、收招与再起手。
 - 可先运行 `python scripts/verify_guardians_batch.py device-assets/right-single --prepare-review` 创建默认未核验的 review.json，不覆盖已有观察。填写独立观察后去掉该参数执行审计。
+## 跨批次核对
+
+四组在同一应用会话中完成后，运行以下命令。汇总只包含构建信息、存档与本地观察文件摘要、例数和最大晚点。复查图像仍需原始证据。审计不会把其他设备、会话、重复请求或反向对照拼到同一组。
+
+```powershell
+python scripts/summarize_guardians.py device-assets/review-lb-R device-assets/review-rt-R device-assets/review-lb-L device-assets/review-rt-L
+```
+
+反向对照保持存档与 `--facing` 描述的实际朝向一致，另加 `--opposite`。例如槽 3 用 `--facing RIGHT --opposite --trigger L1 --trials 3 --capture-ms 420`。脚本仅翻转要发送的横向顺序，标记单独的对照用例，不能计入正向通过数。

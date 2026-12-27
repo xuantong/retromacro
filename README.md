@@ -4,7 +4,7 @@ Android 复古街机按键宏原型：通过 **AccessibilityService** 捕获手�
 
 > 当前是 **M1 诊断开发版（v0.2.4-m1l）**：用户实测的连续施放、朝向与映射不足问题尚未完成游戏级验收。内置 SF2 和《电精2》两个 profile，仍为 Kotlin 数据，尚无外部配置导入/编辑 UI。
 
-m1l 增加可选的泽尔迪亚同招连按等待（LB 1.2 秒、RT 1 秒）。m1j 的固定朝向 LB 单发已在一台手机通过左右各 30 次画面核验。见[真机回放与交接](docs/GUARDIANS_REPLAY.md)。
+m1l 增加可选的泽尔迪亚同招连按等待（LB 1.2 秒、RT 1 秒）。m1l 的固定朝向 LB、RT 单发已在一台手机通过左右各 30 次画面核验，合计 120/120。自动朝向和连续双发稳定率待验收。见[真机回放与交接](docs/GUARDIANS_REPLAY.md)。
 
 m1j 新增逐事件输入报告、晚点中止、有界重触发和相对朝向，推进定位“输入完成但没出招”。**COMPLETED_INPUT 不等于技能成功**。项目优先按键较少的横板过关游戏和可共享配置；后续按 [验收基线](docs/ACCEPTANCE_BASELINE.md)、[配置复用边界](docs/CONFIG_COMPATIBILITY.md)及 [路线图](docs/ROADMAP.md)推进。m1i 的实体输入检查保留在 [历史记录](docs/RELIABILITY_REVIEW.md)，不代表 m1j 的稳定施放已通过。
 

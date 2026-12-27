@@ -23,6 +23,8 @@ def main():
     p.add_argument("--slot", required=True, type=int)
     p.add_argument("--sha256", required=True)
     p.add_argument("--facing", choices=["LEFT", "RIGHT"], required=True)
+    p.add_argument("--opposite", action="store_true",
+                   help="negative control: send opposite LB mapping, keep --facing equal to actual fixture")
     p.add_argument("--trigger", choices=ACTIONS, default="L1")
     p.add_argument("--trials", type=int, default=1)
     p.add_argument("--intervals", type=int, nargs="+", default=[0],
@@ -35,6 +37,10 @@ def main():
     if not (0 <= a.slot <= 999 and 1 <= a.trials <= 100 and 250 <= a.capture_ms <= 3000
             and all(0 <= i <= 5000 for i in a.intervals)):
         p.error("invalid slot, count or timing")
+
+    if a.opposite and (a.trigger != "L1" or any(a.intervals)):
+        p.error("--opposite is only for single LB controls")
+    configured = ({"LEFT": "RIGHT", "RIGHT": "LEFT"}[a.facing] if a.opposite else a.facing)
 
     def adb(*args):
         return subprocess.check_output([a.adb, "-s", a.serial, *args], timeout=20)
@@ -61,11 +67,13 @@ def main():
     token = uuid.uuid4().hex
     case = {"L1": "guardians-special-lr-idle", "R2": "guardians-special-du-idle",
             "R1": "guardians-combo-target", "L2": "guardians-guard-energy"}[a.trigger]
+    if a.opposite:
+        case = "guardians-lr-opposite-control"
     try:
         for delay in a.intervals * a.trials:
             n = len(rows) + 1
             label = f"replay:{token}:{n}:"
-            cmd = f"{BROADCAST} --es facing {a.facing} --es trigger {a.trigger} --es requestLabel {label}"
+            cmd = f"{BROADCAST} --es facing {configured} --es trigger {a.trigger} --es requestLabel {label}"
             # Run both broadcasts on-device, without the host/Wi-Fi round trip.
             sequence = cmd + "1"
             if delay:
@@ -127,7 +135,7 @@ def main():
                 report["caseId"] = ("retrigger-rapid" if delay <= 500 else "retrigger-game-recovery") if delay else case
                 errors.extend(verify(report))
                 if (report.get("profileId"), report.get("actionId"), report.get("facing")) != (
-                        "mame:grdians", ACTIONS[a.trigger], a.facing):
+                        "mame:grdians", ACTIONS[a.trigger], configured):
                     errors.append("wrong action or facing")
                 (a.output / f"{stem}-{j}.json").write_text(json.dumps(report, indent=2), encoding="utf8")
             actual = (reports[-1]["triggerNanos"] - reports[0]["triggerNanos"]) / 1e6
@@ -143,7 +151,7 @@ def main():
                 check_slot()
     finally:
         (a.output / "summary.json").write_text(json.dumps(dict(slot=a.slot, sha256=a.sha256,
-            recovery=recovery, facing=a.facing, trigger=a.trigger, captureMs=a.capture_ms, trials=rows), indent=2), encoding="utf8")
+            oppositeControl=a.opposite, configuredFacing=configured, recovery=recovery, facing=a.facing, trigger=a.trigger, captureMs=a.capture_ms, trials=rows), indent=2), encoding="utf8")
         shell(f"{BROADCAST} --es facing {original} --ez configureOnly true")
     return int(any(row["errors"] for row in rows))
 

@@ -18,8 +18,8 @@
     "facingMode", "actualFacing", "healthAndEnergy", "inputPath", "profileRevision"
   ],
   "cases": [
-    {"id": "guardians-special-lr-idle", "profile": "mame:grdians", "action": "universal_special_lr", "facings": ["LEFT", "RIGHT"], "characters": ["Zeldia"], "status": "M1J_FIXED_FACING_ADB_VERIFIED_ONLY", "evidence": "../docs/GUARDIANS_REPLAY.md"},
-    {"id": "guardians-special-du-idle", "profile": "mame:grdians", "action": "universal_special_du", "facings": ["LEFT", "RIGHT"], "characters": ["Zeldia"], "status": "MOVE_VERIFICATION_PENDING"},
+    {"id": "guardians-special-lr-idle", "profile": "mame:grdians", "action": "universal_special_lr", "facings": ["LEFT", "RIGHT"], "characters": ["Zeldia"], "status": "M1L_FIXED_FACING_ADB_VERIFIED_ONLY", "evidence": "guardians-single-m1l.json"},
+    {"id": "guardians-special-du-idle", "profile": "mame:grdians", "action": "universal_special_du", "facings": ["LEFT", "RIGHT"], "characters": ["Zeldia"], "status": "M1L_FIXED_FACING_ADB_VERIFIED_ONLY", "evidence": "guardians-single-m1l.json"},
     {"id": "guardians-combo-target", "profile": "mame:grdians", "action": "attack_combo", "facings": ["LEFT", "RIGHT"], "characters": ["Zeldia"], "requires": "same enemy distance and enemy state before every trial", "status": "MOVE_VERIFICATION_PENDING"},
     {"id": "guardians-guard-energy", "profile": "mame:grdians", "action": "guard_attack_ab", "requires": "same sufficient energy and idle state before every trial", "status": "MOVE_VERIFICATION_PENDING"},
     {"id": "retrigger-rapid", "triggerIntervalsMs": [100, 250, 500], "expected": "one active plus one latest pending, replacements reported, no unbounded queue or stuck key", "gameResult": "must be observed separately"},

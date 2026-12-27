@@ -78,7 +78,7 @@ python scripts/verify_execution_report.py <trial-001.json> --require-game-succes
 
 ## 固定存档回放
 
-见[泽尔迪亚回放、逐帧判据和进度](GUARDIANS_REPLAY.md)。m1j 的固定左右 LB 单发已达到单场景门槛。连续施放、其他动作和设备迁移独立验收。
+见[泽尔迪亚回放、逐帧判据和进度](GUARDIANS_REPLAY.md)。m1l 固定左右 LB 与 RT 单发共 120/120，通过这一设备与场景的 L3 单发门槛。连续施放、其他动作和设备迁移独立验收。
 
 ## 早期输入样本
 

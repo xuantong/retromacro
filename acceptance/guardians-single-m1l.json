@@ -1,0 +1,39 @@
+{
+  "appBuildCode": 13,
+  "appVersion": "0.2.4-m1l",
+  "batches": {
+    "L1-LEFT": {
+      "captureMs": 420,
+      "confirmed": 30,
+      "maxLatenessNanos": 1003750,
+      "reviewSha256": "0918a025f2f58a5e7bf48b26bf986acc8c9726655e3698c689ec37fb8a4d3d0b"
+    },
+    "L1-RIGHT": {
+      "captureMs": 420,
+      "confirmed": 30,
+      "maxLatenessNanos": 1108490,
+      "reviewSha256": "8bd927ed991bd140c086487234298b4d158ddca1cb45bd08e786fba0731db5fc"
+    },
+    "R2-LEFT": {
+      "captureMs": 530,
+      "confirmed": 30,
+      "maxLatenessNanos": 1601927,
+      "reviewSha256": "cf037f7048ce9038365a5aa0d8884f9499445dddc6ebf0fc896e8b0196b2bd9f"
+    },
+    "R2-RIGHT": {
+      "captureMs": 530,
+      "confirmed": 30,
+      "maxLatenessNanos": 4281354,
+      "reviewSha256": "fd4446a4bfa0e3d1a39cce057cf8c33e9861175d0c71fc5cf904f780ad438aae"
+    }
+  },
+  "fixture": "../docs/GUARDIANS_REPLAY.md",
+  "profileRevision": "b8565f2",
+  "recovery": true,
+  "schemaVersion": 1,
+  "scope": "fixed-state ADB single move only",
+  "stateSha256": {
+    "LEFT": "7ba1c6710b86cf567ea00475507103596028f94806eef359285c6aa49263c40c",
+    "RIGHT": "13db563c35e89b26c4249928208ec208307aedc48fb2972a41f8a7854629684a"
+  }
+}

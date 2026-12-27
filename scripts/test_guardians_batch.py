@@ -53,3 +53,21 @@ class ReviewTests(unittest.TestCase):
             (folder / "summary.json").write_text(json.dumps({"trials": [dict(delayMs=100)]}))
             with self.assertRaises(ValueError):
                 prepare_review(folder)
+
+class SuiteTests(unittest.TestCase):
+    def test_incomplete_suite_is_rejected(self):
+        from summarize_guardians import summarize
+        with self.assertRaises(ValueError):
+            summarize([])
+
+    def test_negative_control_is_not_an_ordinary_trial(self):
+        from pathlib import Path
+        import tempfile
+        from verify_guardians_batch import audit
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            (folder / "summary.json").write_text('{"trigger":"L1","facing":"LEFT","oppositeControl":true}')
+            (folder / "environment.json").write_text('{}')
+            (folder / "review.json").write_text('[]')
+            with self.assertRaisesRegex(ValueError, "negative controls"):
+                audit(folder)
