@@ -41,7 +41,7 @@ object MacroRuntime {
     enum class FacingMode { FOLLOW_INPUT, LEFT, RIGHT }
     private data class TriggerRequest(val id: Long, val trigger: MacroTrigger, val source: String,
         val force: Boolean, val epoch: Long, val receivedNanos: Long, val facing: Facing, val expectedGame: GameContext?,
-        val hero: Guardian, val move: String, val follow: Boolean, val testEstimate: Facing?)
+        val hero: Guardian, val move: String, val follow: Boolean, val testEstimate: Facing?, val testSuperFrames: Int)
 
     private lateinit var appContext: Context
     private val worker = Executors.newSingleThreadExecutor { r ->
@@ -189,11 +189,12 @@ object MacroRuntime {
 
     /** Manual diagnostics entry points bypass the foreground check, but never the UDP match. */
     fun trigger(trigger: MacroTrigger, source: String, force: Boolean = false,
-                hero: Guardian = guardian(), move: String? = null, testEstimate: Facing? = null): Boolean {
+                hero: Guardian = guardian(), move: String? = null, testEstimate: Facing? = null,
+                testSuperFrames: Int = 0): Boolean {
         val request = TriggerRequest(requestIds.incrementAndGet(), trigger, source, force,
             cancellationEpoch.get(), SystemClock.elapsedRealtimeNanos(), testEstimate ?: facing(),
             if (requests.isRunning()) lastGame else null, hero, move ?: guardianBinding(hero, trigger),
-            facingMode() == FacingMode.FOLLOW_INPUT, testEstimate)
+            facingMode() == FacingMode.FOLLOW_INPUT, testEstimate, testSuperFrames)
         val admission = requests.offer(request)
         log("request=${request.id} $source admission=$admission facing=${request.facing}")
         if (admission != TriggerAdmission.START) return true
@@ -371,7 +372,7 @@ object MacroRuntime {
             val guardianGame = profile.id == GrdiansCombo.ID
             val base = if (guardianGame) GuardianMoves.actions(request.hero).firstOrNull { it.id == request.move }
                 else profile.actionFor(trigger)
-            val action = if (guardianGame && request.follow && base != null) GuardianMoves.adaptive(base) else base
+            val action = if (guardianGame && request.follow && base != null) GuardianMoves.adaptive(base, request.hero) else base
             if (action == null) {
                 log("$source: trigger=${trigger.token} 未绑定 profile=${profile.id}")
                 recordAttempt(request, "UNBOUND_TRIGGER")
@@ -380,8 +381,11 @@ object MacroRuntime {
             val mirror = action.shouldMirror(request.facing)
             val keyMap = resolveKeyMap(MacroProfiles.requiredButtons(action, request.facing))
             require(keyMap.values.distinct().size == keyMap.size) { "Conflicting keyboard bindings for ${action.id}" }
+            val steps = if (BuildConfig.DEBUG && guardianGame && action.id == "super" &&
+                request.testSuperFrames in 1..8) GuardianMoves.probeSuper(action, request.testSuperFrames)
+                else action.steps
             val timeline = MacroScheduler.compile(
-                action.steps, profile.fps, mirrorHorizontal = mirror, keyMap = keyMap
+                steps, profile.fps, mirrorHorizontal = mirror, keyMap = keyMap
             )
             val offsets = timeline.map { it.offsetNanos }.toLongArray()
             val actions = timeline.map {
@@ -404,6 +408,7 @@ object MacroRuntime {
             if (report.getString("outcome") == "COMPLETED_INPUT") {
                 recovery.completed(profile.id, trigger, epoch, started, request.hero, action.id)
             }
+            if (steps !== action.steps) report.put("testSuperFrames", request.testSuperFrames)
             if (guardianGame) report.put("guardian", request.hero.name).put("followInput", request.follow)
                 .put("adaptiveHorizontal", action !== base)
             report.put("profileId", profile.id).put("actionId", action.id).put("fps", profile.fps)

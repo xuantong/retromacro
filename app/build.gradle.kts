@@ -15,8 +15,8 @@ android {
         applicationId = "retromacro.app"
         minSdk = 30
         targetSdk = 35
-        versionCode = 15
-        versionName = "0.2.6-m1n"
+        versionCode = 18
+        versionName = "0.2.7-m1q"
     }
 
     compileOptions {

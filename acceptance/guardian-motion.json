@@ -1,0 +1,4068 @@
+{
+  "schema": 1,
+  "runs": {
+    "motion": {
+      "03-01-L1+L1": {
+        "build": 15,
+        "guardian": "ZELDIA",
+        "fixture": "13db563c35e89b26c4249928208ec208307aedc48fb2972a41f8a7854629684a",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          8.0,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "fa5cad83ce1e6bfa27d803678f41809c5920b95b4ab545c597fa54cd449a2af7",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1252.6,
+        "comparison": "EXTRA_SPEND"
+      },
+      "03-01-L1+R2": {
+        "build": 15,
+        "guardian": "ZELDIA",
+        "fixture": "13db563c35e89b26c4249928208ec208307aedc48fb2972a41f8a7854629684a",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          5.8,
+          6.5,
+          9.0,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "3de0d91b1bf6dd5b8083c6cc6f2c437884aed2b555481471db3b01814023c98f",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1249.4,
+        "comparison": "EXTRA_SPEND"
+      },
+      "03-01-L1": {
+        "build": 15,
+        "guardian": "ZELDIA",
+        "fixture": "13db563c35e89b26c4249928208ec208307aedc48fb2972a41f8a7854629684a",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          8.0,
+          8.0
+        ],
+        "inputErrors": [],
+        "frameSet": "58ce72eb90cf18f3f4d324e3f09f832470c51abfb9e3b639d2962fe6fc2c73d4",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "03-01-R2+L1": {
+        "build": 15,
+        "guardian": "ZELDIA",
+        "fixture": "13db563c35e89b26c4249928208ec208307aedc48fb2972a41f8a7854629684a",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          5.8,
+          5.8,
+          6.5,
+          7.5,
+          7.5,
+          7.5
+        ],
+        "inputErrors": [],
+        "frameSet": "d7be225278e4be574233615ac35a3c39a10c87465bef27aad0827d86756a0398",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1056.1,
+        "comparison": "EXTRA_SPEND"
+      },
+      "03-01-R2+R2": {
+        "build": 15,
+        "guardian": "ZELDIA",
+        "fixture": "13db563c35e89b26c4249928208ec208307aedc48fb2972a41f8a7854629684a",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_du"
+        ],
+        "power": [
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          7.8,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "d8f5e77fa6048bd1cf13465e717f62dc32511f3dae46543bda47a314ec11b953",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1050.5,
+        "comparison": "EXTRA_SPEND"
+      },
+      "03-01-R2": {
+        "build": 15,
+        "guardian": "ZELDIA",
+        "fixture": "13db563c35e89b26c4249928208ec208307aedc48fb2972a41f8a7854629684a",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          9.2,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "a54e24dcc61b3432c4ac67021a4cb2d17f2c9a723df2c4f854df5d1dce3fe934",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "04-01-L1+L1": {
+        "build": 15,
+        "guardian": "ZELDIA",
+        "fixture": "7ba1c6710b86cf567ea00475507103596028f94806eef359285c6aa49263c40c",
+        "estimate": "RIGHT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          5.8,
+          5.8,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "b149cb0ba97f0dfafa4c90a706ce2122b26011a6a70ab6b72b14eceeaa01233e",
+        "visualIssues": [],
+        "gameResult": "PARTIAL",
+        "startGapMs": 1255.3,
+        "comparison": "EXTRA_SPEND"
+      },
+      "04-01-L1+R2": {
+        "build": 15,
+        "guardian": "ZELDIA",
+        "fixture": "7ba1c6710b86cf567ea00475507103596028f94806eef359285c6aa49263c40c",
+        "estimate": "RIGHT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          5.8,
+          5.8,
+          7.5,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "5278d65005c5d87b7cddb563ad440f165c0b4f3a686a73aacaebbc11980fdcaa",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1241.1,
+        "comparison": "EXTRA_SPEND"
+      },
+      "04-01-L1": {
+        "build": 15,
+        "guardian": "ZELDIA",
+        "fixture": "7ba1c6710b86cf567ea00475507103596028f94806eef359285c6aa49263c40c",
+        "estimate": "RIGHT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "87f20c1505c6e56a99988a5dfbadf133a55af7c724a473952db7b45efb9823e0",
+        "visualIssues": [],
+        "gameResult": "PARTIAL"
+      },
+      "04-01-R2+L1": {
+        "build": 15,
+        "guardian": "ZELDIA",
+        "fixture": "7ba1c6710b86cf567ea00475507103596028f94806eef359285c6aa49263c40c",
+        "estimate": "RIGHT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_lr"
+        ],
+        "power": [
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          7.2,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "1c2fcee2f3d9bf50e934ddd985513cedb1f2776524dd28ae7f828a7ff42fd21a",
+        "visualIssues": [],
+        "gameResult": "PARTIAL",
+        "startGapMs": 1044.1,
+        "comparison": "EXTRA_SPEND"
+      },
+      "04-01-R2+R2": {
+        "build": 15,
+        "guardian": "ZELDIA",
+        "fixture": "7ba1c6710b86cf567ea00475507103596028f94806eef359285c6aa49263c40c",
+        "estimate": "RIGHT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          5.8,
+          9.4,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "f94da7a3f9a279d7ec6dfa38b4c633f8fa3c020293c40e4ace90928f5da9bc5f",
+        "visualIssues": [],
+        "gameResult": "PARTIAL",
+        "startGapMs": 1049.8,
+        "comparison": "EXTRA_SPEND"
+      },
+      "04-01-R2": {
+        "build": 15,
+        "guardian": "ZELDIA",
+        "fixture": "7ba1c6710b86cf567ea00475507103596028f94806eef359285c6aa49263c40c",
+        "estimate": "RIGHT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "07396da6b9d0fe607a960feade9ef1d93b94a7dd8f8859d53c464d4f381eaa81",
+        "visualIssues": [],
+        "gameResult": "PARTIAL"
+      },
+      "06-01-L1+L1": {
+        "build": 15,
+        "guardian": "JINREI",
+        "fixture": "bf6a6c5880396f0cd8debb6113f987331412fcb94f5878306121fa5b178d58d9",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          5.8,
+          6.7,
+          7.7,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "8c2c866638261bd30bae04e36225c0c3a1bd6fb9f9a6862bc24672c87118d827",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1236.3,
+        "comparison": "EXTRA_SPEND"
+      },
+      "06-01-L1+R2": {
+        "build": 15,
+        "guardian": "JINREI",
+        "fixture": "bf6a6c5880396f0cd8debb6113f987331412fcb94f5878306121fa5b178d58d9",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7
+        ],
+        "inputErrors": [],
+        "frameSet": "71eb7f4e732032a809cfc4c8a786bde638ebe2ccee41ba7d51572e9428525170",
+        "visualIssues": [],
+        "gameResult": "NOT_SEEN",
+        "startGapMs": 1255.3,
+        "comparison": "NO_CLEAR_SECOND_SPEND"
+      },
+      "06-01-L1": {
+        "build": 15,
+        "guardian": "JINREI",
+        "fixture": "bf6a6c5880396f0cd8debb6113f987331412fcb94f5878306121fa5b178d58d9",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          9.0,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "5af07a02bbc31cacfa0083805c61b4d3f30b57078b6fa627245086382449a979",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "06-01-R2+L1": {
+        "build": 15,
+        "guardian": "JINREI",
+        "fixture": "bf6a6c5880396f0cd8debb6113f987331412fcb94f5878306121fa5b178d58d9",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_lr"
+        ],
+        "power": [
+          7.7,
+          7.7,
+          6.5,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "803bf9bcba495099578701a6b8eff33e075a1f1eef40f02833405c68f82ad1af",
+        "visualIssues": [],
+        "gameResult": "PARTIAL",
+        "startGapMs": 1035.5,
+        "comparison": "NO_CLEAR_SECOND_SPEND"
+      },
+      "06-01-R2+R2": {
+        "build": 15,
+        "guardian": "JINREI",
+        "fixture": "bf6a6c5880396f0cd8debb6113f987331412fcb94f5878306121fa5b178d58d9",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          5.8,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "356969862a40aabb58746de26aa1f2726fdb9c1fe1bb0b51111049830179da8c",
+        "visualIssues": [],
+        "gameResult": "PARTIAL",
+        "startGapMs": 1034.0,
+        "comparison": "EXTRA_SPEND"
+      },
+      "06-01-R2": {
+        "build": 15,
+        "guardian": "JINREI",
+        "fixture": "bf6a6c5880396f0cd8debb6113f987331412fcb94f5878306121fa5b178d58d9",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          8.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "610c058263a8c8b525b70a124ccd1ffd01ab1fdaa424f5397c297a21e4180654",
+        "visualIssues": [],
+        "gameResult": "PARTIAL"
+      },
+      "07-01-L1+L1": {
+        "build": 15,
+        "guardian": "SKULLBYULE",
+        "fixture": "ab4229e38191a96e224d20e1dcc5c7fa81b0a32ccb2eb3bd1512a228a6e9a9b6",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          5.8,
+          5.8,
+          6.3,
+          6.3,
+          6.3,
+          6.3
+        ],
+        "inputErrors": [],
+        "frameSet": "32710435f1423794b091c6bbf48896ebf0dfaa1c4587b1f49b3f08a1cbede4e1",
+        "visualIssues": [],
+        "gameResult": "PARTIAL",
+        "startGapMs": 1254.8,
+        "comparison": "EXTRA_SPEND"
+      },
+      "07-01-L1+R2": {
+        "build": 15,
+        "guardian": "SKULLBYULE",
+        "fixture": "ab4229e38191a96e224d20e1dcc5c7fa81b0a32ccb2eb3bd1512a228a6e9a9b6",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          5.8,
+          6.3,
+          7.3,
+          7.3,
+          8.2,
+          8.4
+        ],
+        "inputErrors": [],
+        "frameSet": "57539acb914a9b76da32f5bf6af8a0b6dcca67cf06cb81fc4ade784759bec612",
+        "visualIssues": [],
+        "gameResult": "PARTIAL",
+        "startGapMs": 1261.3,
+        "comparison": "EXTRA_SPEND"
+      },
+      "07-01-L1": {
+        "build": 15,
+        "guardian": "SKULLBYULE",
+        "fixture": "ab4229e38191a96e224d20e1dcc5c7fa81b0a32ccb2eb3bd1512a228a6e9a9b6",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          8.4,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "f2de2c5ba84b870196e1e48b9ff74b1af75c7366e4493ffaeb2967b7c6977d61",
+        "visualIssues": [],
+        "gameResult": "PARTIAL"
+      },
+      "07-01-R2+L1": {
+        "build": 15,
+        "guardian": "SKULLBYULE",
+        "fixture": "ab4229e38191a96e224d20e1dcc5c7fa81b0a32ccb2eb3bd1512a228a6e9a9b6",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_lr"
+        ],
+        "power": [
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          7.3,
+          7.5,
+          7.5,
+          9.0
+        ],
+        "inputErrors": [],
+        "frameSet": "7b890f74c8e6123d4244570538284cd12c2d9d7b2092034c38856f4bd86062e1",
+        "visualIssues": [],
+        "gameResult": "PARTIAL",
+        "startGapMs": 1038.3,
+        "comparison": "EXTRA_SPEND"
+      },
+      "07-01-R2+R2": {
+        "build": 15,
+        "guardian": "SKULLBYULE",
+        "fixture": "ab4229e38191a96e224d20e1dcc5c7fa81b0a32ccb2eb3bd1512a228a6e9a9b6",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_du"
+        ],
+        "power": [
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          7.2,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "743ca6dfbded6d1bec9748b4ab60aade8916528fe7418a4360139549df5c2d84",
+        "visualIssues": [],
+        "gameResult": "PARTIAL",
+        "startGapMs": 1034.2,
+        "comparison": "EXTRA_SPEND"
+      },
+      "07-01-R2": {
+        "build": 15,
+        "guardian": "SKULLBYULE",
+        "fixture": "ab4229e38191a96e224d20e1dcc5c7fa81b0a32ccb2eb3bd1512a228a6e9a9b6",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          8.2,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "1268e857777b470993b7358a68f926867b23651cc8c3b350951eb8faf90c0254",
+        "visualIssues": [],
+        "gameResult": "PARTIAL"
+      },
+      "10-01-L1+L1": {
+        "build": 15,
+        "guardian": "BELVA",
+        "fixture": "62643611496f29012fd4bae2e647934cfec30a55b2e7b838980ce2f64cd15edf",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          6.5,
+          9.0,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "cbdacc4511f9a710b679ab37e8155e4893a406e46ed0d2e0d52d39e2962f42e0",
+        "visualIssues": [],
+        "gameResult": "PARTIAL",
+        "startGapMs": 1237.9,
+        "comparison": "EXTRA_SPEND"
+      },
+      "10-01-L1+R2": {
+        "build": 15,
+        "guardian": "BELVA",
+        "fixture": "62643611496f29012fd4bae2e647934cfec30a55b2e7b838980ce2f64cd15edf",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          8.2,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "c6ea21afce5b4e63508647d06c27554012b40c82613a8585c8f3b35c5dcccabf",
+        "visualIssues": [],
+        "gameResult": "PARTIAL",
+        "startGapMs": 1239.7,
+        "comparison": "EXTRA_SPEND"
+      },
+      "10-01-L1": {
+        "build": 15,
+        "guardian": "BELVA",
+        "fixture": "62643611496f29012fd4bae2e647934cfec30a55b2e7b838980ce2f64cd15edf",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          8.4,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "ecb52eb0734c5d3712f3f285e603dbe9908025c1255cdf47c7b9b3e38d4be2e2",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "10-01-R2+L1": {
+        "build": 15,
+        "guardian": "BELVA",
+        "fixture": "62643611496f29012fd4bae2e647934cfec30a55b2e7b838980ce2f64cd15edf",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          5.8,
+          5.8,
+          7.1,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "cc985d469b33acb0efa2a020fd5596945be0e60a5a229c6649876b4356c0b4e6",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1053.4,
+        "comparison": "EXTRA_SPEND"
+      },
+      "10-01-R2+R2": {
+        "build": 15,
+        "guardian": "BELVA",
+        "fixture": "62643611496f29012fd4bae2e647934cfec30a55b2e7b838980ce2f64cd15edf",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_du"
+        ],
+        "power": [
+          7.7,
+          7.7,
+          6.1,
+          6.3,
+          7.5,
+          7.5,
+          8.2,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "0a6d3ba16f86c0cdab96addbd070d6ff62e4cddba476b61329c28b486e41316e",
+        "visualIssues": [],
+        "gameResult": "PARTIAL",
+        "startGapMs": 1045.2,
+        "comparison": "EXTRA_SPEND"
+      },
+      "10-01-R2": {
+        "build": 15,
+        "guardian": "BELVA",
+        "fixture": "62643611496f29012fd4bae2e647934cfec30a55b2e7b838980ce2f64cd15edf",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          7.7,
+          7.7,
+          8.2,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "d70843ca92041405dab0f69f2d788baf3251d6925d18cd3946c8196a96ab46e6",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "11-01-L1+L1": {
+        "build": 15,
+        "guardian": "TULKS",
+        "fixture": "a6ed781510fde9ca08bfda6ea2f8e857f192dbe4250185207f206793b2a08c35",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          6.1,
+          6.1,
+          7.7,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "cd5078581212a9b37ad4ec2f7f043ed9ab366252256644ad34d11c4eda6701e8",
+        "visualIssues": [],
+        "gameResult": "PARTIAL",
+        "startGapMs": 1247.6,
+        "comparison": "EXTRA_SPEND"
+      },
+      "11-01-L1+R2": {
+        "build": 15,
+        "guardian": "TULKS",
+        "fixture": "a6ed781510fde9ca08bfda6ea2f8e857f192dbe4250185207f206793b2a08c35",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          8.0,
+          8.4,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "22231a28b5edcd706ff516bd8cf2c9765b203741b16bd79cdeb03fcb449a88c5",
+        "visualIssues": [],
+        "gameResult": "NEEDS_CONTACT",
+        "startGapMs": 1253.6,
+        "comparison": "CONDITIONAL_OR_UNCALIBRATED"
+      },
+      "11-01-L1": {
+        "build": 15,
+        "guardian": "TULKS",
+        "fixture": "a6ed781510fde9ca08bfda6ea2f8e857f192dbe4250185207f206793b2a08c35",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          8.0,
+          9.2,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "c0085f01bf4fb4770c772b8829e5f111a0fb987b5208b5c9f2915134bd5fae8a",
+        "visualIssues": [],
+        "gameResult": "PARTIAL"
+      },
+      "11-01-R2+L1": {
+        "build": 15,
+        "guardian": "TULKS",
+        "fixture": "a6ed781510fde9ca08bfda6ea2f8e857f192dbe4250185207f206793b2a08c35",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          8.0,
+          9.2,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "bfb629d673a419dc449df46421ad770fcfc91a88bc646341774a60bc69a77e0b",
+        "visualIssues": [],
+        "gameResult": "NEEDS_CONTACT",
+        "startGapMs": 1054.6,
+        "comparison": "CONDITIONAL_OR_UNCALIBRATED"
+      },
+      "11-01-R2+R2": {
+        "build": 15,
+        "guardian": "TULKS",
+        "fixture": "a6ed781510fde9ca08bfda6ea2f8e857f192dbe4250185207f206793b2a08c35",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          9.0,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "15de015de63294cf7a89645a291d81cca7f93e60da880335f03a8651fe9a6d78",
+        "visualIssues": [],
+        "gameResult": "NEEDS_CONTACT",
+        "startGapMs": 1050.6,
+        "comparison": "CONDITIONAL_OR_UNCALIBRATED"
+      },
+      "11-01-R2": {
+        "build": 15,
+        "guardian": "TULKS",
+        "fixture": "a6ed781510fde9ca08bfda6ea2f8e857f192dbe4250185207f206793b2a08c35",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "633631f1bfa4369084827831819e30cf36b66412cd6f2ab3618b2a1394ca235b",
+        "visualIssues": [],
+        "gameResult": "NEEDS_CONTACT"
+      },
+      "13-01-L1+L1": {
+        "build": 15,
+        "guardian": "GIRULIAN",
+        "fixture": "05d264852d54b43711b98cba1e3c2bd6935c682a7d04d64ada1324d5f4fdebdc",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          6.3,
+          6.3,
+          9.2,
+          9.4,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "d7545bd1c10bc599432c124aeb362fdcd42304f72b9f4d1863d2e94b32225fb1",
+        "visualIssues": [],
+        "gameResult": "PARTIAL",
+        "startGapMs": 1244.9,
+        "comparison": "EXTRA_SPEND"
+      },
+      "13-01-L1+R2": {
+        "build": 15,
+        "guardian": "GIRULIAN",
+        "fixture": "05d264852d54b43711b98cba1e3c2bd6935c682a7d04d64ada1324d5f4fdebdc",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          6.3,
+          6.9,
+          9.0,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "6f64b228e392179f8c2d65fc22585ea2b3b11f377f041ca36186d65dfa676eed",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1250.3,
+        "comparison": "EXTRA_SPEND"
+      },
+      "13-01-L1": {
+        "build": 15,
+        "guardian": "GIRULIAN",
+        "fixture": "05d264852d54b43711b98cba1e3c2bd6935c682a7d04d64ada1324d5f4fdebdc",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          8.2,
+          9.4,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "29f8a7d367115e64a224e962e5d1346bb89e4407697bab90a793ffb333d65683",
+        "visualIssues": [],
+        "gameResult": "PARTIAL"
+      },
+      "13-01-R2+L1": {
+        "build": 15,
+        "guardian": "GIRULIAN",
+        "fixture": "05d264852d54b43711b98cba1e3c2bd6935c682a7d04d64ada1324d5f4fdebdc",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_lr"
+        ],
+        "power": [
+          7.7,
+          7.7,
+          5.8,
+          6.1,
+          7.5,
+          9.4,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "25c5c5abf99b29e800e0c92a75ff7c1c7c816a1a566017d9113bad18c2463b2c",
+        "visualIssues": [],
+        "gameResult": "PARTIAL",
+        "startGapMs": 1044.9,
+        "comparison": "EXTRA_SPEND"
+      },
+      "13-01-R2+R2": {
+        "build": 15,
+        "guardian": "GIRULIAN",
+        "fixture": "05d264852d54b43711b98cba1e3c2bd6935c682a7d04d64ada1324d5f4fdebdc",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          6.1,
+          8.4,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "40032be179d631aa1b9f1269d777480a7277577da7b109333621cdccd038ff9a",
+        "visualIssues": [],
+        "gameResult": "PARTIAL",
+        "startGapMs": 1055.0,
+        "comparison": "EXTRA_SPEND"
+      },
+      "13-01-R2": {
+        "build": 15,
+        "guardian": "GIRULIAN",
+        "fixture": "05d264852d54b43711b98cba1e3c2bd6935c682a7d04d64ada1324d5f4fdebdc",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          7.7,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "53b2d0b7dabf1608fc37fcd503febdbc73f8dd4d9014f466c730210a56e58265",
+        "visualIssues": [],
+        "gameResult": "PARTIAL"
+      },
+      "14-01-L1+L1": {
+        "build": 15,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "716ac951092dfb8537496a935524b2e5b4f19551e3127333f4d5922c965f6e5b",
+        "visualIssues": [],
+        "gameResult": "NOT_SEEN",
+        "startGapMs": 1257.3,
+        "comparison": "CONDITIONAL_OR_UNCALIBRATED"
+      },
+      "14-01-L1+R2": {
+        "build": 15,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          7.7,
+          7.7,
+          8.4,
+          8.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "8f9be534f50aa468ef429289739de046e272e054304b5136144d632dd1b3b980",
+        "visualIssues": [],
+        "gameResult": "NOT_SEEN",
+        "startGapMs": 1259.6,
+        "comparison": "CONDITIONAL_OR_UNCALIBRATED"
+      },
+      "14-01-L1": {
+        "build": 15,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "4fbf4bfa87d362cb8a0113f7452695ad70aefd9125f5e22d2cc758aae411da01",
+        "visualIssues": [],
+        "gameResult": "NOT_SEEN"
+      },
+      "14-01-R2+L1": {
+        "build": 15,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          8.0,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "930fc853a6389a014b6912aeb8ed8b0a50051241beda8012dc7b9f2a1fab63e5",
+        "visualIssues": [],
+        "gameResult": "NOT_SEEN",
+        "startGapMs": 1042.4,
+        "comparison": "CONDITIONAL_OR_UNCALIBRATED"
+      },
+      "14-01-R2+R2": {
+        "build": 15,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_du"
+        ],
+        "power": [
+          7.7,
+          7.7,
+          5.8,
+          7.1,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "f902cd8f5b77a1d8af57e4b11758f6ef8b7f260d04e831e8f1153f258d925818",
+        "visualIssues": [],
+        "gameResult": "PARTIAL",
+        "startGapMs": 1033.8,
+        "comparison": "EXTRA_SPEND"
+      },
+      "14-01-R2": {
+        "build": 15,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          8.4,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "fa69089c6e9085870d4c0f8e18e789fe5b433368d9f80415697f9f2fdff3f988",
+        "visualIssues": [],
+        "gameResult": "PARTIAL"
+      },
+      "15-01-L1+L1": {
+        "build": 15,
+        "guardian": "KUROKISHI",
+        "fixture": "84d59cced7824317ec867b71aace9532ab3bb321d5234c34686c29206d5abd00",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          8.0,
+          8.0,
+          6.7,
+          7.2,
+          8.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "baaa152c79680e6891b165090c59ef2cb6760c1adf952abf2232e2b562cbfb42",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1262.5,
+        "comparison": "NO_CLEAR_SECOND_SPEND"
+      },
+      "15-01-L1+R2": {
+        "build": 15,
+        "guardian": "KUROKISHI",
+        "fixture": "84d59cced7824317ec867b71aace9532ab3bb321d5234c34686c29206d5abd00",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          8.0,
+          6.1,
+          6.5,
+          8.4,
+          8.6,
+          8.6
+        ],
+        "inputErrors": [],
+        "frameSet": "9cddaca1a472aa30fac18c5aeacf309b6d5c6a21a250faa90ddbb9cc1ff226ca",
+        "visualIssues": [],
+        "gameResult": "PARTIAL",
+        "startGapMs": 1260.6,
+        "comparison": "EXTRA_SPEND"
+      },
+      "15-01-L1": {
+        "build": 15,
+        "guardian": "KUROKISHI",
+        "fixture": "84d59cced7824317ec867b71aace9532ab3bb321d5234c34686c29206d5abd00",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          8.2,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "c14f96f9a9eec7ab2e4691916048980a19bfe77feaf7199ae4e41970687908d0",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "15-01-R2+L1": {
+        "build": 15,
+        "guardian": "KUROKISHI",
+        "fixture": "84d59cced7824317ec867b71aace9532ab3bb321d5234c34686c29206d5abd00",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          6.1,
+          7.1,
+          7.5,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "1829c620efc6ded7f313680eb593659ce17bde864ec277a49721c8ceb3c239a6",
+        "visualIssues": [],
+        "gameResult": "PARTIAL",
+        "startGapMs": 1037.3,
+        "comparison": "EXTRA_SPEND"
+      },
+      "15-01-R2+R2": {
+        "build": 15,
+        "guardian": "KUROKISHI",
+        "fixture": "84d59cced7824317ec867b71aace9532ab3bb321d5234c34686c29206d5abd00",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          6.1,
+          6.3,
+          6.3,
+          6.3,
+          6.3,
+          6.3
+        ],
+        "inputErrors": [],
+        "frameSet": "154167b0d4ff4bda15a23543dc85900ea85e276b5166631780fab73cad2b63ef",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1055.1,
+        "comparison": "EXTRA_SPEND"
+      },
+      "15-01-R2": {
+        "build": 15,
+        "guardian": "KUROKISHI",
+        "fixture": "84d59cced7824317ec867b71aace9532ab3bb321d5234c34686c29206d5abd00",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "c01c3ee674800040d2fe636564553d96ac9cf860ce02ca1d486ec3d26790c776",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      }
+    },
+    "speed2": {
+      "03-01-super-f2": {
+        "build": 16,
+        "guardian": "ZELDIA",
+        "fixture": "13db563c35e89b26c4249928208ec208307aedc48fb2972a41f8a7854629684a",
+        "estimate": "RIGHT",
+        "moves": [
+          "super"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "b69f872fc996a7a33d21fad4f474326fd2372592c5570955b5d4872f011ff9db",
+        "visualIssues": [],
+        "gameResult": "SUPER_UNCONFIRMED"
+      },
+      "06-01-super-f2": {
+        "build": 16,
+        "guardian": "JINREI",
+        "fixture": "bf6a6c5880396f0cd8debb6113f987331412fcb94f5878306121fa5b178d58d9",
+        "estimate": "RIGHT",
+        "moves": [
+          "super"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "87778338d70e0251a4aab7ff39b4c32ef3ee84bc64818ac7b9840211cf1107f6",
+        "visualIssues": [],
+        "gameResult": "SUPER_UNCONFIRMED"
+      },
+      "07-01-super-f2": {
+        "build": 16,
+        "guardian": "SKULLBYULE",
+        "fixture": "ab4229e38191a96e224d20e1dcc5c7fa81b0a32ccb2eb3bd1512a228a6e9a9b6",
+        "estimate": "RIGHT",
+        "moves": [
+          "super"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "f54046b285ac131ba8e3394e7a91f446e07b5b54d6d3a18741f84765a69d2c5d",
+        "visualIssues": [],
+        "gameResult": "SUPER_UNCONFIRMED"
+      },
+      "13-01-super-f2": {
+        "build": 16,
+        "guardian": "GIRULIAN",
+        "fixture": "05d264852d54b43711b98cba1e3c2bd6935c682a7d04d64ada1324d5f4fdebdc",
+        "estimate": "RIGHT",
+        "moves": [
+          "super"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "2b8778fc13bbde0aad5afb57188fe8342ee011c8eb424d05fe0b4d6e7999cd93",
+        "visualIssues": [],
+        "gameResult": "SUPER_UNCONFIRMED"
+      }
+    },
+    "close": {
+      "03-01-super-lead930": {
+        "build": 16,
+        "guardian": "ZELDIA",
+        "fixture": "13db563c35e89b26c4249928208ec208307aedc48fb2972a41f8a7854629684a",
+        "estimate": "RIGHT",
+        "moves": [
+          "super"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "486041ece309f7d73a439420c659741aaaf4f38fe3f0fa44bc307dc6ec170b33",
+        "visualIssues": [],
+        "gameResult": "SUPER_UNCONFIRMED"
+      },
+      "06-01-super-lead930": {
+        "build": 16,
+        "guardian": "JINREI",
+        "fixture": "bf6a6c5880396f0cd8debb6113f987331412fcb94f5878306121fa5b178d58d9",
+        "estimate": "RIGHT",
+        "moves": [
+          "super"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "b5ca2ee5650ac53a721170863334e22939ba4392e96ebbb7fcae8ba3aa1cd1bd",
+        "visualIssues": [],
+        "gameResult": "SUPER_UNCONFIRMED"
+      },
+      "07-01-super-lead930": {
+        "build": 16,
+        "guardian": "SKULLBYULE",
+        "fixture": "ab4229e38191a96e224d20e1dcc5c7fa81b0a32ccb2eb3bd1512a228a6e9a9b6",
+        "estimate": "RIGHT",
+        "moves": [
+          "super"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "dd8b92cc5f54ea5270a3664cfabcc9aeec67532e387e5a57825081df9cabe66f",
+        "visualIssues": [],
+        "gameResult": "SUPER_UNCONFIRMED"
+      },
+      "10-01-super-lead930": {
+        "build": 16,
+        "guardian": "BELVA",
+        "fixture": "62643611496f29012fd4bae2e647934cfec30a55b2e7b838980ce2f64cd15edf",
+        "estimate": "RIGHT",
+        "moves": [
+          "super"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.0,
+          8.6,
+          8.6
+        ],
+        "inputErrors": [],
+        "frameSet": "afd616fbce5a6ffedd434a3790f61ea82b3730adff2619e8461084ee98e87715",
+        "visualIssues": [],
+        "gameResult": "SUPER_UNCONFIRMED"
+      },
+      "11-01-super-lead930": {
+        "build": 16,
+        "guardian": "TULKS",
+        "fixture": "a6ed781510fde9ca08bfda6ea2f8e857f192dbe4250185207f206793b2a08c35",
+        "estimate": "RIGHT",
+        "moves": [
+          "super"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "07a563ba148c5d9b4845304c6881473c7f11839345338e9bcf264f60c8d5cb51",
+        "visualIssues": [],
+        "gameResult": "SUPER_UNCONFIRMED"
+      },
+      "13-01-super-lead930": {
+        "build": 16,
+        "guardian": "GIRULIAN",
+        "fixture": "05d264852d54b43711b98cba1e3c2bd6935c682a7d04d64ada1324d5f4fdebdc",
+        "estimate": "RIGHT",
+        "moves": [
+          "super"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "b509bf2656c5f1a3123dee2057f24e7e7ab20b022c39753bd24d89d25c683f81",
+        "visualIssues": [],
+        "gameResult": "SUPER_UNCONFIRMED"
+      },
+      "14-01-super-lead930": {
+        "build": 16,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "RIGHT",
+        "moves": [
+          "super"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.0,
+          8.4,
+          9.0
+        ],
+        "inputErrors": [],
+        "frameSet": "5f0e316e69826c502e73fc6468464df8a3a1058132888d8155901417b1a86d17",
+        "visualIssues": [],
+        "gameResult": "SUPER_UNCONFIRMED"
+      },
+      "15-01-super-lead930": {
+        "build": 16,
+        "guardian": "KUROKISHI",
+        "fixture": "84d59cced7824317ec867b71aace9532ab3bb321d5234c34686c29206d5abd00",
+        "estimate": "RIGHT",
+        "moves": [
+          "super"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "70c43d65d6533fd33429fe322526c3fb694486b8b9d10445597f5cddb5912c42",
+        "visualIssues": [],
+        "gameResult": "SUPER_UNCONFIRMED"
+      }
+    },
+    "rou-fast": {
+      "14-01-L1+L1": {
+        "build": 17,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "42dc8737f0d6868c05fc0127d8fa13afa388f9f9f81ead4879b31e6b20b91f13",
+        "visualIssues": [],
+        "gameResult": "NOT_SEEN",
+        "startGapMs": 1251.4,
+        "comparison": "CONDITIONAL_OR_UNCALIBRATED"
+      },
+      "14-01-L1+R2": {
+        "build": 17,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.2,
+          8.6,
+          8.6,
+          8.6,
+          8.6,
+          9.0,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "76a7a56c97fbc0186852dc33c1e822a7c9659da78aed4b3f41f666d27d38eec1",
+        "visualIssues": [],
+        "gameResult": "NOT_SEEN",
+        "startGapMs": 1258.3,
+        "comparison": "CONDITIONAL_OR_UNCALIBRATED"
+      },
+      "14-01-L1": {
+        "build": 17,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "c835916445b0de56b10f8409f76884924b20575afa5a8bac5f8d53f96aa31c93",
+        "visualIssues": [],
+        "gameResult": "NOT_SEEN"
+      },
+      "14-01-R2+L1": {
+        "build": 17,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.2,
+          9.0,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "3bc45493dac1f3511126817dd3e0cb7a5b7d79cb5e25aee4d5e832929f762347",
+        "visualIssues": [],
+        "gameResult": "NOT_SEEN",
+        "startGapMs": 1071.9,
+        "comparison": "CONDITIONAL_OR_UNCALIBRATED"
+      },
+      "14-01-R2+R2": {
+        "build": 17,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          6.2,
+          7.1,
+          8.4,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "652d9fe8b134717433a9887ad21cef0d0e9acf3c48162e5eacd824a129900e63",
+        "visualIssues": [],
+        "gameResult": "PARTIAL",
+        "startGapMs": 1044.8,
+        "comparison": "EXTRA_SPEND"
+      },
+      "14-01-R2": {
+        "build": 17,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.2,
+          8.6,
+          9.2,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "05dc5435f2fdd31828b06a39dad453dc415fbadae430d4d12787b90ba9734862",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      }
+    },
+    "rou-forward": {
+      "14-01-L1+L1": {
+        "build": 17,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "RIGHT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          6.1,
+          6.5,
+          7.1,
+          7.5,
+          9.4,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "6a7553913c01749bc782d5aecf4cf11a0e85ae1ce8bd119b773129a711789db3",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1243.3,
+        "comparison": "EXTRA_SPEND"
+      },
+      "14-01-L1": {
+        "build": 17,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "RIGHT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.0,
+          8.6,
+          9.0,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "d19d361863368dae1413c34c4cee262be5ae5ad78cd3b09632bee6c91f0f0e31",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      }
+    },
+    "rearm": {
+      "06-01-L1+L1": {
+        "build": 18,
+        "guardian": "JINREI",
+        "fixture": "bf6a6c5880396f0cd8debb6113f987331412fcb94f5878306121fa5b178d58d9",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          6.1,
+          6.2,
+          6.7,
+          6.7,
+          6.7,
+          7.2,
+          7.7,
+          8.4,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "df9905bc7338931cd917491ab308b648c0a8411228783679304f19f36ca3539f",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1270.1,
+        "comparison": "EXTRA_SPEND"
+      },
+      "06-01-L1+R2": {
+        "build": 18,
+        "guardian": "JINREI",
+        "fixture": "bf6a6c5880396f0cd8debb6113f987331412fcb94f5878306121fa5b178d58d9",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          6.1,
+          6.2,
+          6.2,
+          6.2,
+          6.2,
+          6.7,
+          7.2,
+          7.7,
+          8.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "c85e58645c533b8a0bcd1694234c18dbd701a65f458a9049d4b3a6e556468944",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1249.1,
+        "comparison": "EXTRA_SPEND"
+      },
+      "06-01-L1": {
+        "build": 18,
+        "guardian": "JINREI",
+        "fixture": "bf6a6c5880396f0cd8debb6113f987331412fcb94f5878306121fa5b178d58d9",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.0,
+          8.4,
+          9.0,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "70a2040a5fd3c97e0ce4bf3c57e5332fefa5ed3e28bf45b82376178eeed7355d",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "06-01-R2+L1": {
+        "build": 18,
+        "guardian": "JINREI",
+        "fixture": "bf6a6c5880396f0cd8debb6113f987331412fcb94f5878306121fa5b178d58d9",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          6.2,
+          6.7,
+          7.2,
+          8.0,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "3292cd715c4459d2547c70762f01e1b1c545696d35f8e27babc99dd81bfc903b",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1067.4,
+        "comparison": "EXTRA_SPEND"
+      },
+      "06-01-R2+R2": {
+        "build": 18,
+        "guardian": "JINREI",
+        "fixture": "bf6a6c5880396f0cd8debb6113f987331412fcb94f5878306121fa5b178d58d9",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          6.1,
+          6.7,
+          7.2,
+          7.7,
+          7.7,
+          7.7,
+          7.7
+        ],
+        "inputErrors": [],
+        "frameSet": "fceb1548e48ca8bbc79ba33f6ac06cad35973fcdd40ac6d6435bac2a9f72437b",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1073.0,
+        "comparison": "EXTRA_SPEND"
+      },
+      "06-01-R2": {
+        "build": 18,
+        "guardian": "JINREI",
+        "fixture": "bf6a6c5880396f0cd8debb6113f987331412fcb94f5878306121fa5b178d58d9",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.2,
+          8.6,
+          9.1,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "11e829fd0d976e35308bbeb3b724bdbbc1e7ac8e9d06a2ac4b320b7a17115ea0",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "14-01-L1+L1": {
+        "build": 18,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          6.1,
+          6.5,
+          7.1,
+          7.5,
+          8.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "dc1b6723aa2c3286d4ad8731050d7bd47bf07c45d4cf3be11b15c15b6709070e",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1270.6,
+        "comparison": "EXTRA_SPEND"
+      },
+      "14-01-L1+R2": {
+        "build": 18,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          6.1,
+          6.5,
+          7.2,
+          8.4,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "8cb96d803fe414b5f13e4174409b35a7ea43c44029425e4bc2f70b8d25548ef0",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1266.5,
+        "comparison": "EXTRA_SPEND"
+      },
+      "14-01-L1": {
+        "build": 18,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.0,
+          8.4,
+          9.0,
+          9.4
+        ],
+        "inputErrors": [],
+        "frameSet": "98e0f6d50d6ffba2af9b4964ee7cbf6a1212af8813ce0937937015ae9055f2b5",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "14-01-R2+L1": {
+        "build": 18,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          6.2,
+          7.1,
+          7.5,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "edd2e9187c59aa366c82892c1822c19f9e3cb8396ea492d290b25abea419fb0d",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1059.3,
+        "comparison": "EXTRA_SPEND"
+      },
+      "14-01-R2+R2": {
+        "build": 18,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          6.1,
+          6.7,
+          7.2,
+          9.1,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "ef8717929a15aa1501317b19dcba44c90d9370f17792a0a6cc756943dd8a6e04",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1073.6,
+        "comparison": "EXTRA_SPEND"
+      },
+      "14-01-R2": {
+        "build": 18,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.2,
+          8.6,
+          9.2,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "2620acc5323b6ecd958910b3a198008dc6ba6493b4984b371b88ece987062e93",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      }
+    },
+    "rearm-f": {
+      "14-01-L1+L1": {
+        "build": 18,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "RIGHT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          6.1,
+          6.5,
+          7.1,
+          7.5,
+          8.4,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "1ef17702dc08c9cab1cf60ecd346b0eb49b96d5abdb0452ea444cfd5ee063635",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1254.0,
+        "comparison": "EXTRA_SPEND"
+      },
+      "14-01-L1": {
+        "build": 18,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "RIGHT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.2,
+          8.6,
+          9.0,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "e2249cdd90d4c7d87bcebd36cfa31cbfe3a01ba101e445f91892081fd17baf39",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "14-02-L1+L1": {
+        "build": 18,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "RIGHT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          6.1,
+          6.5,
+          7.1,
+          7.2,
+          8.0,
+          9.4,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "6cf6fa73b3c141e547c4e66596a46c300e6033792d397fc2228acaba26b47954",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1264.2,
+        "comparison": "EXTRA_SPEND"
+      },
+      "14-02-L1": {
+        "build": 18,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "RIGHT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.2,
+          8.6,
+          9.1,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "fd7e0ffa2aff3631d0a244fd6fd7ca28cd0604c5687a6ca39c244f4fc0e21267",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      }
+    },
+    "advance": {
+      "03-01-super-walk850": {
+        "build": 18,
+        "guardian": "ZELDIA",
+        "fixture": "13db563c35e89b26c4249928208ec208307aedc48fb2972a41f8a7854629684a",
+        "estimate": "RIGHT",
+        "moves": [
+          "super"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "28fa3a127d8f034422d53e815c84d6a2e898f94606ea89a4f39b23e4599aae72",
+        "visualIssues": [],
+        "gameResult": "SUPER_UNCONFIRMED"
+      },
+      "06-01-super-walk850": {
+        "build": 18,
+        "guardian": "JINREI",
+        "fixture": "bf6a6c5880396f0cd8debb6113f987331412fcb94f5878306121fa5b178d58d9",
+        "estimate": "RIGHT",
+        "moves": [
+          "super"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "6b90cf9aca64a1732a72b897c06e31992ca8ab914022f74ecc0eb67436d94d84",
+        "visualIssues": [],
+        "gameResult": "SUPER_UNCONFIRMED"
+      },
+      "07-01-super-walk850": {
+        "build": 18,
+        "guardian": "SKULLBYULE",
+        "fixture": "ab4229e38191a96e224d20e1dcc5c7fa81b0a32ccb2eb3bd1512a228a6e9a9b6",
+        "estimate": "RIGHT",
+        "moves": [
+          "super"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "3654d0a5ef09857727f306387774a87e61495e38b9343674958aacae2d9e82a5",
+        "visualIssues": [],
+        "gameResult": "SUPER_UNCONFIRMED"
+      },
+      "10-01-super-walk850": {
+        "build": 18,
+        "guardian": "BELVA",
+        "fixture": "62643611496f29012fd4bae2e647934cfec30a55b2e7b838980ce2f64cd15edf",
+        "estimate": "RIGHT",
+        "moves": [
+          "super"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          8.2,
+          8.6,
+          9.0,
+          9.4,
+          9.1,
+          9.1,
+          9.1,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "7c001cd06cd6a5098d403cf477de3b7cb688d8cba8b1a94a361f0427a1575780",
+        "visualIssues": [],
+        "gameResult": "SUPER_UNCONFIRMED"
+      },
+      "11-01-super-walk850": {
+        "build": 18,
+        "guardian": "TULKS",
+        "fixture": "a6ed781510fde9ca08bfda6ea2f8e857f192dbe4250185207f206793b2a08c35",
+        "estimate": "RIGHT",
+        "moves": [
+          "super"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "68c70a9df56ddba443a234fa87406d9a54c27be322021a5e081718d44992f1be",
+        "visualIssues": [],
+        "gameResult": "SUPER_UNCONFIRMED"
+      },
+      "13-01-super-walk850": {
+        "build": 18,
+        "guardian": "GIRULIAN",
+        "fixture": "05d264852d54b43711b98cba1e3c2bd6935c682a7d04d64ada1324d5f4fdebdc",
+        "estimate": "RIGHT",
+        "moves": [
+          "super"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "a17bb8d913b713089d1fa2583e4b6202274055797117368583cac63dc2aa6e19",
+        "visualIssues": [],
+        "gameResult": "SUPER_UNCONFIRMED"
+      },
+      "14-01-super-walk850": {
+        "build": 18,
+        "guardian": "ROU",
+        "fixture": "f934d450c415ef5dc3864f97231b93785171565a52d402456165646c017f3295",
+        "estimate": "RIGHT",
+        "moves": [
+          "super"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          7.7,
+          8.0,
+          8.2,
+          8.2,
+          8.2,
+          8.2,
+          8.4,
+          9.4
+        ],
+        "inputErrors": [],
+        "frameSet": "c2b71b8b4f767b99242e010886180759e9916bc2fcce4247a483dc753e6552b5",
+        "visualIssues": [],
+        "gameResult": "SUPER_UNCONFIRMED"
+      },
+      "15-01-super-walk850": {
+        "build": 18,
+        "guardian": "KUROKISHI",
+        "fixture": "84d59cced7824317ec867b71aace9532ab3bb321d5234c34686c29206d5abd00",
+        "estimate": "RIGHT",
+        "moves": [
+          "super"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "4ecc6fa1e0332a406cc51aa6b46da92a25545933c3d9f02b5a9da15555e2ee8b",
+        "visualIssues": [],
+        "gameResult": "SUPER_UNCONFIRMED"
+      }
+    },
+    "grab11": {
+      "11-01-R2-walk625": {
+        "build": 18,
+        "guardian": "TULKS",
+        "fixture": "a6ed781510fde9ca08bfda6ea2f8e857f192dbe4250185207f206793b2a08c35",
+        "estimate": "RIGHT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          null
+        ],
+        "inputErrors": [],
+        "frameSet": "51e545a63a69b7f56d51183538e5fcaa4a1650d159b9899c6917e59ffae32f1d",
+        "visualIssues": [
+          "HUD_MISSING"
+        ],
+        "gameResult": "CAPTURE_UNCERTAIN"
+      },
+      "11-01-super-walk625": {
+        "build": 18,
+        "guardian": "TULKS",
+        "fixture": "a6ed781510fde9ca08bfda6ea2f8e857f192dbe4250185207f206793b2a08c35",
+        "estimate": "RIGHT",
+        "moves": [
+          "super"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "439107d0628cb55dc58cc679fd87b1655e0075b730b770127eee11fd7130139e",
+        "visualIssues": [],
+        "gameResult": "CAPTURE_UNCERTAIN"
+      },
+      "11-01-wheel-walk625": {
+        "build": 18,
+        "guardian": "TULKS",
+        "fixture": "a6ed781510fde9ca08bfda6ea2f8e857f192dbe4250185207f206793b2a08c35",
+        "estimate": "RIGHT",
+        "moves": [
+          "wheel"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "ee151318d5cae559156a2de29128879b7ee31966b0168de76d87437c648c3a78",
+        "visualIssues": [
+          "LOW_FRAME_VARIETY"
+        ],
+        "gameResult": "CAPTURE_UNCERTAIN"
+      }
+    },
+    "final-q": {
+      "03-01-L1+L1": {
+        "build": 18,
+        "guardian": "ZELDIA",
+        "fixture": "13db563c35e89b26c4249928208ec208307aedc48fb2972a41f8a7854629684a",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          6.2,
+          7.5,
+          8.4,
+          9.4,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "f6c3bc3ced6e35c8979ad3f8e1f32a9cb60a3afa94d543b3cd985b3f28f014ea",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1242.8,
+        "comparison": "EXTRA_SPEND"
+      },
+      "03-01-L1+R2": {
+        "build": 18,
+        "guardian": "ZELDIA",
+        "fixture": "13db563c35e89b26c4249928208ec208307aedc48fb2972a41f8a7854629684a",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          6.2,
+          7.2,
+          8.2,
+          9.1,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "938aa8b90a215ce06a592a5b9edad493bea5ac503fb8086a137cf939dec86b62",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1245.9,
+        "comparison": "EXTRA_SPEND"
+      },
+      "03-01-L1": {
+        "build": 18,
+        "guardian": "ZELDIA",
+        "fixture": "13db563c35e89b26c4249928208ec208307aedc48fb2972a41f8a7854629684a",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.0,
+          8.0,
+          8.0
+        ],
+        "inputErrors": [],
+        "frameSet": "dd634af1deb785b0a956b0b9b980d945e40d70e6b4f5c038327609d944c11c25",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "03-01-R2+L1": {
+        "build": 18,
+        "guardian": "ZELDIA",
+        "fixture": "13db563c35e89b26c4249928208ec208307aedc48fb2972a41f8a7854629684a",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          6.2,
+          7.2,
+          7.5,
+          7.5,
+          7.5,
+          7.5
+        ],
+        "inputErrors": [],
+        "frameSet": "a0e3393ee62a05bde2aa14ee417937e9f97b6b9bc8581ffb9ed32868aa1810f4",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1046.6,
+        "comparison": "EXTRA_SPEND"
+      },
+      "03-01-R2+R2": {
+        "build": 18,
+        "guardian": "ZELDIA",
+        "fixture": "13db563c35e89b26c4249928208ec208307aedc48fb2972a41f8a7854629684a",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          5.9,
+          6.8,
+          8.0,
+          8.5,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "c893d0f8b8186fd5e5ae6a3a70366fa00c5f7fac17dcf81234772dd071f44aaa",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1048.1,
+        "comparison": "EXTRA_SPEND"
+      },
+      "03-01-R2": {
+        "build": 18,
+        "guardian": "ZELDIA",
+        "fixture": "13db563c35e89b26c4249928208ec208307aedc48fb2972a41f8a7854629684a",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.4,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "e884849a2e74e83c434196eed449695d252f2661a17145bfc11bdbb7767dec24",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "04-01-L1+L1": {
+        "build": 18,
+        "guardian": "ZELDIA",
+        "fixture": "7ba1c6710b86cf567ea00475507103596028f94806eef359285c6aa49263c40c",
+        "estimate": "RIGHT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          6.7,
+          7.7,
+          8.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "685f860aa1713442274b7b506658128cea3476732906edfd7db2b135459e13a3",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1250.0,
+        "comparison": "EXTRA_SPEND"
+      },
+      "04-01-L1+R2": {
+        "build": 18,
+        "guardian": "ZELDIA",
+        "fixture": "7ba1c6710b86cf567ea00475507103596028f94806eef359285c6aa49263c40c",
+        "estimate": "RIGHT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          6.2,
+          7.2,
+          8.2,
+          9.1,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "fa28e3d02d69c05695dc69576d7f019f87872302a62e543420518eeb93199517",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1246.0,
+        "comparison": "EXTRA_SPEND"
+      },
+      "04-01-L1": {
+        "build": 18,
+        "guardian": "ZELDIA",
+        "fixture": "7ba1c6710b86cf567ea00475507103596028f94806eef359285c6aa49263c40c",
+        "estimate": "RIGHT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.4,
+          9.4,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "93267aa1a8893d8a0f544552803ff47001eefc26f44b9dbcd4d34d4459c4e5c4",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "04-01-R2+L1": {
+        "build": 18,
+        "guardian": "ZELDIA",
+        "fixture": "7ba1c6710b86cf567ea00475507103596028f94806eef359285c6aa49263c40c",
+        "estimate": "RIGHT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          6.7,
+          8.0,
+          8.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "ad2a1d2647b2701b3d8b58dd60ee9b73a6c67296c30a5b1b5a31c0490e237b62",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1051.7,
+        "comparison": "EXTRA_SPEND"
+      },
+      "04-01-R2+R2": {
+        "build": 18,
+        "guardian": "ZELDIA",
+        "fixture": "7ba1c6710b86cf567ea00475507103596028f94806eef359285c6aa49263c40c",
+        "estimate": "RIGHT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          6.1,
+          6.1,
+          6.1,
+          6.1,
+          6.1,
+          6.1,
+          6.1
+        ],
+        "inputErrors": [],
+        "frameSet": "410ca7c80377175551ff66ddf263270ae57a254322fde80ca25f27986e24889a",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1044.6,
+        "comparison": "EXTRA_SPEND"
+      },
+      "04-01-R2": {
+        "build": 18,
+        "guardian": "ZELDIA",
+        "fixture": "7ba1c6710b86cf567ea00475507103596028f94806eef359285c6aa49263c40c",
+        "estimate": "RIGHT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "26fec74571d738837932c64a689f1263d5dca2c147cd1d3c94a76e220b3d27b4",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "07-01-L1+L1": {
+        "build": 18,
+        "guardian": "SKULLBYULE",
+        "fixture": "ab4229e38191a96e224d20e1dcc5c7fa81b0a32ccb2eb3bd1512a228a6e9a9b6",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          6.1,
+          6.2,
+          6.2,
+          6.2,
+          6.2,
+          6.2
+        ],
+        "inputErrors": [],
+        "frameSet": "2788cd2b3fc6dd8898af9db6ebe17059b6935de98113fac86975b2f603195c06",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1239.9,
+        "comparison": "EXTRA_SPEND"
+      },
+      "07-01-L1+R2": {
+        "build": 18,
+        "guardian": "SKULLBYULE",
+        "fixture": "ab4229e38191a96e224d20e1dcc5c7fa81b0a32ccb2eb3bd1512a228a6e9a9b6",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          6.2,
+          6.2,
+          6.2,
+          6.2,
+          6.2,
+          6.2,
+          6.2,
+          6.2
+        ],
+        "inputErrors": [],
+        "frameSet": "c0bde4bc1be517b29a80de2935d8b1ac1e81066829a4fa8360c86602dff3c709",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1250.6,
+        "comparison": "EXTRA_SPEND"
+      },
+      "07-01-L1": {
+        "build": 18,
+        "guardian": "SKULLBYULE",
+        "fixture": "ab4229e38191a96e224d20e1dcc5c7fa81b0a32ccb2eb3bd1512a228a6e9a9b6",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.0,
+          8.6,
+          9.1,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "b22c7575ea05070e529fa11cf17418ad68d5f7eb8ab15b56d16f3dec00e5b1e7",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "07-01-R2+L1": {
+        "build": 18,
+        "guardian": "SKULLBYULE",
+        "fixture": "ab4229e38191a96e224d20e1dcc5c7fa81b0a32ccb2eb3bd1512a228a6e9a9b6",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          6.2,
+          6.7,
+          7.3,
+          7.3,
+          7.3,
+          7.3
+        ],
+        "inputErrors": [],
+        "frameSet": "a5cb1edfc24eb744f2de0ca6daa60eb05f36139e32830683bc5bb4d5a1a52fd9",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1043.4,
+        "comparison": "EXTRA_SPEND"
+      },
+      "07-01-R2+R2": {
+        "build": 18,
+        "guardian": "SKULLBYULE",
+        "fixture": "ab4229e38191a96e224d20e1dcc5c7fa81b0a32ccb2eb3bd1512a228a6e9a9b6",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          6.1,
+          6.5,
+          7.1,
+          7.5,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "35f66e42b9cf39195872263e3884124c96dd7ad01cb037b69e59c35d827ab125",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1059.0,
+        "comparison": "EXTRA_SPEND"
+      },
+      "07-01-R2": {
+        "build": 18,
+        "guardian": "SKULLBYULE",
+        "fixture": "ab4229e38191a96e224d20e1dcc5c7fa81b0a32ccb2eb3bd1512a228a6e9a9b6",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.0,
+          8.4,
+          9.1,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "c09a025256f3a2798348d5542d9b3fd0f41406d8742d5b387168adda80edb761",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "10-01-L1+L1": {
+        "build": 18,
+        "guardian": "BELVA",
+        "fixture": "62643611496f29012fd4bae2e647934cfec30a55b2e7b838980ce2f64cd15edf",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          6.1,
+          6.7,
+          7.2,
+          8.0
+        ],
+        "inputErrors": [],
+        "frameSet": "a44c088d2a164ff576d4362f29aec7a0592f911a8c72b8b06fce3dce98581c48",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1251.9,
+        "comparison": "EXTRA_SPEND"
+      },
+      "10-01-L1+R2": {
+        "build": 18,
+        "guardian": "BELVA",
+        "fixture": "62643611496f29012fd4bae2e647934cfec30a55b2e7b838980ce2f64cd15edf",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          6.2,
+          6.7,
+          7.2,
+          9.1,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "40850347be67c98cd9ba3e966abf067cb7f02bcbc59a4694f1a439a34e7afbfc",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1255.5,
+        "comparison": "EXTRA_SPEND"
+      },
+      "10-01-L1": {
+        "build": 18,
+        "guardian": "BELVA",
+        "fixture": "62643611496f29012fd4bae2e647934cfec30a55b2e7b838980ce2f64cd15edf",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.0,
+          8.4
+        ],
+        "inputErrors": [],
+        "frameSet": "a15911f7e9079da92f160cd72c01236ea022a6df368eb760643da13bbbe3c5a0",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "10-01-R2+L1": {
+        "build": 18,
+        "guardian": "BELVA",
+        "fixture": "62643611496f29012fd4bae2e647934cfec30a55b2e7b838980ce2f64cd15edf",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          6.2,
+          6.7,
+          7.2,
+          8.4
+        ],
+        "inputErrors": [],
+        "frameSet": "307e69fc78e919c17561653e0fdea0c744afaaf6a434478284949832afbc6b37",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1066.0,
+        "comparison": "EXTRA_SPEND"
+      },
+      "10-01-R2+R2": {
+        "build": 18,
+        "guardian": "BELVA",
+        "fixture": "62643611496f29012fd4bae2e647934cfec30a55b2e7b838980ce2f64cd15edf",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7
+        ],
+        "inputErrors": [
+          "cleanup did not complete",
+          "event count differs from compiled timeline",
+          "input outcome is BLOCKED_GAME_STATE",
+          "missing input evidence; request may have been rejected before execution",
+          "missing positive lateness budget",
+          "recorded lateness understates the trace",
+          "unexpected input",
+          "unexpected reported action"
+        ],
+        "frameSet": "6ec18928ba75692774323e54eb4758c0942a68393a118539cbdfb732b1e286aa",
+        "visualIssues": [
+          "LOW_FRAME_VARIETY"
+        ],
+        "gameResult": "BLOCKED_GAME_STATE",
+        "comparison": "NO_CONTROL"
+      },
+      "10-01-R2": {
+        "build": 18,
+        "guardian": "BELVA",
+        "fixture": "62643611496f29012fd4bae2e647934cfec30a55b2e7b838980ce2f64cd15edf",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.2,
+          8.6,
+          9.1,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "ed0438c1d964983e7bac101ccd04d59beb786b7d37ce1da3e90dc6fe2ea88121",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "11-01-L1+L1": {
+        "build": 18,
+        "guardian": "TULKS",
+        "fixture": "a6ed781510fde9ca08bfda6ea2f8e857f192dbe4250185207f206793b2a08c35",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          8.0,
+          6.1,
+          6.1,
+          6.1,
+          6.2,
+          6.7,
+          7.2,
+          8.0,
+          9.4,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "b907cfcc39491986f040b7dcaccc215db95599cfff30d3991299f5e7f29217b9",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1251.0,
+        "comparison": "EXTRA_SPEND"
+      },
+      "11-01-L1+R2": {
+        "build": 18,
+        "guardian": "TULKS",
+        "fixture": "a6ed781510fde9ca08bfda6ea2f8e857f192dbe4250185207f206793b2a08c35",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.2,
+          8.6,
+          9.1,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "a44df6d80c113b57ea3eea680ed48a2409daa0eba73d20e4d00b47f090642341",
+        "visualIssues": [],
+        "gameResult": "NEEDS_CONTACT",
+        "startGapMs": 1246.2,
+        "comparison": "CONDITIONAL_OR_UNCALIBRATED"
+      },
+      "11-01-L1": {
+        "build": 18,
+        "guardian": "TULKS",
+        "fixture": "a6ed781510fde9ca08bfda6ea2f8e857f192dbe4250185207f206793b2a08c35",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          8.2,
+          9.0,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "bb95eb786d20f8d0c69b095e0dbed3552c4b2913492fdd651ed4548c7bac9889",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "11-01-R2+L1": {
+        "build": 18,
+        "guardian": "TULKS",
+        "fixture": "a6ed781510fde9ca08bfda6ea2f8e857f192dbe4250185207f206793b2a08c35",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          8.2,
+          9.0,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "92392a0825657eb76115359177ba8762f87e387bfd517cb7b193519871e5b763",
+        "visualIssues": [],
+        "gameResult": "NEEDS_CONTACT",
+        "startGapMs": 1046.6,
+        "comparison": "CONDITIONAL_OR_UNCALIBRATED"
+      },
+      "11-01-R2+R2": {
+        "build": 18,
+        "guardian": "TULKS",
+        "fixture": "a6ed781510fde9ca08bfda6ea2f8e857f192dbe4250185207f206793b2a08c35",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.0,
+          7.7,
+          7.8,
+          8.0,
+          8.6,
+          9.4
+        ],
+        "inputErrors": [],
+        "frameSet": "ed647c2521e16154591c3b693c211b83e355550ea58458ba24301953c73df491",
+        "visualIssues": [],
+        "gameResult": "PARTIAL",
+        "startGapMs": 1054.1,
+        "comparison": "CONDITIONAL_OR_UNCALIBRATED"
+      },
+      "11-01-R2": {
+        "build": 18,
+        "guardian": "TULKS",
+        "fixture": "a6ed781510fde9ca08bfda6ea2f8e857f192dbe4250185207f206793b2a08c35",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "d5a061754039415fb1be4c5aa922f5dddac6c879ce3a25b15696d0f18f749756",
+        "visualIssues": [],
+        "gameResult": "NEEDS_CONTACT"
+      },
+      "13-01-L1+L1": {
+        "build": 18,
+        "guardian": "GIRULIAN",
+        "fixture": "05d264852d54b43711b98cba1e3c2bd6935c682a7d04d64ada1324d5f4fdebdc",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          8.0,
+          8.2,
+          6.2,
+          6.2,
+          6.2,
+          6.2,
+          6.2,
+          7.5,
+          8.4,
+          9.1,
+          9.1,
+          9.1,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "50d3702980e090d60adc32b79da9481c3a8d0478e939400f3587103288298f1d",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1238.1,
+        "comparison": "EXTRA_SPEND"
+      },
+      "13-01-L1+R2": {
+        "build": 18,
+        "guardian": "GIRULIAN",
+        "fixture": "05d264852d54b43711b98cba1e3c2bd6935c682a7d04d64ada1324d5f4fdebdc",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          8.0,
+          6.2,
+          6.2,
+          6.2,
+          7.0,
+          7.9,
+          9.2,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "4533597aad3741754efbc6284f9a0c9ea45ee0667bee0c909ac27e247d657fd3",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1249.3,
+        "comparison": "EXTRA_SPEND"
+      },
+      "13-01-L1": {
+        "build": 18,
+        "guardian": "GIRULIAN",
+        "fixture": "05d264852d54b43711b98cba1e3c2bd6935c682a7d04d64ada1324d5f4fdebdc",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          8.0,
+          8.2,
+          8.2,
+          8.4,
+          9.4,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "8750a525ed10f4f634f363e069b37110c8f32f338f34b652df9136ae94ec4a1a",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "13-01-R2+L1": {
+        "build": 18,
+        "guardian": "GIRULIAN",
+        "fixture": "05d264852d54b43711b98cba1e3c2bd6935c682a7d04d64ada1324d5f4fdebdc",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          5.8,
+          6.1,
+          6.1,
+          6.1,
+          7.1,
+          8.0,
+          9.0,
+          9.4,
+          9.4
+        ],
+        "inputErrors": [],
+        "frameSet": "eecb801e0f5285c774c664a5b8531a4d44a26a550611f2998daef544580abef9",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1046.4,
+        "comparison": "EXTRA_SPEND"
+      },
+      "13-01-R2+R2": {
+        "build": 18,
+        "guardian": "GIRULIAN",
+        "fixture": "05d264852d54b43711b98cba1e3c2bd6935c682a7d04d64ada1324d5f4fdebdc",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          5.8,
+          6.7,
+          7.5,
+          8.4,
+          9.4,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "c0d566009804dba9bb5ef5f02d1a8dd5000434399aa91e9f87555188ad4390f1",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1043.0,
+        "comparison": "EXTRA_SPEND"
+      },
+      "13-01-R2": {
+        "build": 18,
+        "guardian": "GIRULIAN",
+        "fixture": "05d264852d54b43711b98cba1e3c2bd6935c682a7d04d64ada1324d5f4fdebdc",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          8.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "5778df5c7110d7ddfa54cfba888924cf3a0b62d25da1d9674c58b41219d38605",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "15-01-L1+L1": {
+        "build": 18,
+        "guardian": "KUROKISHI",
+        "fixture": "84d59cced7824317ec867b71aace9532ab3bb321d5234c34686c29206d5abd00",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          8.0,
+          8.0,
+          8.0,
+          6.7,
+          7.1,
+          7.2,
+          7.2,
+          7.5,
+          8.4,
+          9.4,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "27ce6d930bfffd18613c5c80b0a73d1d899709a8075440664e05f7c4f27dc90b",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1253.6,
+        "comparison": "NO_CLEAR_SECOND_SPEND"
+      },
+      "15-01-L1+R2": {
+        "build": 18,
+        "guardian": "KUROKISHI",
+        "fixture": "84d59cced7824317ec867b71aace9532ab3bb321d5234c34686c29206d5abd00",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          8.0,
+          8.0,
+          8.0,
+          6.1,
+          6.1,
+          6.1,
+          6.1,
+          6.2,
+          7.1,
+          8.0,
+          8.6,
+          8.6,
+          8.6
+        ],
+        "inputErrors": [],
+        "frameSet": "49f0555fa71e9ce8a56d950c0a64e9c7f7e31282a42c1073f3c31fcf989ee157",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1256.9,
+        "comparison": "EXTRA_SPEND"
+      },
+      "15-01-L1": {
+        "build": 18,
+        "guardian": "KUROKISHI",
+        "fixture": "84d59cced7824317ec867b71aace9532ab3bb321d5234c34686c29206d5abd00",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          8.0,
+          8.0,
+          8.2,
+          9.4,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "f0af1f6c85522a99c7e940f8d813390573b0963f15de793fb056aa5830303326",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "15-01-R2+L1": {
+        "build": 18,
+        "guardian": "KUROKISHI",
+        "fixture": "84d59cced7824317ec867b71aace9532ab3bb321d5234c34686c29206d5abd00",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_lr"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          6.5,
+          7.1,
+          7.1,
+          7.1,
+          7.7,
+          9.0,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "68b25966fad1983a8ed4dca4f72e4790de84e78c86c7bd95126bbeed73a06d79",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1051.4,
+        "comparison": "EXTRA_SPEND"
+      },
+      "15-01-R2+R2": {
+        "build": 18,
+        "guardian": "KUROKISHI",
+        "fixture": "84d59cced7824317ec867b71aace9532ab3bb321d5234c34686c29206d5abd00",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          6.1,
+          6.2,
+          6.2,
+          6.2,
+          6.2,
+          7.5,
+          8.4,
+          9.0,
+          9.0,
+          9.0,
+          9.0
+        ],
+        "inputErrors": [],
+        "frameSet": "5a1b2a4f8b6687f70bffd421bda3794ba156ef6bfa6f7eab710183204e0eed3c",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1050.3,
+        "comparison": "EXTRA_SPEND"
+      },
+      "15-01-R2": {
+        "build": 18,
+        "guardian": "KUROKISHI",
+        "fixture": "84d59cced7824317ec867b71aace9532ab3bb321d5234c34686c29206d5abd00",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.0,
+          9.0,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "3a46a6b72f7b694a28feda658b1456c1dd951dd4bd702a32bb7619e761e85f94",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      }
+    },
+    "robot-retry": {
+      "10-01-R2+R2": {
+        "build": 18,
+        "guardian": "BELVA",
+        "fixture": "62643611496f29012fd4bae2e647934cfec30a55b2e7b838980ce2f64cd15edf",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          5.8,
+          6.1,
+          6.2,
+          6.2,
+          6.2,
+          6.2,
+          7.1,
+          7.5,
+          7.5,
+          7.5,
+          7.5
+        ],
+        "inputErrors": [],
+        "frameSet": "bc9e9df28962144e11cf841d9c8d377b5a9983d1d4ddb3a2b29b55d874b60ec8",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1046.3,
+        "comparison": "EXTRA_SPEND"
+      },
+      "10-01-R2": {
+        "build": 18,
+        "guardian": "BELVA",
+        "fixture": "62643611496f29012fd4bae2e647934cfec30a55b2e7b838980ce2f64cd15edf",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.2,
+          8.6,
+          9.1,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "029fff83281004953997b2b4dc8e741f448874b3baee7338514db1f0bb040e2c",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      },
+      "10-02-R2+R2": {
+        "build": 18,
+        "guardian": "BELVA",
+        "fixture": "62643611496f29012fd4bae2e647934cfec30a55b2e7b838980ce2f64cd15edf",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du",
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          6.1,
+          6.2,
+          6.2,
+          6.2,
+          6.2,
+          6.7,
+          7.2,
+          7.5,
+          7.5,
+          7.5,
+          7.5
+        ],
+        "inputErrors": [],
+        "frameSet": "48f269d5f0e2d46d3c4e510ecb04bff7131cc5f57506a2d3bffa571bbd212b96",
+        "visualIssues": [],
+        "gameResult": "VISIBLE",
+        "startGapMs": 1041.3,
+        "comparison": "EXTRA_SPEND"
+      },
+      "10-02-R2": {
+        "build": 18,
+        "guardian": "BELVA",
+        "fixture": "62643611496f29012fd4bae2e647934cfec30a55b2e7b838980ce2f64cd15edf",
+        "estimate": "LEFT",
+        "moves": [
+          "universal_special_du"
+        ],
+        "power": [
+          9.6,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          8.2,
+          8.6,
+          9.1,
+          9.6
+        ],
+        "inputErrors": [],
+        "frameSet": "078fddd417de4b87f2a306bcab158eb0d0b031390a151fa92cfc99dd5bd92c1b",
+        "visualIssues": [],
+        "gameResult": "VISIBLE"
+      }
+    }
+  }
+}

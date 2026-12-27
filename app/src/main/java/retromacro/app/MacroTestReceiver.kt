@@ -46,7 +46,9 @@ class MacroTestReceiver : BroadcastReceiver() {
             if (MacroRuntime.facingMode() != MacroRuntime.FacingMode.FOLLOW_INPUT) return
             retromacro.core.Facing.entries.firstOrNull { it.name == value } ?: return
         }
-        MacroRuntime.trigger(trigger, hero = hero, testEstimate = estimate, move = intent.getStringExtra("move"),
+        val tempo = intent.getIntExtra("superFrames", 0)
+        if (tempo !in 0..8 || (tempo != 0 && intent.getStringExtra("move") != "super")) return
+        MacroRuntime.trigger(trigger, testSuperFrames = tempo, hero = hero, testEstimate = estimate, move = intent.getStringExtra("move"),
             source = intent.getStringExtra("requestLabel")?.take(80) ?: "debug-broadcast",
             force = intent.getBooleanExtra("force", false))
     }

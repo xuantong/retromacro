@@ -133,9 +133,28 @@ object GuardianMoves {
         }
     }
 
-    // Both back-forward orders while holding attack continuously. No second attack press.
-    fun adaptive(action: MacroAction): MacroAction {
+    // Diagnostic sweep: only retime the held attack's direction changes, preserving dash and hit setup.
+    fun probeSuper(action: MacroAction, frames: Int): List<MacroStep> {
+        require(action.id == "super" && frames in 1..8)
+        val first = action.steps.indexOfFirst { B in it.inputs && it.inputs.size > 1 }
+        require(first > 0)
+        return action.steps.mapIndexed { index, step ->
+            when {
+                index < first -> step
+                step.inputs == setOf(B) -> step.copy(duration = if (frames <= 3) 1 else 2)
+                else -> step.copy(duration = frames)
+            }
+        }
+    }
+
+    // Default to both orders while holding attack. Rou needs a fresh attack edge.
+    fun adaptive(action: MacroAction, hero: Guardian = Guardian.ZELDIA): MacroAction {
         if (action.id != GrdiansCombo.ACTION_SPECIAL_LR) return action
+        // A continuous reverse sequence failed on slot 14. Retry the other order after release.
+        if (hero == Guardian.ROU) return action.copy(steps = listOf(
+            step(3, B), step(3, B, LEFT), step(1, B), step(3, B, RIGHT), step(1, B), step(3, B, LEFT), step(2, B),
+            step(6), step(3, B), step(5, B, RIGHT), step(1, B), step(5, B, LEFT), step(1, B)
+        ))
         return action.copy(steps = action.steps + step(5, B, LEFT) + step(2, B))
     }
 }

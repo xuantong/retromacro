@@ -15,6 +15,16 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual([54, 21, 22, 21], [k for t, action, k in expected(row, "RIGHT", mapping)
                                              if action == "DOWN"])
 
+    def test_rou_rearms_only_from_build_18(self):
+        row = {"guardian": "ROU", "id": "universal_special_lr", "relative": "true",
+               "steps": "0,3,B;0,5,B+LEFT;0,1,B;0,5,B+RIGHT;0,1,B"}
+        keys = dict(B=54, LEFT=21, RIGHT=22)
+        for build, frames in [(15, 22), (17, 16), (18, 37)]:
+            events = expected(row, "LEFT", keys, build)
+            self.assertEqual(round(frames * 1e9 / 60), events[-1][0])
+            self.assertEqual(2 if build == 18 else 1, sum(
+                1 for _, act, key in events if key == 54 and act == "DOWN"))
+
     def test_explicit_delay_releases_all_keys(self):
         row = {"id": "dash", "relative": "true", "steps": "0,4,RIGHT;2,4,RIGHT"}
         self.assertEqual([(0, "DOWN", 21), (66666667, "UP", 21), (100000000, "DOWN", 21),

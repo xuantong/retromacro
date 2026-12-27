@@ -10,10 +10,14 @@ from verify_execution_report import verify
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def expected(row, estimate, mapping):
+def expected(row, estimate, mapping, build=18):
     steps = row["steps"].split(";")
     if row["id"] == "universal_special_lr":
         steps += ["0,5,B+LEFT", "0,2,B"]
+        if row.get("guardian") == "ROU" and build >= 17:
+            steps = [s.replace("0,5,B+", "0,3,B+") for s in steps]
+            if build >= 18:
+                steps += ["0,6,", "0,3,B", "0,5,B+RIGHT", "0,1,B", "0,5,B+LEFT", "0,1,B"]
     flip = {"LEFT": "RIGHT", "RIGHT": "LEFT"} if estimate == "LEFT" and row["relative"] == "true" else {}
     events, active, frame = [], set(), 0
 
@@ -66,7 +70,7 @@ def audit(folder, catalog, require_full=True, retries=()):
         if row["sha256"] != hashlib.sha256((folder / (name + ".png")).read_bytes()).hexdigest():
             issues.append("frame changed")
         trace = [(e["scheduledNanos"], e["action"], e["keyCode"]) for e in r.get("events", [])]
-        if not trace or not r.get("keyMap") or sorted(trace) != expected(recipe, estimate, r["keyMap"]):
+        if not trace or not r.get("keyMap") or sorted(trace) != expected(recipe, estimate, r["keyMap"], r["appBuildCode"]):
             issues.append("recipe differs from trace")
         if issues:
             if not trace and r.get("outcome") not in ("COMPLETED_INPUT", None):

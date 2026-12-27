@@ -2,7 +2,9 @@
 
 Android 复古街机按键宏原型：通过 **AccessibilityService** 捕获手柄触发键，读取 RetroArch 的 UDP 状态与键盘配置，再经由 **Shizuku UserService** 注入带绝对时码的键盘事件。
 
-> 当前是 **M1 诊断开发版（v0.2.6-m1n）**：用户实测的连续施放、朝向与映射不足问题尚未完成游戏级验收。内置 SF2 和《电精2》两个 profile，仍为 Kotlin 数据，支持在手机上按角色改绑，尚无外部配置导入。
+> 当前是 **M1 诊断开发版（v0.2.7-m1q）**：用户实测的连续施放、朝向与映射不足问题尚未完成游戏级验收。内置 SF2 和《电精2》两个 profile，仍为 Kotlin 数据，支持在手机上按角色改绑，尚无外部配置导入。
+
+**m1q** 在 36 组存档双发中有 32 组能看到两段动作。修复胧天明自动模式反向估计时不出鞭的问题。在开场档对照中，分段输入后能看到鞭子两次伸出。新增连续截图、能量条读取及单发对照。详见[游戏画面验收](docs/GUARDIANS_MOTION.md)。其他场景仍需复测。
 
 **m1n** 支持《电精2》八角色选人、分角色保存按键和导出[帧表](profiles/guardians.tsv)。FOLLOW_INPUT 下水平必杀会在一次按住攻击内覆盖两个方向顺序。连按等待跟随实际动作，适用于同招和水平、垂直必杀交替。281 项配置均已通过至少一次真机输入核对。泽尔迪亚开场水平必杀反向估计左右各 30/30，双发和条件招式仍在验收。详见[八角色配置和复测](docs/GUARDIANS_ROSTER.md)。
 
@@ -95,7 +97,7 @@ RetroArch → FBNeo/SF2 或 MAME 2003-Plus/《电精2》
 # Windows: gradlew.bat :core:test :app:assembleDebug
 ```
 
-APK 输出：`app/build/outputs/apk/debug/app-debug.apk`（`0.2.6-m1n`，versionCode 15）。使用仓库中的 debug keystore，**不要用于发布签名**。`:app:assembleRelease` 可构建未签名 release APK；正式发布签名尚未配置。
+APK 输出：`app/build/outputs/apk/debug/app-debug.apk`（`0.2.7-m1q`，versionCode 18）。使用仓库中的 debug keystore，**不要用于发布签名**。`:app:assembleRelease` 可构建未签名 release APK；正式发布签名尚未配置。
 
 ## 运行前提
 

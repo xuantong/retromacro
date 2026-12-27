@@ -16,7 +16,7 @@ class GuardianMovesTest {
             assertTrue(moves.any { it.title == hero.horizontal })
             assertTrue(moves.any { it.title == hero.vertical })
             for (move in moves) for (facing in Facing.entries) for (auto in listOf(true, false)) {
-                val action = if (auto) GuardianMoves.adaptive(move) else move
+                val action = if (auto) GuardianMoves.adaptive(move, hero) else move
                 val buttons = MacroProfiles.requiredButtons(action, facing)
                 val events = MacroScheduler.compile(action.steps, 60.0, action.shouldMirror(facing),
                     mapping.filterKeys { it in buttons })
@@ -30,19 +30,34 @@ class GuardianMovesTest {
         }
     }
 
-    @Test fun autoContainsBothOrdersAndOneContinuousAttack() {
+    @Test fun superTimingProbePreservesSetupAndKeyOrder() {
+        for (hero in Guardian.entries) {
+            val move = GuardianMoves.actions(hero).single { it.id == "super" }
+            val probe = GuardianMoves.probeSuper(move, 2)
+            assertEquals(move.steps.map { it.inputs }, probe.map { it.inputs })
+            assertEquals(move.steps.first(), probe.first())
+            assertEquals(2, probe[probe.lastIndex - 1].duration)
+            assertEquals(1, probe.last().duration)
+        }
+    }
+
+    @Test fun autoContainsBothOrdersAndOnlyRouRearmsAttack() {
         for (hero in Guardian.entries) for (estimate in Facing.entries) {
             val lr = GuardianMoves.actions(hero).single { it.id == GrdiansCombo.ACTION_SPECIAL_LR }
-            val auto = GuardianMoves.adaptive(lr)
+            val auto = GuardianMoves.adaptive(lr, hero)
+            assertEquals(if (hero == Guardian.ROU) 37 else 22, auto.steps.sumOf { it.duration })
             val events = MacroScheduler.compile(auto.steps, 60.0, auto.shouldMirror(estimate), mapping)
             val attack = mapping.getValue(RetroPadButton.B)
-            assertEquals(2, events.count { it.keyCode == attack })
+            assertEquals(if (hero == Guardian.ROU) 4 else 2, events.count { it.keyCode == attack })
             assertEquals(attack, events.first().keyCode)
             assertEquals(attack, events.last().keyCode)
             val dirs = events.filter { it.action == KeyAction.DOWN && it.keyCode != attack }.map { it.keyCode }
             val l = mapping.getValue(RetroPadButton.LEFT)
             val r = mapping.getValue(RetroPadButton.RIGHT)
-            assertEquals(if (estimate == Facing.RIGHT) listOf(l,r,l) else listOf(r,l,r), dirs)
+            val (back, forward) = if (estimate == Facing.RIGHT) l to r else r to l
+            val expected = listOf(back, forward, back) +
+                if (hero == Guardian.ROU) listOf(forward, back) else emptyList()
+            assertEquals(expected, dirs)
             assertEquals(5, lr.steps.size)
         }
     }
