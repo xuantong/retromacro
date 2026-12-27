@@ -1,6 +1,6 @@
 plugins {
-    id("com.android.application") version "8.6.0"
-    kotlin("android") version "1.9.25"
+    id("com.android.application")
+    kotlin("android")
 }
 
 android {
@@ -15,8 +15,8 @@ android {
         applicationId = "retromacro.app"
         minSdk = 30
         targetSdk = 35
-        versionCode = 8
-        versionName = "0.2.0-m1h"
+        versionCode = 11
+        versionName = "0.2.2-m1j"
     }
 
     compileOptions {

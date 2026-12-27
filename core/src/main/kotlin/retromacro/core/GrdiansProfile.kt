@@ -109,14 +109,14 @@ object GrdiansCombo {
         romPatterns = listOf("grdians"),
         actions = listOf(
             MacroAction(ACTION_ATTACK_COMBO, "全员通用：攻击×4 连段", attackComboSteps),
-            MacroAction(ACTION_SPECIAL_LR, "全员通用必杀1：按住攻击 + ←→", specialLeftRightSteps),
+            MacroAction(ACTION_SPECIAL_LR, "通用必杀1：按住攻击 + 后→前", specialLeftRightSteps, relativeToFacing = true),
             MacroAction(ACTION_SPECIAL_DU, "全员通用必杀2：按住攻击 + ↓↑", specialDownUpSteps),
             MacroAction(ACTION_GUARD_AB, "全员共通：保险 A+B（耗能量）", guardAbSteps),
             MacroAction(ACTION_GUARD_AC, "全员共通：大保险 A+C（耗血）", guardAcSteps),
-            MacroAction(ACTION_DASH_FORWARD, "全员共通：前冲 →→", dashForwardSteps),
-            MacroAction(ACTION_DASH_BACK, "全员共通：后撤 ←←", dashBackSteps),
-            MacroAction(ACTION_JUMP_SHIFT_FORWARD, "全员共通：移位跳 →+跳", jumpShiftForwardSteps),
-            MacroAction(ACTION_JUMP_SHIFT_BACK, "全员共通：移位跳 ←+跳", jumpShiftBackSteps)
+            MacroAction(ACTION_DASH_FORWARD, "前冲：前前", dashForwardSteps, relativeToFacing = true),
+            MacroAction(ACTION_DASH_BACK, "后撤：后后", dashBackSteps, relativeToFacing = true),
+            MacroAction(ACTION_JUMP_SHIFT_FORWARD, "移位跳：前+跳", jumpShiftForwardSteps, relativeToFacing = true),
+            MacroAction(ACTION_JUMP_SHIFT_BACK, "移位跳：后+跳", jumpShiftBackSteps, relativeToFacing = true)
         ),
         triggerBindings = mapOf(
             MacroTrigger.R1 to ACTION_ATTACK_COMBO,

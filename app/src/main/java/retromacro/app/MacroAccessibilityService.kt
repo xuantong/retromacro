@@ -12,24 +12,26 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.accessibility.AccessibilityEvent
 import retromacro.core.MacroTrigger
+import retromacro.core.ControllerDirections
 
 /**
  * M1 input trigger + foreground gate.
  *
- * - XML and code both request key filtering; onKeyEvent always returns false (never swallow).
- * - R3 = Hadoken facing right, L3 = horizontally mirrored.
+ * - Shoulder triggers are consumed only while RetroArch is foreground.
+ * - Profile bindings choose the action for each physical trigger.
  * - Input device removal / interruption / switching away from RetroArch cancels and releases.
  */
 class MacroAccessibilityService : AccessibilityService(), InputManager.InputDeviceListener {
     private var inputManager: InputManager? = null
-    private var directionMask = 0
+    private val deviceDirections = mutableMapOf<Int, Int>()
+    private val consumedKeys = mutableSetOf<Pair<Int, Int>>()
 
     override fun onServiceConnected() {
         serviceInfo = serviceInfo.apply {
             flags = flags or FLAG_REQUEST_FILTER_KEY_EVENTS
             if (android.os.Build.VERSION.SDK_INT >= 34) {
                 @Suppress("DEPRECATION")
-                motionEventSources = InputDevice.SOURCE_GAMEPAD or InputDevice.SOURCE_JOYSTICK
+                motionEventSources = InputDevice.SOURCE_JOYSTICK
             }
         }
         inputManager = (getSystemService(Context.INPUT_SERVICE) as? InputManager)?.also {
@@ -39,7 +41,15 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
     }
 
     override fun onKeyEvent(event: KeyEvent): Boolean {
-        if ((event.source and InputDevice.SOURCE_GAMEPAD) == 0) return false
+        if ((event.source and InputDevice.SOURCE_GAMEPAD) != InputDevice.SOURCE_GAMEPAD) return false
+        val identity = event.deviceId to event.keyCode
+        if (event.action == KeyEvent.ACTION_UP && consumedKeys.remove(identity)) return true
+        if (event.action == KeyEvent.ACTION_DOWN && identity in consumedKeys) return true
+        val triggerKey = event.keyCode in setOf(KeyEvent.KEYCODE_BUTTON_R1, KeyEvent.KEYCODE_BUTTON_L1,
+            KeyEvent.KEYCODE_BUTTON_R2, KeyEvent.KEYCODE_BUTTON_L2,
+            KeyEvent.KEYCODE_BUTTON_THUMBR, KeyEvent.KEYCODE_BUTTON_THUMBL)
+        if (!triggerKey) return false
+        if (!MacroRuntime.verifyForegroundNow()) return false
 
         // GameSir X5 Lite has no L3/R3: its four shoulder buttons (LB/RB/LT/RT)
         // are the macro triggers. RetroArch would otherwise map RB to a game
@@ -85,14 +95,12 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
                         "source=0x${Integer.toHexString(event.source)}")
             }
         }
+        if (shoulderTrigger && event.action == KeyEvent.ACTION_DOWN) consumedKeys.add(identity)
         return shoulderTrigger
     }
 
     private fun dispatchMacro(trigger: MacroTrigger, source: String) {
-        // Release relay-held directions before a macro timeline uses direction
-        // keys itself; a held HAT/stick can otherwise fight the macro timeline.
-        directionMask = 0
-        MacroRuntime.updateDirectionMask(0)
+        // Runtime pauses relay during execution, then restores the latest physical state.
         MacroRuntime.trigger(trigger, source = source)
     }
 
@@ -105,20 +113,14 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
      */
     override fun onMotionEvent(event: MotionEvent) {
         val source = event.source
-        if ((source and (InputDevice.SOURCE_GAMEPAD or InputDevice.SOURCE_JOYSTICK)) != 0) {
+        if ((source and InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK) {
             val hatx = event.getAxisValue(MotionEvent.AXIS_HAT_X)
             val haty = event.getAxisValue(MotionEvent.AXIS_HAT_Y)
             val sx = event.getAxisValue(MotionEvent.AXIS_X)
             val sy = event.getAxisValue(MotionEvent.AXIS_Y)
-            var mask = 0
-            if (hatx <= -0.5f || sx <= -0.5f) mask = mask or 4
-            if (hatx >= 0.5f || sx >= 0.5f) mask = mask or 8
-            if (haty <= -0.5f || sy <= -0.5f) mask = mask or 1
-            if (haty >= 0.5f || sy >= 0.5f) mask = mask or 2
-            if (mask != directionMask) {
-                directionMask = mask
-                MacroRuntime.updateDirectionMask(mask)
-            }
+            deviceDirections.remove(event.deviceId)
+            deviceDirections[event.deviceId] = ControllerDirections.mask(hatx, haty, sx, sy)
+            relayDirections()
         }
         super.onMotionEvent(event)
     }
@@ -132,9 +134,13 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
             // this phone. Ignore these overlays; an actual launcher/other-app
             // window still updates the gate normally.
             if (pkg in IGNORED_OVERLAY_PACKAGES) return
+            if (ShizukuManager.service != null) {
+                MacroRuntime.refreshForeground()
+                return
+            }
             if (pkg != MacroRuntime.lastForegroundPackage) {
                 MacroRuntime.onForegroundPackage(pkg)
-                directionMask = 0
+                deviceDirections.clear()
                 MacroRuntime.log("WINDOW $pkg")
             }
         }
@@ -147,11 +153,14 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
     override fun onInputDeviceChanged(deviceId: Int) = Unit
 
     override fun onInputDeviceRemoved(deviceId: Int) {
+        deviceDirections.remove(deviceId)
+        consumedKeys.removeAll { it.first == deviceId }
         MacroRuntime.log("input device removed id=$deviceId -> cancel macro")
         MacroRuntime.cancel("input device removed id=$deviceId")
     }
 
     override fun onInterrupt() {
+        deviceDirections.clear()
         MacroRuntime.log("AccessibilityService interrupted -> cancel macro")
         MacroRuntime.cancel("AccessibilityService interrupted")
     }
@@ -160,6 +169,11 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
         runCatching { inputManager?.unregisterInputDeviceListener(this) }
         MacroRuntime.cancel("AccessibilityService destroyed")
         super.onDestroy()
+    }
+
+    private fun relayDirections() {
+        // Newest non-neutral device wins, avoiding contradictory inputs from two pads.
+        MacroRuntime.updateDirectionMask(deviceDirections.values.lastOrNull { it != 0 } ?: 0)
     }
 
     companion object {

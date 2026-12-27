@@ -16,6 +16,15 @@ class MacroTestReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent?) {
         if (!BuildConfig.DEBUG) return
         if (intent?.action != ACTION_TEST) return
+        intent.getStringExtra("facing")?.let { token ->
+            val mode = runCatching { MacroRuntime.FacingMode.valueOf(token.uppercase()) }.getOrNull()
+            if (mode == null) {
+                MacroRuntime.log("debug-broadcast: unknown facing=$token")
+                return
+            }
+            MacroRuntime.setFacingMode(mode)
+            if (intent.getBooleanExtra("configureOnly", false)) return
+        }
         if (intent.getBooleanExtra("cancel", false)) {
             MacroRuntime.cancel("debug broadcast")
             return
@@ -29,7 +38,9 @@ class MacroTestReceiver : BroadcastReceiver() {
         } else {
             if (intent.getBooleanExtra("mirror", false)) MacroTrigger.L3 else MacroTrigger.R3
         }
-        MacroRuntime.trigger(trigger, source = "debug-broadcast", force = true)
+        MacroRuntime.trigger(trigger,
+            source = intent.getStringExtra("requestLabel")?.take(80) ?: "debug-broadcast",
+            force = intent.getBooleanExtra("force", false))
     }
 
     companion object {

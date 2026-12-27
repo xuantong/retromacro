@@ -1,21 +1,27 @@
 package retromacro.app
 
 import android.content.Context
+import android.app.KeyguardManager
 import android.os.SystemClock
 import android.view.InputDevice
 import android.view.KeyEvent
 import retromacro.core.GameContext
 import retromacro.core.KeyAction
-import retromacro.core.MacroAction
 import retromacro.core.MacroProfiles
 import retromacro.core.MacroScheduler
 import retromacro.core.MacroTrigger
 import retromacro.core.RetroArchGameResolver
 import retromacro.core.RetroArchKeyboard
 import retromacro.core.RetroPadButton
+import retromacro.core.Facing
+import retromacro.core.TriggerAdmission
+import retromacro.core.TriggerMailbox
+import org.json.JSONObject
 import java.io.File
 import java.util.concurrent.Executors
-import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicLong
+import java.util.UUID
 
 /**
  * Shared app-process controller used by the AccessibilityService, the UI and
@@ -27,22 +33,36 @@ object MacroRuntime {
         "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg"
     private const val PREFS = "retromacro"
     private const val KEY_DEVICE_ID = "keyboard_device_id"
+    private const val KEY_FACING_MODE = "facing_mode"
+    enum class FacingMode { FOLLOW_INPUT, LEFT, RIGHT }
+    private data class TriggerRequest(val id: Long, val trigger: MacroTrigger, val source: String,
+        val force: Boolean, val epoch: Long, val receivedNanos: Long, val facing: Facing, val expectedGame: GameContext?)
 
     private lateinit var appContext: Context
     private val worker = Executors.newSingleThreadExecutor { r ->
         Thread(r, "retromacro-trigger").apply { isDaemon = true }
     }
-    private val busy = AtomicBoolean(false)
+    private val focusMonitor = Executors.newSingleThreadScheduledExecutor { r ->
+        Thread(r, "retromacro-foreground").apply { isDaemon = true }
+    }
+    private val requests = TriggerMailbox<TriggerRequest>()
+    private val requestIds = AtomicLong()
+    private val sessionId = UUID.randomUUID().toString()
+    private val cancellationEpoch = AtomicLong()
+    private val configLock = Any()
+    private var cachedConfig: Map<String, String>? = null
+    @Volatile private var lastInputFacing = Facing.RIGHT
+    @Volatile var lastOutcome = "none"
+        private set
     private val directionLock = Any()
-    private val directionKeyCodes = intArrayOf(
-        KeyEvent.KEYCODE_DPAD_UP,
-        KeyEvent.KEYCODE_DPAD_DOWN,
-        KeyEvent.KEYCODE_DPAD_LEFT,
-        KeyEvent.KEYCODE_DPAD_RIGHT
+    private var directionKeyCodes: IntArray? = null
+    private val directionButtons = linkedSetOf(
+        RetroPadButton.UP, RetroPadButton.DOWN, RetroPadButton.LEFT, RetroPadButton.RIGHT
     )
     // Bit 0=up, 1=down, 2=left, 3=right. This is the direction state whose
     // DOWN/UP events are currently held via UserService's independent relay.
     private var heldDirectionMask = 0
+    private var requestedDirectionMask = 0
 
     @Volatile
     var retroArchForeground: Boolean = false
@@ -56,6 +76,17 @@ object MacroRuntime {
 
     fun init(context: Context) {
         appContext = context.applicationContext
+        focusMonitor.scheduleWithFixedDelay({ runCatching { verifyForegroundNow() } }, 0, 250, TimeUnit.MILLISECONDS)
+    }
+
+    fun refreshForeground() { focusMonitor.execute { runCatching { verifyForegroundNow() } } }
+
+    fun verifyForegroundNow(): Boolean {
+        val locked = (appContext.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager).isKeyguardLocked
+        val actual = if (locked) null else runCatching { ShizukuManager.service?.foregroundPackage }
+            .getOrNull()?.takeIf { it.isNotEmpty() }
+        onForegroundPackage(actual)
+        return retroArchForeground
     }
 
     fun log(message: String) {
@@ -72,30 +103,75 @@ object MacroRuntime {
         log("keyboard deviceId=$value")
     }
 
+    fun facingMode(): FacingMode = runCatching {
+        FacingMode.valueOf(appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getString(KEY_FACING_MODE, FacingMode.FOLLOW_INPUT.name)!!)
+    }.getOrDefault(FacingMode.FOLLOW_INPUT)
+
+    fun setFacingMode(mode: FacingMode) {
+        appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_FACING_MODE, mode.name).apply()
+        log("facing mode=$mode (FOLLOW_INPUT is an estimate, not observed game state)")
+    }
+
+    fun facing(): Facing = when (facingMode()) {
+        FacingMode.LEFT -> Facing.LEFT
+        FacingMode.RIGHT -> Facing.RIGHT
+        FacingMode.FOLLOW_INPUT -> lastInputFacing
+    }
+
     fun onForegroundPackage(packageName: String?) {
         lastForegroundPackage = packageName
-        val now = packageName?.startsWith("com.retroarch") == true
-        if (retroArchForeground && !now) {
+        val wasForeground = retroArchForeground
+        val now = packageName in setOf("com.retroarch", "com.retroarch.aarch64", "com.retroarch.ra32")
+        retroArchForeground = now
+        if (wasForeground && !now) {
             cancel("left RetroArch")
         }
-        retroArchForeground = now
+        if (!wasForeground && now) refreshDirectionBindings()
+    }
+
+    /** Resolve on the worker, never read another app's config on the input callback. */
+    fun refreshDirectionBindings() {
+        val epoch = cancellationEpoch.get()
+        worker.execute {
+            try {
+                val map = resolveKeyMap(directionButtons, refresh = true)
+                val keys = directionButtons.map { map.getValue(it) }.toIntArray()
+                require(keys.toSet().size == 4) { "direction bindings must be distinct" }
+                synchronized(directionLock) {
+                    if (epoch != cancellationEpoch.get()) return@execute
+                    clearHeldDirections()
+                    directionKeyCodes = keys
+                    updateDirectionMask(requestedDirectionMask)
+                }
+                log("direction bindings: $map")
+            } catch (t: Exception) {
+                synchronized(directionLock) {
+                    clearHeldDirections()
+                    directionKeyCodes = null
+                }
+                log("direction bindings unavailable: ${t.message}")
+            }
+        }
     }
 
     /** Manual diagnostics entry points bypass the foreground check, but never the UDP match. */
     fun trigger(trigger: MacroTrigger, source: String, force: Boolean = false): Boolean {
-        if (!force && !retroArchForeground) {
-            log("$source blocked: RetroArch is not foreground")
-            return false
-        }
-        if (!busy.compareAndSet(false, true)) {
-            log("$source ignored: macro already running")
-            return false
-        }
+        val request = TriggerRequest(requestIds.incrementAndGet(), trigger, source, force,
+            cancellationEpoch.get(), SystemClock.elapsedRealtimeNanos(), facing(),
+            if (requests.isRunning()) lastGame else null)
+        val admission = requests.offer(request)
+        log("request=${request.id} $source admission=$admission facing=${request.facing}")
+        if (admission != TriggerAdmission.START) return true
         worker.execute {
             try {
-                runTrigger(trigger, source)
+                var current: TriggerRequest? = request
+                while (current != null) {
+                    runTrigger(current)
+                    current = requests.nextOrFinish()
+                }
             } finally {
-                busy.set(false)
+                synchronized(directionLock) { updateDirectionMask(requestedDirectionMask) }
             }
         }
         return true
@@ -106,7 +182,10 @@ object MacroRuntime {
         trigger(if (mirror) MacroTrigger.L3 else MacroTrigger.R3, source, force)
 
     fun cancel(reason: String) {
+        cancellationEpoch.incrementAndGet()
+        requests.cancelPending()
         log("cancel: $reason")
+        synchronized(directionLock) { requestedDirectionMask = 0 }
         clearHeldDirections()
         runCatching { ShizukuManager.service?.cancel() }
             .onFailure { log("cancel failed: ${it.javaClass.simpleName}: ${it.message}") }
@@ -123,9 +202,15 @@ object MacroRuntime {
      * held-key path in UserService so it does not conflict with macro timelines.
      */
     fun updateDirectionMask(mask: Int) {
-        val wanted = if (retroArchForeground) mask and 0xF else 0
         synchronized(directionLock) {
+            requestedDirectionMask = if (retroArchForeground) mask and 0xF else 0
+            when (requestedDirectionMask and 12) {
+                4 -> lastInputFacing = Facing.LEFT
+                8 -> lastInputFacing = Facing.RIGHT
+            }
+            val wanted = if (requests.isRunning()) 0 else requestedDirectionMask
             if (wanted == heldDirectionMask) return
+            val keys = directionKeyCodes ?: return
             val service = ShizukuManager.service
             if (service == null) {
                 if (heldDirectionMask != 0 || wanted != 0)
@@ -137,9 +222,9 @@ object MacroRuntime {
                 for (i in 0 until 4) {
                     val bit = 1 shl i
                     if ((heldDirectionMask and bit) != 0 && (wanted and bit) == 0)
-                        service.releaseDirectionKey(directionKeyCodes[i])
+                        service.releaseDirectionKey(keys[i])
                     if ((heldDirectionMask and bit) == 0 && (wanted and bit) != 0)
-                        service.holdDirectionKey(directionKeyCodes[i], InputDevice.SOURCE_KEYBOARD, deviceId())
+                        service.holdDirectionKey(keys[i], InputDevice.SOURCE_KEYBOARD, deviceId())
                 }
                 log("held directions 0x${Integer.toHexString(heldDirectionMask)} -> 0x${Integer.toHexString(wanted)}")
                 heldDirectionMask = wanted
@@ -163,15 +248,17 @@ object MacroRuntime {
     fun configFile(): File = File(CONFIG_PATH)
 
     /** Read the actual RA keyboard config and resolve the requested RetroPad buttons. */
-    fun resolveKeyMap(buttons: Set<RetroPadButton>): Map<RetroPadButton, Int> {
-        val file = configFile()
-        val text = if (file.canRead()) {
-            file.readText()
-        } else {
-            log("RA config direct read denied (scoped storage); reading via Shizuku UserService")
-            ShizukuManager.readText(CONFIG_PATH)
+    fun resolveKeyMap(buttons: Set<RetroPadButton>, refresh: Boolean = false): Map<RetroPadButton, Int> {
+        val config = synchronized(configLock) {
+            if (!refresh && cachedConfig != null) cachedConfig!! else {
+                val file = configFile()
+                val text = if (file.canRead()) file.readText() else {
+                    log("RA config direct read denied (scoped storage); reading via Shizuku UserService")
+                    ShizukuManager.readText(CONFIG_PATH)
+                }
+                RetroArchKeyboard.parseConfig(text).also { cachedConfig = it }
+            }
         }
-        val config = RetroArchKeyboard.parseConfig(text)
         return RetroArchKeyboard.resolveKeyMap(config, buttons)
     }
 
@@ -179,53 +266,112 @@ object MacroRuntime {
         val needed = MacroProfiles.all
             .flatMap { p -> p.actions.flatMap { a -> MacroProfiles.requiredButtons(a) } }
             .toSet()
-        val map = resolveKeyMap(needed)
+        val map = resolveKeyMap(needed, refresh = true)
         map.entries.joinToString(", ") { "${it.key}->${it.value}" }
     } catch (t: Throwable) {
         "RA config 读取/解析失败: ${t.javaClass.simpleName}: ${t.message}"
     }
 
-    private fun runTrigger(trigger: MacroTrigger, source: String) {
+    private fun runTrigger(request: TriggerRequest) {
+        val trigger = request.trigger
+        val source = "request=${request.id} ${request.source}"
+        val epoch = request.epoch
+        val force = request.force
+        val preparationStarted = SystemClock.elapsedRealtimeNanos()
         try {
+            if (epoch != cancellationEpoch.get()) {
+                recordAttempt(request, "CANCELLED_BEFORE_PREPARATION")
+                return
+            }
+            if (preparationStarted - request.receivedNanos > 1_000_000_000L) {
+                recordAttempt(request, "EXPIRED_PENDING_TRIGGER")
+                return
+            }
+            val service = ShizukuManager.service ?: run {
+                log("$source: Shizuku UserService 未绑定")
+                recordAttempt(request, "BACKEND_UNAVAILABLE")
+                return
+            }
+            if (!force && !verifyForegroundNow()) {
+                recordAttempt(request, "BLOCKED_FOREGROUND")
+                return
+            }
+            val generation = service.cancellationGeneration
             val game = RetroArchGameResolver().getCurrentGame()
             lastGame = game
             if (game == null) {
                 log("$source: UDP GET_STATUS 没返回 PLAYING 游戏")
+                recordAttempt(request, "BLOCKED_GAME_STATE")
+                return
+            }
+            if (request.expectedGame != null && (request.expectedGame.core != game.core || request.expectedGame.romStem != game.romStem)) {
+                recordAttempt(request, "GAME_CHANGED_WHILE_QUEUED")
                 return
             }
             val profile = MacroProfiles.find(game)
             if (profile == null) {
                 log("$source: 当前游戏无匹配 profile core=${game.core} rom=${game.rom} crc=${game.crc32}")
+                recordAttempt(request, "NO_PROFILE")
                 return
             }
             val action = profile.actionFor(trigger)
             if (action == null) {
                 log("$source: trigger=${trigger.token} 未绑定 profile=${profile.id}")
+                recordAttempt(request, "UNBOUND_TRIGGER")
                 return
             }
-            val service = ShizukuManager.service
-            if (service == null) {
-                log("$source: Shizuku UserService 未绑定")
-                return
-            }
-            val keyMap = resolveKeyMap(MacroProfiles.requiredButtons(action))
+            val mirror = action.shouldMirror(request.facing)
+            val keyMap = resolveKeyMap(MacroProfiles.requiredButtons(action, request.facing))
             val timeline = MacroScheduler.compile(
-                action.steps, profile.fps, mirrorHorizontal = action.mirrorHorizontal, keyMap = keyMap
+                action.steps, profile.fps, mirrorHorizontal = mirror, keyMap = keyMap
             )
             val offsets = timeline.map { it.offsetNanos }.toLongArray()
             val actions = timeline.map {
                 if (it.action == KeyAction.DOWN) KeyEvent.ACTION_DOWN else KeyEvent.ACTION_UP
             }.toIntArray()
             val keys = timeline.map { it.keyCode }.toIntArray()
+            if (epoch != cancellationEpoch.get() || (!force && !verifyForegroundNow())) {
+                log("$source: cancelled during preparation")
+                recordAttempt(request, "CANCELLED_DURING_PREPARATION")
+                return
+            }
+            clearHeldDirections()
             val started = SystemClock.elapsedRealtimeNanos()
             log("$source: execute profile=${profile.id} action=${action.id} " +
-                    "mirror=${action.mirrorHorizontal} events=${timeline.size} " +
+                    "mirror=$mirror facing=${request.facing} events=${timeline.size} " +
                     "keyMap=${keyMap.entries.joinToString(",")} deviceId=${deviceId()}")
-            service.execute(offsets, actions, keys, InputDevice.SOURCE_KEYBOARD, deviceId())
+            val report = JSONObject(service.execute(offsets, actions, keys, InputDevice.SOURCE_KEYBOARD,
+                deviceId(), generation, (1_000_000_000.0 / profile.fps).toLong().coerceAtLeast(1)))
+            report.put("profileId", profile.id).put("actionId", action.id).put("fps", profile.fps)
+                .put("mirrorHorizontal", mirror).put("keyMap", JSONObject(keyMap.mapKeys { it.key.token }))
+                .put("configSource", CONFIG_PATH).put("timebase", "host_elapsed_realtime_not_emulator_frames")
+                .put("preparationNanos", started - preparationStarted)
+            recordAttempt(request, report.getString("outcome"), report)
             val elapsedMs = (SystemClock.elapsedRealtimeNanos() - started) / 1_000_000
-            log("$source: timeline finished in ${elapsedMs}ms")
+            log("$source: outcome=${report.getString("outcome")} elapsed=${elapsedMs}ms lateNs=${report.getLong("maxLatenessNanos")} cleanupFailures=${report.getInt("cleanupFailures")}; game result unverified")
         } catch (t: Throwable) {
             log("$source error: ${t.javaClass.simpleName}: ${t.message}")
+            recordAttempt(request, "ERROR", JSONObject().put("error", "${t.javaClass.simpleName}: ${t.message}"))
         }
+    }
+
+    private fun recordAttempt(request: TriggerRequest, outcome: String, report: JSONObject = JSONObject()) {
+        lastOutcome = outcome
+        report.put("requestId", request.id).put("sessionId", sessionId).put("outcome", outcome).put("trigger", request.trigger.token)
+            .put("facing", request.facing.name).put("sourceLabel", request.source)
+            .put("triggerNanos", request.receivedNanos).put("appVersion", BuildConfig.VERSION_NAME)
+            .put("appBuildCode", BuildConfig.VERSION_CODE)
+            .put("gameResult", "UNVERIFIED")
+        runCatching {
+            val json = report.toString()
+            File(appContext.filesDir, "last-execution.json").writeText(json)
+            val history = File(appContext.filesDir, "execution-history.jsonl")
+            if (history.length() + json.length > 2_000_000) {
+                File(appContext.filesDir, "execution-history.previous.jsonl").writeText(history.readText())
+                history.writeText("")
+            }
+            history.appendText(json + "\n")
+        }
+        log("request=${request.id} result=$outcome (gameResult=UNVERIFIED)")
     }
 }

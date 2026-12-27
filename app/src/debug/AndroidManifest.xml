@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Shell diagnostics only: ordinary apps cannot trigger privileged injection. -->
+        <receiver android:name=".MacroTestReceiver" android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="retromacro.app.TRIGGER_TEST" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

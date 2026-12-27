@@ -1,4 +1,4 @@
 <resources>
     <string name="accessibility_description">RetroMacro M0.5 probe: log gamepad key events without consuming them.</string>
-    <string name="macro_accessibility_description">RetroMacro 触发监听：捕获 GameSir 的 R3/L3 按键并透传，不拦截游戏输入。</string>
+    <string name="macro_accessibility_description">RetroMacro 手柄宏：仅在 RetroArch 前台占用肩键触发宏；支持 Android 14 及以上的方向转发。离开游戏或断开手柄时取消并释放按键。</string>
 </resources>

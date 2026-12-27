@@ -9,8 +9,8 @@ object MacroProfiles {
     fun findById(id: String): MacroProfile? = all.firstOrNull { it.id == id }
 
     /** RetroPad buttons whose RA keyboard bindings are needed for this action. */
-    fun requiredButtons(action: MacroAction): Set<RetroPadButton> =
+    fun requiredButtons(action: MacroAction, facing: Facing = Facing.RIGHT): Set<RetroPadButton> =
         action.steps.flatMap { step ->
-            step.inputs.map { if (action.mirrorHorizontal) it.mirrorHorizontal() else it }
+            step.inputs.map { if (action.shouldMirror(facing)) it.mirrorHorizontal() else it }
         }.toSet()
 }

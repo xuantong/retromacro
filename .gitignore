@@ -1,6 +1,7 @@
 # Gradle / Android build outputs
 .gradle/
 .gradle-home/
+.tools/
 build/
 **/build/
 .idea/

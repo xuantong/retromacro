@@ -2,7 +2,9 @@
 
 Android 复古街机按键宏原型：通过 **AccessibilityService** 捕获手柄触发键，读取 RetroArch 的 UDP 状态与键盘配置，再经由 **Shizuku UserService** 注入带绝对时码的键盘事件。
 
-> 当前是 **M1 验证原型（v0.2.0-m1h）**：内置《街头霸王2》与《电精2》（Guardians / Denjin Makai II，`grdians.zip`）两个数据驱动 profile。profile 目前仍写在 Kotlin 代码中，还没有外部配置文件导入/编辑 UI，也不是通用脚本平台。
+> 当前是 **M1 诊断开发版（v0.2.2-m1j）**：用户实测的连续施放、朝向与映射不足问题尚未完成游戏级验收。内置 SF2 和《电精2》两个 profile，仍为 Kotlin 数据，尚无外部配置导入/编辑 UI。
+
+m1j 新增逐事件输入报告、晚点中止、有界重触发和相对朝向，推进定位“输入完成但没出招”。**COMPLETED_INPUT 不等于技能成功**。项目优先按键较少的横板过关游戏和可共享配置；后续按 [验收基线](docs/ACCEPTANCE_BASELINE.md)、[配置复用边界](docs/CONFIG_COMPATIBILITY.md)及 [路线图](docs/ROADMAP.md)推进。m1i 的实体输入检查保留在 [历史记录](docs/RELIABILITY_REVIEW.md)，不代表 m1j 的稳定施放已通过。
 
 ![SF2 正向波动拳](docs/images/sf2-forward.png)
 ![SF2 反向波动拳](docs/images/sf2-mirror.png)
@@ -21,7 +23,7 @@ Android 复古街机按键宏原型：通过 **AccessibilityService** 捕获手�
 
 ## 已验证
 
-- **32 个 JVM 单元测试通过**（`./gradlew :core:test`）：含 profile 匹配/trigger 绑定，电精2 `attack_combo`、通用必杀 Hold-A+←→/↓↑、A+B/A+C、前冲/移位跳时间线。
+- **59 个 JVM 单元测试**（`./gradlew :core:test`）：含 profile/trigger、电精2 时间线、IPC 校验、方向冲突、取消竞态、相对朝向、有界重触发与可控时钟执行测试。报告工具另有 Python 单元测试。
 - **正向波动拳**：10 个全新 SF2 对局，8/10 在截图中直接抓到蓝色火球；日志 10/10 均有 `execute`。
 - **反向波动拳**：满血 2P（Ryu vs 空闲 Ken）存档状态下循环 8 次，8/8 命中（FIRE 像素或 Ken 血条掉血）。
 - **配置驱动重构后的 SF2 回归**：`trigger R3` → `profile=fbneo:sf2 action=hadoken mirror=false keyMap DOWN=20,RIGHT=22,Y=29`，抓到向右火球；`trigger L3` → `action=hadoken_mirror mirror=true keyMap DOWN=20,LEFT=21,Y=29`，在右侧朝左出招并击中 KEN。
@@ -89,7 +91,7 @@ RetroArch → FBNeo/SF2 或 MAME 2003-Plus/《电精2》
 # Windows: gradlew.bat :core:test :app:assembleDebug
 ```
 
-APK 输出：`app/build/outputs/apk/debug/app-debug.apk`（`0.2.0-m1h`，versionCode 8）。当前只有 debug 构建，使用仓库中的 debug keystore，**不要用于发布签名**。
+APK 输出：`app/build/outputs/apk/debug/app-debug.apk`（`0.2.2-m1j`，versionCode 11）。使用仓库中的 debug keystore，**不要用于发布签名**。`:app:assembleRelease` 可构建未签名 release APK；正式发布签名尚未配置。
 
 ## 运行前提
 
@@ -119,7 +121,7 @@ APK 输出：`app/build/outputs/apk/debug/app-debug.apk`（`0.2.0-m1h`，version
 | R3 | 大保险 | 攻击 + C（游戏 A+C） | 仅可按压摇杆手柄；已定义未单独验证 |
 | L3 | 前冲 | →→ | 仅可按压摇杆手柄；已定义未单独验证 |
 
-GameSir X5 Lite 的四个肩键（LB/RB/LT/RT）现在都是宏触发；本应用在 `onKeyEvent` 中对它们返回 `true` **消费**，只让宏使用。代价是 RA 原先的 **LT 慢动作 / RT 快进** 热键被让给宏，A/B/X/Y 面键、十字键和 Start/Select 不受影响。R3/L3 仍返回 `false` 透传（X5 Lite 没有可按压摇杆）。
+GameSir X5 Lite 的四个肩键（LB/RB/LT/RT）现在都是宏触发；本应用仅在 RetroArch 前台时在 `onKeyEvent` 中对它们返回 `true` **消费**，只让宏使用。代价是 RA 原先的 **LT 慢动作 / RT 快进** 热键被让给宏，A/B/X/Y 面键、十字键和 Start/Select 不受影响。R3/L3 仍返回 `false` 透传（X5 Lite 没有可按压摇杆）。
 
 > 注意：在 SF2 里占用 LB/RB 会挤压本就不够用的六键操作，这个方案只作为 M1 验证。对电精2，MAME 驱动只定义 Button1–3（RetroPad B/A/Y → z/x/a），LB/RB 对应 Button5/6 属空闲（LT/RT 原属 RA 热键，现被消费作宏触发），因此 **四肩键触发不占 A/B/C 核心操作键**。电精2 的 LB/RB 已用实体 GameSir X5 Lite 复测；m1g 新默认宏由调试广播触发验证。
 
@@ -135,9 +137,9 @@ GameSir X5 Lite 的四个肩键（LB/RB/LT/RT）现在都是宏触发；本应�
 ## 已知限制
 
 - profile 目前是内置 Kotlin 数据（`MacroProfiles.all` 里的 `Sf2Hadoken` / `GrdiansCombo`），没有外部 profile 编辑/导入 UI；`MacroScheduler` 是单段绝对偏移时间表。
-- 仅支持一次触发、单段执行；计划中的 `early_cancel`/`loop` 未实现。
+- 每个宏仍为单次单段；忙碌时最多保留一个最新触发，等待超过 1 秒过期。`early_cancel`/`loop` 未实现。游戏动画恢复时间尚未校准，队列不保证连续出招成功。
 - 电精2 默认宏已测：攻击×4、通用必杀1、通用必杀2、保险 A+B；大保险 A+C 与前冲只定义未单独验证；方向宏（后撤/移位跳）已写进 profile 但没有触发绑定、未真机验证。
-- 方向 relay 只在 `retroArchForeground` 时生效；它注入的 19/20/21/22 对应目前 RA config 的方向键绑定。若改 RA 的 `input_player1_{up,down,left,right}` 键盘绑定，relay 的代码需同步/改进为读配置。m1h 的方向验证用虚拟 GameSir（同名同 VID/PID），实体手柄后段断开未再复测。
+- 方向 relay 只在 `retroArchForeground` 时生效，Android 14+ 才能接收相应 MotionEvent 回调。m1i 在进入 RetroArch/连接 UserService 时读取 `input_player1_{up,down,left,right}` 键盘绑定；运行中修改后需切出再切回。当前仍读取固定 aarch64 主配置，不处理核心/游戏覆盖配置。
 - GameSir 的 HAT/左摇杆不再由 RA 直接读（RA 1.22.2 上实际没生效）；relay 同时处理 HAT 与左摇杆轴（deadzone 0.5，Y 负=上）。A/B/X/Y 面键仍走 RA autoconfig。
 - 只在 Android 14 + OnePlus 8T + RetroArch 1.22.2 上实测（SF2=FBNeo；电精2=MAME 2003-Plus）；电精2 的 LB/RB 已用实体 GameSir X5 Lite（id=26）复测。不同厂商的悬浮窗/游戏助手可能影响前台 gate。
 - 实体手柄复测中每个“按一下”窗口日志出现约 3 次 R1/L1 trigger（间隔约 0.8–1.7s），用户称只按一次；尚未确认是手动多次还是手柄 turbo/重复上报，后续需排查。重叠触发由 busy 保护忽略（`R1 ignored: macro already running`），未造成破坏。
@@ -146,7 +148,9 @@ GameSir X5 Lite 的四个肩键（LB/RB/LT/RT）现在都是宏触发；本应�
 
 ## 下一步
 
-1. 下次实体 GameSir 连上时做一次自然游玩确认方向 relay；并验证多个方向/斜向（mask 1..15）与离开 RA 的释放（清除 held directions）。
+下一轮 0.3.0 的具体范围、优先级和验收条件见 [开发路线图](docs/ROADMAP.md)。
+
+1. 实体十字键与左摇杆的四方向已于 m1i 复测；继续验证长按方向时触发宏、切出 RA、拔线与斜向冲突等组合场景。
 2. 为 R3/L3 的大保险、前冲以及未绑定的方向宏做真机验证；再补每个角色专属超必杀。
 3. 把内置 profile 外置成可导入的 JSON/文件配置与 UI，并增加更安全的时序校验。
 4. 之后再考虑更多游戏模板、release 构建与签名。

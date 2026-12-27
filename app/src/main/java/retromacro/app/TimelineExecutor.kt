@@ -2,106 +2,105 @@ package retromacro.app
 
 import android.os.SystemClock
 import android.view.KeyEvent
+import org.json.JSONArray
+import org.json.JSONObject
+import retromacro.core.ExecutionGate
+import retromacro.core.ExecutionReport
+import retromacro.core.KeyAction
+import retromacro.core.ScheduledKeyAction
+import retromacro.core.TimelineRunner
 import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.locks.LockSupport
 
 data class TimelineItem(val offsetNanos: Long, val action: Int, val keyCode: Int)
 
-/**
- * Executes an absolute-offset timeline on one dedicated Binder thread.
- * The entire sequence arrives in one IPC (IUserService.execute).
- * pressedDownTimes is used by releaseAll so cancellation/exception never leaves a stuck key.
- */
+/** Android adapter around the JVM-tested runner. Reports input evidence, never game success. */
 class TimelineExecutor(private val injectFn: (KeyEvent) -> Boolean) {
-    private val cancelled = AtomicBoolean(false)
-    private val running = AtomicBoolean(false)
+    private val gate = ExecutionGate()
     private val pressedDownTimes = ConcurrentHashMap<Int, Long>()
-
-    @Volatile
-    var lastFailureCount: Int = 0
+    @Volatile var lastFailureCount = 0
+        private set
+    @Volatile var lastSource = 0
+        private set
+    @Volatile var lastDeviceId = Int.MIN_VALUE
+        private set
+    @Volatile var lastReport: ExecutionReport? = null
         private set
 
-    @Volatile
-    var lastSource: Int = 0
-        private set
+    fun generation(): Long = gate.generation()
+    fun isRunning(): Boolean = gate.isRunning()
+    fun cancelAndRelease() { gate.cancel() }
 
-    @Volatile
-    var lastDeviceId: Int = -2147483648
-        private set
-
-    fun execute(items: List<TimelineItem>, source: Int, deviceId: Int) {
-        if (!running.compareAndSet(false, true)) {
-            throw IllegalStateException("TimelineExecutor is already running")
-        }
-        cancelled.set(false)
-        lastFailureCount = 0
-        lastSource = source
-        lastDeviceId = deviceId
-        val startNanos = SystemClock.elapsedRealtimeNanos()
+    fun execute(items: List<TimelineItem>, source: Int, deviceId: Int, generation: Long, latenessBudget: Long): String {
+        require(latenessBudget in 1..1_000_000_000L) { "invalid lateness budget" }
+        val ticket = gate.begin(generation)
         try {
-            for (item in items) {
-                if (cancelled.get()) break
-                waitUntilNanos(startNanos + item.offsetNanos)
-                if (cancelled.get()) break
-
-                val nowMs = SystemClock.uptimeMillis()
-                val downTime = if (item.action == KeyEvent.ACTION_DOWN) {
-                    pressedDownTimes[item.keyCode] = nowMs
-                    nowMs
-                } else {
-                    pressedDownTimes.remove(item.keyCode) ?: nowMs
-                }
-                val event = KeyEvent(
-                    downTime, nowMs, item.action, item.keyCode,
-                    0, 0, deviceId, 0, 0, source
-                )
-                val ok = runCatching { injectFn(event) }.getOrDefault(false)
-                if (!ok) lastFailureCount++
+            // Failed cleanup is retained and retried before admitting fresh key downs.
+            for (key in pressedDownTimes.keys.toList()) injectTransition(KeyAction.UP, key, lastSource, lastDeviceId)
+            check(pressedDownTimes.isEmpty()) { "Previous key cleanup failed; new timeline blocked" }
+            lastSource = source
+            lastDeviceId = deviceId
+            val runner = TimelineRunner(SystemClock::elapsedRealtimeNanos, ::waitUntilNanos) {
+                injectTransition(it.action, it.keyCode, source, deviceId)
             }
+            val report = runner.run(items.map {
+                ScheduledKeyAction(it.offsetNanos, if (it.action == KeyEvent.ACTION_DOWN) KeyAction.DOWN else KeyAction.UP, it.keyCode)
+            }, ticket::isCancelled, latenessBudget)
+            lastReport = report
+            lastFailureCount = report.timings.count { !it.accepted }
+            return reportJson(report, latenessBudget)
         } finally {
-            releaseAll(source, deviceId)
-            running.set(false)
+            gate.finish(ticket)
         }
     }
 
-    /**
-     * Sets the cooperative cancel flag. The executing thread wakes from waitUntilNanos
-     * (<= ~16ms), exits its loop and releases every pressed key in finally.
-     */
-    fun cancelAndRelease() {
-        cancelled.set(true)
+    private fun injectTransition(action: KeyAction, key: Int, source: Int, deviceId: Int): Boolean {
+        val now = SystemClock.uptimeMillis()
+        if (action == KeyAction.DOWN) pressedDownTimes.putIfAbsent(key, now)
+        val event = KeyEvent(pressedDownTimes[key] ?: now, now,
+            if (action == KeyAction.DOWN) KeyEvent.ACTION_DOWN else KeyEvent.ACTION_UP,
+            key, 0, 0, deviceId, 0, 0, source)
+        val ok = runCatching { injectFn(event) }.getOrDefault(false)
+        if (ok && action == KeyAction.UP) pressedDownTimes.remove(key)
+        return ok
     }
 
-    fun isRunning(): Boolean = running.get()
+    private fun reportJson(report: ExecutionReport, budget: Long): String = JSONObject().apply {
+        put("schemaVersion", 1)
+        put("evidence", "input_injection_only")
+        put("outcome", report.outcome.name)
+        put("requestedEvents", report.requestedEvents)
+        put("durationNanos", report.durationNanos)
+        put("maxLatenessNanos", report.maxLatenessNanos)
+        put("latenessBudgetNanos", budget)
+        put("cleanupFailures", report.cleanupFailures)
+        put("source", lastSource)
+        put("deviceId", lastDeviceId)
+        put("events", JSONArray().apply {
+            for (timing in report.timings) put(JSONObject().apply {
+                put("scheduledNanos", timing.event.offsetNanos)
+                put("actualNanos", timing.actualNanos)
+                put("action", timing.event.action.name)
+                put("keyCode", timing.event.keyCode)
+                put("accepted", timing.accepted)
+                put("cleanup", timing.cleanup)
+            })
+        })
+    }.toString()
 
-    private fun releaseAll(source: Int, deviceId: Int) {
-        if (pressedDownTimes.isEmpty()) return
-        val nowMs = SystemClock.uptimeMillis()
-        for ((keyCode, downTime) in pressedDownTimes.entries.toList()) {
-            pressedDownTimes.remove(keyCode)
-            val up = KeyEvent(
-                downTime, nowMs, KeyEvent.ACTION_UP, keyCode,
-                0, 0, deviceId, 0, 0, source
-            )
-            runCatching { injectFn(up) }
-        }
-    }
-
-    private fun waitUntilNanos(targetNanos: Long) {
-        while (!cancelled.get()) {
-            val remaining = targetNanos - SystemClock.elapsedRealtimeNanos()
-            if (remaining <= 0L) return
+    private fun waitUntilNanos(target: Long, cancelled: () -> Boolean) {
+        while (!cancelled()) {
+            val remaining = target - SystemClock.elapsedRealtimeNanos()
+            if (remaining <= 0) return
             if (remaining > 2_000_000L) {
                 try {
-                    Thread.sleep((remaining - 1_000_000L) / 1_000_000L)
-                } catch (e: InterruptedException) {
+                    Thread.sleep(minOf(16L, (remaining - 1_000_000L) / 1_000_000L))
+                } catch (_: InterruptedException) {
                     Thread.currentThread().interrupt()
+                    gate.cancel()
                     return
                 }
-            } else {
-                LockSupport.parkNanos(remaining)
-            }
+            } else LockSupport.parkNanos(remaining)
         }
     }
 }

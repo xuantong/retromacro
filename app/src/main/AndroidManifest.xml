@@ -43,15 +43,6 @@
                 android:resource="@xml/macro_accessibility_service_config" />
         </service>
 
-        <!-- DEBUG-only diagnostic trigger; MacroTestReceiver checks BuildConfig.DEBUG. -->
-        <receiver
-            android:name=".MacroTestReceiver"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="retromacro.app.TRIGGER_TEST" />
-            </intent-filter>
-        </receiver>
-
         <provider
             android:name="rikka.shizuku.ShizukuProvider"
             android:authorities="${applicationId}.shizuku"

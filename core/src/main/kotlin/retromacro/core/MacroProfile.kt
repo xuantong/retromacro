@@ -19,12 +19,17 @@ enum class MacroTrigger(val token: String) {
  * One named macro action. A profile may contain several (for example SF2's
  * forward and mirrored Hadoken) and trigger bindings choose which one runs.
  */
+enum class Facing { LEFT, RIGHT }
+
 data class MacroAction(
     val id: String,
     val title: String,
     val steps: List<MacroStep>,
-    val mirrorHorizontal: Boolean = false
-)
+    val mirrorHorizontal: Boolean = false,
+    val relativeToFacing: Boolean = false
+) {
+    fun shouldMirror(facing: Facing): Boolean = mirrorHorizontal xor (relativeToFacing && facing == Facing.LEFT)
+}
 
 /**
  * Data-driven game profile: game matching + all macro actions + trigger bindings.

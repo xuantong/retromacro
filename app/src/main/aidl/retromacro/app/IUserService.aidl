@@ -5,7 +5,7 @@ interface IUserService {
     void destroy() = 16777114;
 
     // Execute the whole absolute-offset timeline in one Binder call on the shell-UID side.
-    void execute(in long[] offsetsNanos, in int[] actions, in int[] keyCodes, int source, int deviceId) = 1;
+    String execute(in long[] offsetsNanos, in int[] actions, in int[] keyCodes, int source, int deviceId, long generation, long latenessBudgetNanos) = 1;
 
     void cancel() = 2;
 
@@ -21,4 +21,10 @@ interface IUserService {
     void holdDirectionKey(int keyCode, int source, int deviceId) = 5;
     void releaseDirectionKey(int keyCode) = 6;
     void releaseAllDirectionKeys() = 7;
+
+    // Reject work prepared before cancel(), including work not yet received by Binder.
+    long getCancellationGeneration() = 8;
+
+    // Focused task metadata, to reconcile delayed accessibility window events.
+    String getForegroundPackage() = 9;
 }

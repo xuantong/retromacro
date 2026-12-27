@@ -4,7 +4,6 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.os.Environment
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
@@ -32,6 +31,7 @@ class MainActivity : Activity() {
     private lateinit var deviceIdInput: EditText
     private val handler = Handler(Looper.getMainLooper())
     private var udpQueryInFlight = false
+    private var configQueryInFlight = false
 
     private val ticker = object : Runnable {
         override fun run() {
@@ -48,8 +48,8 @@ class MainActivity : Activity() {
             gravity = Gravity.TOP
         }
 
-        root.addView(label("RetroMacro · SF2 MVP", 26f))
-        root.addView(label("0.2.0-m1 · RetroArch + FBNeo · Android 11+", 13f))
+        root.addView(label("RetroMacro", 26f))
+        root.addView(label("${BuildConfig.VERSION_NAME} · RetroArch · Android 11+（方向转发需 Android 14+）", 13f))
 
         root.addView(section("1. 权限与执行服务"))
         shizukuStatus = label("Shizuku: ...", 15f)
@@ -117,11 +117,20 @@ class MainActivity : Activity() {
         })
 
         root.addView(section("3. 内置宏 profile"))
+        val facingButton = button("朝向模式：${MacroRuntime.facingMode()}（点击切换）") { }
+        facingButton.setOnClickListener {
+            val modes = MacroRuntime.FacingMode.entries
+            val next = modes[(MacroRuntime.facingMode().ordinal + 1) % modes.size]
+            MacroRuntime.setFacingMode(next)
+            facingButton.text = "朝向模式：$next（点击切换）"
+        }
+        root.addView(facingButton)
+        root.addView(label("FOLLOW_INPUT 仅按最近横向输入推测朝向；受击/锁定方向时可能不准。验收请固定 LEFT 或 RIGHT。", 13f))
         root.addView(label(
             "已注册: " + MacroProfiles.all.joinToString(" | ") { it.title } + "\n" +
                 "按 UDP GET_STATUS(PLAYING) 的 core/rom 自动选择 profile。\n" +
                 "SF2: R3/R1→正向 Hadoken；L3/L1→镜像 Hadoken。\n" +
-                "电精2: RB=攻击连段；LB=通用必杀1(攻击+←→)；RT=通用必杀2(攻击+↓↑)；LT=保险(A+B)；R3=大保险；L3=前冲。\n" +
+                "电精2: RB=攻击连段；LB=必杀1(攻击+后→前)；RT=必杀2(攻击+↓↑)；LT=保险(A+B)；R3=大保险；L3=前冲。\n" +
                 "GameSir 方向由 onMotionEvent relay（HAT/左摇杆→键盘方向）。\n" +
                 "fps: " + MacroProfiles.all.joinToString { "${it.id}=${it.fps}" } + " · Single-shot only\n" +
                 "按键映射从 RA config 实际读取（缺失/nul 会拒绝触发）",
@@ -192,17 +201,19 @@ class MainActivity : Activity() {
             if (isMacroAccessibilityEnabled()) "已启用" else "未启用"
         gameStatus.text = "前台: ${MacroRuntime.lastForegroundPackage ?: "?"} " +
             "(RetroArch=${MacroRuntime.retroArchForeground}) · 最近游戏: ${MacroRuntime.lastGame} · " +
-            "keyboard deviceId=${MacroRuntime.deviceId()}"
+            "keyboard deviceId=${MacroRuntime.deviceId()} · facing=${MacroRuntime.facing()} · input result=${MacroRuntime.lastOutcome}（游戏招式未自动验证）"
     }
 
     private fun refreshAllFilesAndConfig() {
-        val file = MacroRuntime.configFile()
-        val allFiles = Environment.isExternalStorageManager()
-        configStatus.text = when {
-            !file.exists() -> "RA config: 不存在 ($file) · 全文件权限=${if (allFiles) "有" else "无"}"
-            !file.canRead() -> "RA config: 不可读（请授予所有文件访问）· 全文件权限=${if (allFiles) "有" else "无"}"
-            else -> "RA config: 可读 · 全文件权限=${if (allFiles) "有" else "无"}\n" +
-                "实际按键: " + MacroRuntime.describeKeyMap()
+        if (configQueryInFlight) return
+        configQueryInFlight = true
+        configStatus.text = "RA config: 读取中（必要时经 Shizuku 读取）..."
+        thread(name = "config-ui-query") {
+            val description = MacroRuntime.describeKeyMap()
+            runOnUiThread {
+                configQueryInFlight = false
+                if (!isDestroyed) configStatus.text = "RA config: ${MacroRuntime.configFile()}\n$description"
+            }
         }
     }
 
@@ -253,7 +264,7 @@ class MainActivity : Activity() {
         MacroRuntime.log("UI: scheduled trigger in 2s mirror=$mirror")
         toast("2 秒后触发；请立即切回 RetroArch")
         handler.postDelayed({
-            MacroRuntime.trigger(mirror, source = "ui-delayed", force = true)
+            MacroRuntime.trigger(mirror, source = "ui-delayed")
             refreshDynamic()
         }, 2000)
     }

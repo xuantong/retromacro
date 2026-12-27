@@ -1,0 +1,45 @@
+name: Software and input baseline
+
+'on':
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check required SDK packages
+        run: sdkmanager 'platforms;android-35' 'build-tools;34.0.0'
+      - name: JVM tests, Android builds and lint
+        run: bash ./gradlew --no-daemon :core:test :app:assembleDebug :app:lintDebug :app:assembleRelease
+      - name: Input report gate tests
+        run: python -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Save software validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: software-baseline
+          retention-days: 7
+          path: |
+            core/build/test-results/test/
+            app/build/reports/lint-results-debug.*
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/release/*.apk
+          if-no-files-found: warn
+      # Game-move and device-migration gates require separate fixture/observation evidence.

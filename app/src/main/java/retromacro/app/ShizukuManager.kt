@@ -31,6 +31,8 @@ object ShizukuManager {
                 service = IUserService.Stub.asInterface(binder)
                 state = "Shizuku UserService: connected"
                 MacroRuntime.log("Shizuku UserService connected: ${name?.className}")
+                MacroRuntime.clearHeldDirections()
+                MacroRuntime.refreshDirectionBindings()
             } else {
                 state = "Shizuku UserService: invalid binder"
                 MacroRuntime.log("Shizuku UserService: invalid binder")
@@ -151,6 +153,7 @@ object ShizukuManager {
 
     fun unbind() {
         val a = args ?: return
+        MacroRuntime.cancel("UserService unbind")
         runCatching {
             Shizuku.unbindUserService(a, connection, true)
             service = null

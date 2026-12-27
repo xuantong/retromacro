@@ -60,5 +60,8 @@ object InputInjector {
         }
     }
 
+    /** Resolve reflection before the timeline clock starts; never consume a frame doing first-use setup. */
+    fun prepare(): Boolean = ensureInitialized()
+
     fun describe(): String = if (manager != null) "injector=ready" else "injector=${lastError ?: "not initialized"}"
 }

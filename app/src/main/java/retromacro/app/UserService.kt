@@ -4,6 +4,7 @@ import android.os.SystemClock
 import android.util.Log
 import android.view.KeyEvent
 import java.io.File
+import retromacro.core.TimelineValidation
 import kotlin.system.exitProcess
 
 /**
@@ -21,17 +22,19 @@ class UserService : IUserService.Stub() {
         actions: IntArray,
         keyCodes: IntArray,
         source: Int,
-        deviceId: Int
-    ) {
-        require(offsetsNanos.size == actions.size && actions.size == keyCodes.size) {
-            "timeline arrays must have the same length"
-        }
+        deviceId: Int,
+        generation: Long,
+        latenessBudgetNanos: Long
+    ): String {
+        TimelineValidation.validate(offsetsNanos, actions, keyCodes)
+        check(InputInjector.prepare()) { "Input injector unavailable: ${InputInjector.lastError}" }
         val items = offsetsNanos.indices.map { i ->
             TimelineItem(offsetsNanos[i], actions[i], keyCodes[i])
         }
         Log.i(TAG, "execute events=${items.size} source=$source deviceId=$deviceId")
-        executor.execute(items, source, deviceId)
-        Log.i(TAG, "execute done failures=${executor.lastFailureCount}")
+        val report = executor.execute(items, source, deviceId, generation, latenessBudgetNanos)
+        Log.i(TAG, "execute outcome=${executor.lastReport?.outcome} failures=${executor.lastFailureCount} lateNs=${executor.lastReport?.maxLatenessNanos}")
+        return report
     }
 
     override fun cancel() {
@@ -40,10 +43,14 @@ class UserService : IUserService.Stub() {
         releaseAllDirectionKeys()
     }
 
+    override fun getCancellationGeneration(): Long = executor.generation()
+    override fun getForegroundPackage(): String = ForegroundProbe.packageName()
+
     override fun getInfo(): String =
         "pid=${android.os.Process.myPid()} uid=${android.os.Process.myUid()} " +
-            "running=${executor.isRunning()} failures=${executor.lastFailureCount} " +
+            "running=${executor.isRunning()} outcome=${executor.lastReport?.outcome ?: "none"} failures=${executor.lastFailureCount} " +
             "directions=${synchronized(directionLock) { heldDirections.size }} " +
+            "foregroundError=${ForegroundProbe.lastError ?: "none"} " +
             InputInjector.describe()
 
     override fun readText(path: String): String {
@@ -62,6 +69,7 @@ class UserService : IUserService.Stub() {
             val ok = runCatching { InputInjector.inject(down) }.getOrDefault(false)
             if (ok) heldDirections[keyCode] = HeldDirection(now, source, deviceId)
             Log.i(TAG, "holdDirection key=$keyCode ok=$ok held=${heldDirections.size}")
+            check(ok) { "Direction injection failed: key=$keyCode ${InputInjector.lastError}" }
         }
     }
 

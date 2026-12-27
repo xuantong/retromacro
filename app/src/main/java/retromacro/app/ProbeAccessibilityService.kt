@@ -18,7 +18,7 @@ class ProbeAccessibilityService : AccessibilityService() {
             // requirement for Q4; motion source is harmless if unsupported.
             if (android.os.Build.VERSION.SDK_INT >= 34) {
                 @Suppress("DEPRECATION")
-                motionEventSources = InputDevice.SOURCE_GAMEPAD or InputDevice.SOURCE_JOYSTICK
+                motionEventSources = InputDevice.SOURCE_JOYSTICK
             }
         }
         ProbeLog.append(filesDir, "SERVICE_CONNECTED flags=${serviceInfo.flags}")

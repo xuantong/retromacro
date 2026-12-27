@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "caseId": "guardians-special-lr-idle",
+  "requestId": 0,
+  "sessionId": "",
+  "result": "UNVERIFIED",
+  "observer": "",
+  "evidenceFile": "",
+  "character": "Zeldia",
+  "actualFacing": "RIGHT",
+  "preconditionsConfirmed": false,
+  "notes": "Replace with a real observation tied to the report requestId. Do not mark MOVE_CONFIRMED from injection logs."
+}
