@@ -24,6 +24,7 @@ class TriggerMailbox<T> {
         return next
     }
 
+    @Synchronized fun pollPending(): T? = pending.also { pending = null }
     @Synchronized fun cancelPending() { pending = null }
     @Synchronized fun isRunning(): Boolean = running
 }

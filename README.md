@@ -2,7 +2,9 @@
 
 Android 复古街机按键宏原型：通过 **AccessibilityService** 捕获手柄触发键，读取 RetroArch 的 UDP 状态与键盘配置，再经由 **Shizuku UserService** 注入带绝对时码的键盘事件。
 
-> 当前是 **M1 诊断开发版（v0.2.2-m1j）**：用户实测的连续施放、朝向与映射不足问题尚未完成游戏级验收。内置 SF2 和《电精2》两个 profile，仍为 Kotlin 数据，尚无外部配置导入/编辑 UI。
+> 当前是 **M1 诊断开发版（v0.2.4-m1l）**：用户实测的连续施放、朝向与映射不足问题尚未完成游戏级验收。内置 SF2 和《电精2》两个 profile，仍为 Kotlin 数据，尚无外部配置导入/编辑 UI。
+
+m1l 增加可选的泽尔迪亚同招连按等待（LB 1.2 秒、RT 1 秒）。m1j 的固定朝向 LB 单发已在一台手机通过左右各 30 次画面核验。见[真机回放与交接](docs/GUARDIANS_REPLAY.md)。
 
 m1j 新增逐事件输入报告、晚点中止、有界重触发和相对朝向，推进定位“输入完成但没出招”。**COMPLETED_INPUT 不等于技能成功**。项目优先按键较少的横板过关游戏和可共享配置；后续按 [验收基线](docs/ACCEPTANCE_BASELINE.md)、[配置复用边界](docs/CONFIG_COMPATIBILITY.md)及 [路线图](docs/ROADMAP.md)推进。m1i 的实体输入检查保留在 [历史记录](docs/RELIABILITY_REVIEW.md)，不代表 m1j 的稳定施放已通过。
 
@@ -14,7 +16,7 @@ m1j 新增逐事件输入报告、晚点中止、有界重触发和相对朝向�
 
 - **只对正确的前台游戏生效**：RetroArch 前台、`GET_STATUS` 返回 PLAYING、游戏 profile 匹配三者缺一不可。
 - **配置驱动的 profile**：`MacroProfile` 含多个 `MacroAction` 与 `triggerBindings`；按 UDP `GET_STATUS` 的 core/rom 选游戏，再按物理触发选 action。已有 `fbneo:sf2` 与 `mame:grdians`。
-- **不写死键位**：从 RetroArch 的实际 `input_player1_*` 配置解析每个 action 所需的 RetroPad 键（SF2 用 `DOWN/LEFT/RIGHT/Y`；电精2 只用 `B`）；缺失或 `nul` 会拒绝触发。
+- **不写死键位**：从 RetroArch 的实际 `input_player1_*` 配置解析每个 action 所需的 RetroPad 键（SF2 用 `DOWN/LEFT/RIGHT/Y`；电精2 根据动作使用方向和 `B/A/Y`）；缺失或 `nul` 会拒绝触发。
 - **绝对偏移时间表**：一整个宏作为一次 Binder 调用交给 `UserService`，按微秒偏移注入键盘事件。
 - **可取消、可释放**：离开游戏、服务中断、输入设备移除都会触发取消；`TimelineExecutor.finally` 释放所有按下的键，避免卡键。
 - **可配置的物理触发键**：支持 R3/L3/R1/R2/L1/L2。GameSir X5 Lite 的四个肩键（LB/RB/LT/RT）是宏触发；m1g 的《电精2》默认宏为 RB=攻击连段、LB=通用必杀1、RT=通用必杀2、LT=保险。四个肩键都会被消费，不会同时触发 RA 的游戏动作/慢动作/快进；A/B/X/Y 面键正常透传。
@@ -23,7 +25,7 @@ m1j 新增逐事件输入报告、晚点中止、有界重触发和相对朝向�
 
 ## 已验证
 
-- **59 个 JVM 单元测试**（`./gradlew :core:test`）：含 profile/trigger、电精2 时间线、IPC 校验、方向冲突、取消竞态、相对朝向、有界重触发与可控时钟执行测试。报告工具另有 Python 单元测试。
+- **62 个 JVM 单元测试**（`./gradlew :core:test`）：含 profile/trigger、电精2 时间线、IPC 校验、方向冲突、取消竞态、相对朝向、有界重触发与可控时钟执行测试。报告工具另有 Python 单元测试。
 - **正向波动拳**：10 个全新 SF2 对局，8/10 在截图中直接抓到蓝色火球；日志 10/10 均有 `execute`。
 - **反向波动拳**：满血 2P（Ryu vs 空闲 Ken）存档状态下循环 8 次，8/8 命中（FIRE 像素或 Ken 血条掉血）。
 - **配置驱动重构后的 SF2 回归**：`trigger R3` → `profile=fbneo:sf2 action=hadoken mirror=false keyMap DOWN=20,RIGHT=22,Y=29`，抓到向右火球；`trigger L3` → `action=hadoken_mirror mirror=true keyMap DOWN=20,LEFT=21,Y=29`，在右侧朝左出招并击中 KEN。
@@ -91,7 +93,7 @@ RetroArch → FBNeo/SF2 或 MAME 2003-Plus/《电精2》
 # Windows: gradlew.bat :core:test :app:assembleDebug
 ```
 
-APK 输出：`app/build/outputs/apk/debug/app-debug.apk`（`0.2.2-m1j`，versionCode 11）。使用仓库中的 debug keystore，**不要用于发布签名**。`:app:assembleRelease` 可构建未签名 release APK；正式发布签名尚未配置。
+APK 输出：`app/build/outputs/apk/debug/app-debug.apk`（`0.2.4-m1l`，versionCode 13）。使用仓库中的 debug keystore，**不要用于发布签名**。`:app:assembleRelease` 可构建未签名 release APK；正式发布签名尚未配置。
 
 ## 运行前提
 

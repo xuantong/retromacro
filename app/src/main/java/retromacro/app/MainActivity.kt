@@ -125,6 +125,11 @@ class MainActivity : Activity() {
             facingButton.text = "朝向模式：$next（点击切换）"
         }
         root.addView(facingButton)
+        root.addView(android.widget.CheckBox(this).apply {
+            text = "电精2 · 泽尔迪亚连续施放（实验）\n同招连按仅补最后一次，LB 间隔约 1.2 秒，RT 约 1 秒。其他角色建议关闭。"
+            isChecked = MacroRuntime.recoveryEnabled()
+            setOnCheckedChangeListener { _, enabled -> MacroRuntime.setRecovery(enabled) }
+        })
         root.addView(label("FOLLOW_INPUT 仅按最近横向输入推测朝向；受击/锁定方向时可能不准。验收请固定 LEFT 或 RIGHT。", 13f))
         root.addView(label(
             "已注册: " + MacroProfiles.all.joinToString(" | ") { it.title } + "\n" +

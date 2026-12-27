@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "appVersion": "0.2.4-m1l",
+  "build": 13,
+  "fixture": "../docs/GUARDIANS_REPLAY.md",
+  "path": "ADB debug broadcast",
+  "character": "Zeldia",
+  "recovery": true,
+  "passedInputPairs": 28,
+  "formalDoubleMoveGate": "PENDING",
+  "pairs": [
+    {
+      "facing": "LEFT",
+      "trigger": "L1",
+      "targetMs": 100,
+      "requestGapMs": 125.76,
+      "startGapMs": 1250.52,
+      "waited": true,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "LEFT",
+      "trigger": "L1",
+      "targetMs": 250,
+      "requestGapMs": 273.21,
+      "startGapMs": 1240.18,
+      "waited": true,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "LEFT",
+      "trigger": "L1",
+      "targetMs": 500,
+      "requestGapMs": 518.71,
+      "startGapMs": 1254.77,
+      "waited": true,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "LEFT",
+      "trigger": "L1",
+      "targetMs": 750,
+      "requestGapMs": 765.28,
+      "startGapMs": 1251.3,
+      "waited": true,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "LEFT",
+      "trigger": "L1",
+      "targetMs": 1000,
+      "requestGapMs": 1026.71,
+      "startGapMs": 1246.73,
+      "waited": true,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "LEFT",
+      "trigger": "L1",
+      "targetMs": 1500,
+      "requestGapMs": 1530.18,
+      "startGapMs": 1534.9,
+      "waited": false,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "LEFT",
+      "trigger": "L1",
+      "targetMs": 100,
+      "requestGapMs": 103.57,
+      "startGapMs": 1233.27,
+      "waited": true,
+      "capture": "sequence",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "RIGHT",
+      "trigger": "L1",
+      "targetMs": 100,
+      "requestGapMs": 109.75,
+      "startGapMs": 1263.47,
+      "waited": true,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "RIGHT",
+      "trigger": "L1",
+      "targetMs": 250,
+      "requestGapMs": 279.09,
+      "startGapMs": 1251.56,
+      "waited": true,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "RIGHT",
+      "trigger": "L1",
+      "targetMs": 500,
+      "requestGapMs": 530.52,
+      "startGapMs": 1275.59,
+      "waited": true,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "RIGHT",
+      "trigger": "L1",
+      "targetMs": 750,
+      "requestGapMs": 769.48,
+      "startGapMs": 1247.95,
+      "waited": true,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "RIGHT",
+      "trigger": "L1",
+      "targetMs": 1000,
+      "requestGapMs": 1037.32,
+      "startGapMs": 1271.36,
+      "waited": true,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "RIGHT",
+      "trigger": "L1",
+      "targetMs": 1500,
+      "requestGapMs": 1530.52,
+      "startGapMs": 1533.93,
+      "waited": false,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "RIGHT",
+      "trigger": "L1",
+      "targetMs": 100,
+      "requestGapMs": 120.65,
+      "startGapMs": 1234.54,
+      "waited": true,
+      "capture": "sequence",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "LEFT",
+      "trigger": "R2",
+      "targetMs": 100,
+      "requestGapMs": 119.41,
+      "startGapMs": 1073.12,
+      "waited": true,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "LEFT",
+      "trigger": "R2",
+      "targetMs": 250,
+      "requestGapMs": 270.7,
+      "startGapMs": 1052.07,
+      "waited": true,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "LEFT",
+      "trigger": "R2",
+      "targetMs": 500,
+      "requestGapMs": 525.29,
+      "startGapMs": 1052.04,
+      "waited": true,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "LEFT",
+      "trigger": "R2",
+      "targetMs": 750,
+      "requestGapMs": 768.89,
+      "startGapMs": 1051.38,
+      "waited": true,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "LEFT",
+      "trigger": "R2",
+      "targetMs": 1000,
+      "requestGapMs": 1029.04,
+      "startGapMs": 1049.49,
+      "waited": true,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "LEFT",
+      "trigger": "R2",
+      "targetMs": 1500,
+      "requestGapMs": 1523.08,
+      "startGapMs": 1524.02,
+      "waited": false,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "LEFT",
+      "trigger": "R2",
+      "targetMs": 100,
+      "requestGapMs": 113.98,
+      "startGapMs": 1038.95,
+      "waited": true,
+      "capture": "sequence",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "RIGHT",
+      "trigger": "R2",
+      "targetMs": 100,
+      "requestGapMs": 121.75,
+      "startGapMs": 1054.11,
+      "waited": true,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "RIGHT",
+      "trigger": "R2",
+      "targetMs": 250,
+      "requestGapMs": 267.91,
+      "startGapMs": 1049.85,
+      "waited": true,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "RIGHT",
+      "trigger": "R2",
+      "targetMs": 500,
+      "requestGapMs": 535.52,
+      "startGapMs": 1046.49,
+      "waited": true,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "RIGHT",
+      "trigger": "R2",
+      "targetMs": 750,
+      "requestGapMs": 771.6,
+      "startGapMs": 1051.41,
+      "waited": true,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "RIGHT",
+      "trigger": "R2",
+      "targetMs": 1000,
+      "requestGapMs": 1025.94,
+      "startGapMs": 1043.3,
+      "waited": true,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "RIGHT",
+      "trigger": "R2",
+      "targetMs": 1500,
+      "requestGapMs": 1526.79,
+      "startGapMs": 1524.31,
+      "waited": false,
+      "capture": "end_only",
+      "gameResult": "EXPLORATORY"
+    },
+    {
+      "facing": "RIGHT",
+      "trigger": "R2",
+      "targetMs": 100,
+      "requestGapMs": 125.74,
+      "startGapMs": 1033.65,
+      "waited": true,
+      "capture": "sequence",
+      "gameResult": "EXPLORATORY"
+    }
+  ]
+}

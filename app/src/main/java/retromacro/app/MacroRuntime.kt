@@ -16,6 +16,7 @@ import retromacro.core.RetroPadButton
 import retromacro.core.Facing
 import retromacro.core.TriggerAdmission
 import retromacro.core.TriggerMailbox
+import retromacro.core.ZeldiaRecovery
 import org.json.JSONObject
 import java.io.File
 import java.util.concurrent.Executors
@@ -46,6 +47,16 @@ object MacroRuntime {
         Thread(r, "retromacro-foreground").apply { isDaemon = true }
     }
     private val requests = TriggerMailbox<TriggerRequest>()
+    private val recovery = ZeldiaRecovery()
+    @Volatile private var injecting = false
+
+    fun recoveryEnabled() = appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        .getBoolean("zeldia_recovery", false)
+
+    fun setRecovery(enabled: Boolean) {
+        appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit().putBoolean("zeldia_recovery", enabled).apply()
+    }
     private val requestIds = AtomicLong()
     private val sessionId = UUID.randomUUID().toString()
     private val cancellationEpoch = AtomicLong()
@@ -167,7 +178,7 @@ object MacroRuntime {
             try {
                 var current: TriggerRequest? = request
                 while (current != null) {
-                    runTrigger(current)
+                    awaitRecovery(current)
                     current = requests.nextOrFinish()
                 }
             } finally {
@@ -208,7 +219,7 @@ object MacroRuntime {
                 4 -> lastInputFacing = Facing.LEFT
                 8 -> lastInputFacing = Facing.RIGHT
             }
-            val wanted = if (requests.isRunning()) 0 else requestedDirectionMask
+            val wanted = if (injecting) 0 else requestedDirectionMask
             if (wanted == heldDirectionMask) return
             val keys = directionKeyCodes ?: return
             val service = ShizukuManager.service
@@ -272,7 +283,27 @@ object MacroRuntime {
         "RA config 读取/解析失败: ${t.javaClass.simpleName}: ${t.message}"
     }
 
-    private fun runTrigger(request: TriggerRequest) {
+    private fun awaitRecovery(initial: TriggerRequest) {
+        var request = initial
+        var waited = false
+        while (recoveryEnabled() && request.epoch == cancellationEpoch.get()) {
+            val remaining = recovery.remaining(request.trigger, request.epoch, SystemClock.elapsedRealtimeNanos())
+            if (remaining <= 0) break
+            if (!waited) {
+                request = request.copy(expectedGame = lastGame)
+                synchronized(directionLock) { updateDirectionMask(requestedDirectionMask) }
+                waited = true
+            }
+            SystemClock.sleep((remaining / 1_000_000).coerceIn(1, 16))
+            val newer = requests.pollPending() ?: continue
+            recordAttempt(request, "REPLACED_DURING_RECOVERY")
+            request = newer
+        }
+        // A direction change during a buffered repeat can turn the player before injection.
+        runTrigger(if (waited) request.copy(facing = facing()) else request, waited)
+    }
+
+    private fun runTrigger(request: TriggerRequest, waited: Boolean) {
         val trigger = request.trigger
         val source = "request=${request.id} ${request.source}"
         val epoch = request.epoch
@@ -283,7 +314,7 @@ object MacroRuntime {
                 recordAttempt(request, "CANCELLED_BEFORE_PREPARATION")
                 return
             }
-            if (preparationStarted - request.receivedNanos > 1_000_000_000L) {
+            if (preparationStarted - request.receivedNanos > (if (waited) 1_750_000_000L else 1_000_000_000L)) {
                 recordAttempt(request, "EXPIRED_PENDING_TRIGGER")
                 return
             }
@@ -335,6 +366,7 @@ object MacroRuntime {
                 recordAttempt(request, "CANCELLED_DURING_PREPARATION")
                 return
             }
+            injecting = true
             clearHeldDirections()
             val started = SystemClock.elapsedRealtimeNanos()
             log("$source: execute profile=${profile.id} action=${action.id} " +
@@ -342,7 +374,12 @@ object MacroRuntime {
                     "keyMap=${keyMap.entries.joinToString(",")} deviceId=${deviceId()}")
             val report = JSONObject(service.execute(offsets, actions, keys, InputDevice.SOURCE_KEYBOARD,
                 deviceId(), generation, (1_000_000_000.0 / profile.fps).toLong().coerceAtLeast(1)))
+            if (report.getString("outcome") == "COMPLETED_INPUT") {
+                recovery.completed(profile.id, trigger, epoch, started)
+            }
             report.put("profileId", profile.id).put("actionId", action.id).put("fps", profile.fps)
+                .put("startedNanos", started).put("waitedForRecovery", waited)
+                .put("queueNanos", preparationStarted - request.receivedNanos)
                 .put("mirrorHorizontal", mirror).put("keyMap", JSONObject(keyMap.mapKeys { it.key.token }))
                 .put("configSource", CONFIG_PATH).put("timebase", "host_elapsed_realtime_not_emulator_frames")
                 .put("preparationNanos", started - preparationStarted)
@@ -352,6 +389,8 @@ object MacroRuntime {
         } catch (t: Throwable) {
             log("$source error: ${t.javaClass.simpleName}: ${t.message}")
             recordAttempt(request, "ERROR", JSONObject().put("error", "${t.javaClass.simpleName}: ${t.message}"))
+        } finally {
+            injecting = false
         }
     }
 

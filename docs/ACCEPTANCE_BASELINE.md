@@ -76,7 +76,11 @@ python scripts/verify_execution_report.py <trial-001.json> --require-game-succes
 
 同时填写本地 [环境模板](../acceptance/environment.example.json)。未填项/UNKNOWN、构建或会话不匹配、朝向/帧率/键位不一致均不能通过游戏级校验。控制器固件未知可明确保留 UNKNOWN，但不得据此宣称其他固件已测。单条记录通过仍不等于 30 次完整用例或跨设备关卡通过。
 
-## 本轮自动真机样本
+## 固定存档回放
+
+见[泽尔迪亚回放、逐帧判据和进度](GUARDIANS_REPLAY.md)。m1j 的固定左右 LB 单发已达到单场景门槛。连续施放、其他动作和设备迁移独立验收。
+
+## 早期输入样本
 
 m1j 在 OnePlus 8T / Android 14 / Shizuku shell 后端、没有实体手柄在线时，完成左右各 3 次 LB 输入采样。朝右报告 `mirrorHorizontal=false`，朝左为 true；六次均 COMPLETED_INPUT，最大观测晚点约 2ms，清理失败为 0。三次快速 RB 触发中，中间请求被最新待执行请求替换，实际完成首尾两次，没有无限排队。以上全部仍为输入级证据，游戏招式结果 UNVERIFIED。
 
@@ -84,7 +88,7 @@ m1j 在 OnePlus 8T / Android 14 / Shizuku shell 后端、没有实体手柄在�
 
 这些小样本不满足 30/30 游戏级门槛，也不代替实体肩键、受击/能量条件或跨设备测试。
 
-新执行器的取消样本另记录 CANCELLED，包含成功的清理 UP，cleanupFailures=0；真实前台为桌面时返回 BLOCKED_FOREGROUND。59 个 JVM 测试与报告工具测试均为自动软件证据。GitHub Actions 工作流已添加并校验 YAML，但尚未推送执行，不能标成线上 CI 已通过。
+新执行器的取消样本另记录 CANCELLED，包含成功的清理 UP，cleanupFailures=0；真实前台为桌面时返回 BLOCKED_FOREGROUND。59 个 JVM 测试与报告工具测试均为自动软件证据。GitHub Actions 工作流已添加并校验 YAML，线上 CI 状态需另行确认。
 
 ## 发布门槛
 
