@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "builds": [
+    15
+  ],
+  "sessions": 1,
+  "reports": 18,
+  "verifiedInputMappings": 8,
+  "gameResult": "UNVERIFIED",
+  "errors": {},
+  "missing": [],
+  "maxLatenessNanos": 3997812,
+  "catalogSha256": "22da3520cd516edc72b1a78c178cc96b2690f53005a5108c919a7835c19fed35",
+  "scope": "sample",
+  "inputPassed": true,
+  "counts": {
+    "BELVA": 1,
+    "GIRULIAN": 1,
+    "JINREI": 1,
+    "KUROKISHI": 1,
+    "ROU": 1,
+    "SKULLBYULE": 1,
+    "TULKS": 1,
+    "ZELDIA": 1
+  }
+}

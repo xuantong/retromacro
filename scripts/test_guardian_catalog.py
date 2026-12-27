@@ -39,3 +39,36 @@ class CatalogTests(unittest.TestCase):
         for ids in groups.values():
             self.assertTrue({"super", "universal_special_lr", "universal_special_du", "guard_attack_ab",
                              "guard_attack_ac", "attack_combo"}.issubset(ids))
+
+class PairTests(unittest.TestCase):
+    def test_controls_match_duration_of_same_and_alternating_pairs(self):
+        from replay_guardian_pairs import plan, GAPS
+        pairs = set()
+        for first, second, capture, late in plan():
+            pairs.add((first, second))
+            self.assertEqual(late, GAPS[first] + capture)
+        self.assertEqual(4, len(pairs))
+
+    def test_combined_input_guard(self):
+        from replay_guardian_pairs import valid_pair
+
+        def report(index, trigger, request, start):
+            return dict(sessionId="a", guardian="ZELDIA", requestId=index, trigger=trigger,
+                        triggerNanos=request, startedNanos=start, followInput=True, facing="LEFT",
+                        appBuildCode=15, outcome="COMPLETED_INPUT")
+
+        control = report(1, "L1", 0, 1)
+        data = [report(2, "L1", 0, 0), report(3, "R2", 100_000_000, 1_200_000_000)]
+
+        def check():
+            return valid_pair(data, control, "L1", "R2", "ZELDIA", "LEFT")
+
+        self.assertTrue(check())
+        data[1]["startedNanos"] -= 1
+        self.assertFalse(check())
+        data[1]["startedNanos"] += 1
+        data[1]["sessionId"] = "b"
+        self.assertFalse(check())
+        data[1]["sessionId"] = "a"
+        data[1]["requestId"] = 1
+        self.assertFalse(check())

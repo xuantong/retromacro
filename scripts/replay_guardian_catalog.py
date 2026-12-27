@@ -44,9 +44,7 @@ def main():
             data = adb("u GET_STATUS; echo; u GET_CONFIG_PARAM state_slot").decode().split()
             if data[:-1] == (PAUSED + " GET_CONFIG_PARAM state_slot").split():
                 return int(data[-1])
-        if data[:-1] != (PAUSED + " GET_CONFIG_PARAM state_slot").split():
-            raise RuntimeError("expected paused Guardians, outside menus")
-        return int(data[-1])
+        raise RuntimeError("expected paused Guardians, outside menus")
 
     def select(target):
         delta = target - current()

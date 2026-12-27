@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "builds": [
+    15
+  ],
+  "sessions": 1,
+  "reports": 281,
+  "verifiedInputMappings": 280,
+  "gameResult": "UNVERIFIED",
+  "errors": {
+    "catalog-n/06-001-throw_ab": [
+      "no injection trace: BLOCKED_GAME_STATE"
+    ]
+  },
+  "missing": [
+    [
+      "JINREI",
+      "throw_ab"
+    ]
+  ],
+  "maxLatenessNanos": 12914427,
+  "catalogSha256": "22da3520cd516edc72b1a78c178cc96b2690f53005a5108c919a7835c19fed35",
+  "scope": "all",
+  "inputPassed": false,
+  "counts": {
+    "BELVA": 34,
+    "GIRULIAN": 34,
+    "JINREI": 33,
+    "KUROKISHI": 36,
+    "ROU": 35,
+    "SKULLBYULE": 37,
+    "TULKS": 36,
+    "ZELDIA": 35
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "builds": [
+    15
+  ],
+  "sessions": 1,
+  "reports": 60,
+  "verifiedInputMappings": 1,
+  "gameResult": "VISUAL_REVIEW_CONFIRMED",
+  "errors": {},
+  "missing": [],
+  "maxLatenessNanos": 3712969,
+  "catalogSha256": "22da3520cd516edc72b1a78c178cc96b2690f53005a5108c919a7835c19fed35",
+  "scope": "Zeldia single L1, simulated opposite estimate in FOLLOW_INPUT",
+  "inputPassed": true,
+  "counts": {
+    "BELVA": 0,
+    "GIRULIAN": 0,
+    "JINREI": 0,
+    "KUROKISHI": 0,
+    "ROU": 0,
+    "SKULLBYULE": 0,
+    "TULKS": 0,
+    "ZELDIA": 1
+  },
+  "LEFT": {
+    "actualFacing": "LEFT",
+    "estimate": "RIGHT",
+    "stateSha256": "7ba1c6710b86cf567ea00475507103596028f94806eef359285c6aa49263c40c",
+    "confirmed": 30,
+    "reviewSha256": "11de167d85c7294e963ff4b76949869717ce3263923dddb76b511613c058c23f"
+  },
+  "RIGHT": {
+    "actualFacing": "RIGHT",
+    "estimate": "LEFT",
+    "stateSha256": "13db563c35e89b26c4249928208ec208307aedc48fb2972a41f8a7854629684a",
+    "confirmed": 30,
+    "reviewSha256": "bbdc58d689ad80376954d0b661c2f7c509793c7ec201e33a4c9bc80d6c567014"
+  },
+  "captureMs": 510,
+  "observer": "Codex"
+}

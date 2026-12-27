@@ -1,0 +1,79 @@
+{
+  "state": {
+    "slot": 4,
+    "guardian": "ZELDIA",
+    "facing": "LEFT",
+    "sha256": "7ba1c6710b86cf567ea00475507103596028f94806eef359285c6aa49263c40c"
+  },
+  "estimate": "RIGHT",
+  "intervalMs": 100,
+  "pairs": [
+    {
+      "first": "L1",
+      "second": "L1",
+      "triggerGapMs": 138.832292,
+      "injectionGapMs": 1246.513281,
+      "controlSha256": "154a26d2595712d29202ff712f98f4301c97b6561572dbecd66e3a5718d80b16",
+      "pairedSha256": "3a12f2cdd500d1a4b0c583d0d4fa17bcb1702a5aadcad3f1e0ec2e76f0edbbd7",
+      "visualResult": "PARTIAL_LEFT_EDGE",
+      "intermediateSha256": [
+        "6aa4fce7ab3d4fbd967e5ee0408742cf22d61ee0af30063362e3fa51c8d0c38c",
+        "f75693ed79997ae161eba3bea2b335ea2a7dfa2126527e8267bcf261edaf64c2",
+        "ef1c2adb0e2922aa9162d007ed0057933eaeb35150ae3dfc4fc3395a462fc0cc",
+        "3a12f2cdd500d1a4b0c583d0d4fa17bcb1702a5aadcad3f1e0ec2e76f0edbbd7"
+      ],
+      "note": "horizontal dive with wing trail"
+    },
+    {
+      "first": "L1",
+      "second": "R2",
+      "triggerGapMs": 125.056197,
+      "injectionGapMs": 1245.017603,
+      "controlSha256": "154a26d2595712d29202ff712f98f4301c97b6561572dbecd66e3a5718d80b16",
+      "pairedSha256": "82c1a619563eac2ce7fcbbfa78b3e8ef2a54ea038ab66209eec5a82eb261b18a",
+      "visualResult": "SECOND_MOVE_VISIBLE",
+      "intermediateSha256": [
+        "aac908fabea1069f70709f8399868f1e6fa9c82914bfa21e2af7b394f1430ffa",
+        "044657e2a322334dad0f0fba303f54c5ce69709ffb0a862724a47c7d688d70d9",
+        "cd8baf780664a48f376d0f5a4d0fc250a8a4570cd7de90253e3ae2ec3b299bb9",
+        "82c1a619563eac2ce7fcbbfa78b3e8ef2a54ea038ab66209eec5a82eb261b18a"
+      ],
+      "note": "vertical wing lift above shadow"
+    },
+    {
+      "first": "R2",
+      "second": "L1",
+      "triggerGapMs": 132.301979,
+      "injectionGapMs": 1046.222916,
+      "controlSha256": "2fc7641d13fb70bb09e333de35a05b30dd3c29362063c300c9d8a2e17d75e9e9",
+      "pairedSha256": "f5e5bf0e01a03aa1f5f92c0f31b7b96493d4da7fe810c260383dceb872e346a9",
+      "visualResult": "PARTIAL_LEFT_EDGE",
+      "intermediateSha256": [
+        "4daedc52d8f07d17ee5ff5870a55f2c5b1451ac0b91f1737834d310f99b91669",
+        "beb7eee612504db806005743a75102e71e78659a7f8010ad09cb017746e7fa0d",
+        "1d9aa7eec509a584e20c872c5bf25b7e1b9c89cedf93e38f2d30134792d168f8",
+        "f5e5bf0e01a03aa1f5f92c0f31b7b96493d4da7fe810c260383dceb872e346a9"
+      ],
+      "note": "horizontal dive with wing trail"
+    },
+    {
+      "first": "R2",
+      "second": "R2",
+      "triggerGapMs": 123.973438,
+      "injectionGapMs": 1050.183021,
+      "controlSha256": "2fc7641d13fb70bb09e333de35a05b30dd3c29362063c300c9d8a2e17d75e9e9",
+      "pairedSha256": "6813397250b925c3728caa6687c3e48494c71c85937e08f02129c4eb5b9ae319",
+      "visualResult": "SECOND_MOVE_VISIBLE",
+      "intermediateSha256": [
+        "bf9bb9d66c58232c98ff25a8c3c132db46b7fdd3d98d39af389347afe2c53412",
+        "0e487c378911d1bcc96072a14c3d8d0188e55c97d96d9cd1ba9dfd5ac7776cd4",
+        "d2ade39b6806b4581542de832767295ba3fcd909473784de78b040f1a4c93c84",
+        "6813397250b925c3728caa6687c3e48494c71c85937e08f02129c4eb5b9ae319"
+      ],
+      "note": "vertical wing lift above shadow"
+    }
+  ],
+  "appBuildCode": 15,
+  "review": "Codex visual comparison to late single-move control",
+  "scope": "one exploratory observation per combination"
+}

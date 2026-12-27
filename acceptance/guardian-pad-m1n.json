@@ -1,0 +1,100 @@
+{
+  "build": 15,
+  "guardian": "ZELDIA",
+  "source": "Android uinput L1",
+  "outcome": "COMPLETED_INPUT",
+  "cases": [
+    {
+      "run": "virtual-pad",
+      "case": "hat-left",
+      "estimates": [
+        "LEFT"
+      ],
+      "waited": false,
+      "startGapMs": null,
+      "frameSha256": "7982a0379c2eb707fa78b43fe0f37b5bbe45dd1498c3139e2ac437418195380a",
+      "visual": "DASH_MATCHED"
+    },
+    {
+      "run": "virtual-pad",
+      "case": "hat-right",
+      "estimates": [
+        "RIGHT"
+      ],
+      "waited": false,
+      "startGapMs": null,
+      "frameSha256": "8bed5e7567132b8af7d8000db57115af2b146a8d9babf191f88e2ae522bbbb30",
+      "visual": "DASH_MATCHED"
+    },
+    {
+      "run": "virtual-pad",
+      "case": "stick-left",
+      "estimates": [
+        "LEFT"
+      ],
+      "waited": false,
+      "startGapMs": null,
+      "frameSha256": "ecfac07eb5136646b248978312a4108d2f4b5f7604a503276467151c8d918e54",
+      "visual": "DASH_MATCHED"
+    },
+    {
+      "run": "virtual-pad",
+      "case": "stick-right",
+      "estimates": [
+        "RIGHT"
+      ],
+      "waited": false,
+      "startGapMs": null,
+      "frameSha256": "3896dd7f27d9b9aaceaf99232078876ddd4c2b1d520199080a7ef94fec57df29",
+      "visual": "DASH_MATCHED"
+    },
+    {
+      "run": "virtual-turn",
+      "case": "left-then-right",
+      "estimates": [
+        "LEFT",
+        "RIGHT"
+      ],
+      "waited": true,
+      "startGapMs": 1260.08,
+      "frameSha256": "e2369e58e556c65f24d3c9dac47cd8b8c63be2183dbb0bfa0ba51b3e69561d9c",
+      "visual": "TURN_UNCONFIRMED"
+    },
+    {
+      "run": "virtual-turn",
+      "case": "right-then-left",
+      "estimates": [
+        "RIGHT",
+        "LEFT"
+      ],
+      "waited": true,
+      "startGapMs": 1264.28,
+      "frameSha256": "a9e3506fadf8cc01ecf4aefd4579b5d28ccbfaaba7c3e5a447a728f1a75ce043",
+      "visual": "TURN_UNCONFIRMED"
+    },
+    {
+      "run": "virtual-late",
+      "case": "left-then-right",
+      "estimates": [
+        "LEFT",
+        "RIGHT"
+      ],
+      "waited": true,
+      "startGapMs": 1263.88,
+      "frameSha256": "ed9cbde44babaaaecdd60930fed8340b77f4540ca1c3e393a289408dff545664",
+      "visual": "TURN_UNCONFIRMED"
+    },
+    {
+      "run": "virtual-late",
+      "case": "right-then-left",
+      "estimates": [
+        "RIGHT",
+        "LEFT"
+      ],
+      "waited": true,
+      "startGapMs": 1240.07,
+      "frameSha256": "5a92950a7ecb9a2f352379dff9322898f018f573f398527156ae9289bc302bef",
+      "visual": "TURN_UNCONFIRMED"
+    }
+  ]
+}

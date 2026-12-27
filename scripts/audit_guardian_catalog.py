@@ -35,13 +35,15 @@ def expected(row, estimate, mapping):
     return sorted(events)
 
 
-def audit(folder, catalog, require_full=True):
+def audit(folder, catalog, require_full=True, retries=()):
     with catalog.open(encoding="utf8") as source:
         recipes = {(row["guardian"], row["id"]): row for row in csv.DictReader(source, delimiter="\t")}
-    rows = json.loads((folder / "results.json").read_text(encoding="utf8"))
+    runs = [(directory, json.loads((directory / "results.json").read_text(encoding="utf8")))
+            for directory in [folder, *retries]]
+    rows = [(directory, row) for directory, batch in runs for row in batch]
     ids, tested, errors, builds, sessions = set(), set(), {}, set(), set()
     worst = 0
-    for row in rows:
+    for folder, row in rows:
         name = row["name"]
         if Path(name).name != name:
             raise ValueError("invalid filename")
@@ -63,14 +65,16 @@ def audit(folder, catalog, require_full=True):
             issues.append("wrong profile, move, timing or facing")
         if row["sha256"] != hashlib.sha256((folder / (name + ".png")).read_bytes()).hexdigest():
             issues.append("frame changed")
-        trace = [(e["scheduledNanos"], e["action"], e["keyCode"]) for e in r["events"]]
-        if sorted(trace) != expected(recipe, estimate, r["keyMap"]):
+        trace = [(e["scheduledNanos"], e["action"], e["keyCode"]) for e in r.get("events", [])]
+        if not trace or not r.get("keyMap") or sorted(trace) != expected(recipe, estimate, r["keyMap"]):
             issues.append("recipe differs from trace")
         if issues:
-            errors[name] = issues
+            if not trace and r.get("outcome") not in ("COMPLETED_INPUT", None):
+                issues = ["no injection trace: " + r["outcome"]] + [x for x in issues if x == "frame changed"]
+            errors[folder.name + "/" + name] = list(dict.fromkeys(issues))
         else:
             tested.add((hero, move))
-        worst = max(worst, r["maxLatenessNanos"])
+        worst = max(worst, r.get("maxLatenessNanos", 0))
     missing = sorted(set(recipes) - tested) if require_full else []
     return dict(schemaVersion=1, builds=sorted(builds), sessions=len(sessions), reports=len(rows),
                 verifiedInputMappings=len(tested), gameResult="UNVERIFIED", errors=errors, missing=missing,
@@ -84,8 +88,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--catalog", type=Path, default=ROOT / "core/build/guardian-catalog.tsv")
+    parser.add_argument("--retry", type=Path, action="append", default=[], help="include follow-up reports without hiding original failures")
     parser.add_argument("--sample", action="store_true")
     args = parser.parse_args()
-    result = audit(args.folder, args.catalog, not args.sample)
+    result = audit(args.folder, args.catalog, not args.sample, args.retry)
     print(json.dumps(result, indent=2))
     raise SystemExit(0 if result["inputPassed"] else 1)
