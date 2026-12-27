@@ -4,7 +4,6 @@ import android.app.Activity
 import android.app.AlertDialog
 import retromacro.core.ArcadePack
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -27,6 +26,10 @@ import java.io.File
 import kotlin.concurrent.thread
 
 class MainActivity : Activity() {
+    private lateinit var setupStatus: TextView
+    private lateinit var setupAction: Button
+    private var observedService: IUserService? = null
+    private var configResult: Result<String>? = null
     private lateinit var shizukuStatus: TextView
     private lateinit var accessibilityStatus: TextView
     private lateinit var configStatus: TextView
@@ -56,47 +59,40 @@ class MainActivity : Activity() {
         root.addView(label("RetroMacro", 26f))
         root.addView(label("${BuildConfig.VERSION_NAME} · RetroArch · Android 11+（方向转发需 Android 14+）", 13f))
 
-        root.addView(section("1. 权限与执行服务"))
-        shizukuStatus = label("Shizuku: ...", 15f)
-        root.addView(shizukuStatus)
-        root.addView(button("请求 Shizuku 权限 / 绑定 UserService") {
-            ShizukuManager.requestPermission()
-            refreshDynamic()
-        })
-        root.addView(button("重试绑定 UserService") {
-            ShizukuManager.refresh()
-            ShizukuManager.bind()
-            refreshDynamic()
-        })
-        root.addView(button("解绑 UserService") {
-            ShizukuManager.unbind()
-            refreshDynamic()
-        })
+        setupStatus = label("", 16f)
+        root.addView(setupStatus)
+        setupAction = button("") {}
+        root.addView(setupAction)
+        root.addView(label("在 RetroArch 64 位版打开「设置 → 网络 → 网络命令」，端口 55355。加载游戏后按 RB 试用。", 14f))
 
-        accessibilityStatus = label("无障碍: ...", 15f)
-        root.addView(accessibilityStatus)
-        root.addView(button("打开无障碍设置（启用 MacroAccessibilityService）") {
-            runCatching { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
-                .onFailure { toast(it.message) }
-        })
-
-        configStatus = label("RA config: ...", 14f)
-        root.addView(configStatus)
-        root.addView(button("授予所有文件访问（读取 RA 键盘配置）") {
-            openAllFilesAccessSettings()
-        })
-        root.addView(button("刷新配置 / 权限状态") {
-            refreshAllFilesAndConfig()
-            refreshDynamic()
-            showLog()
-        })
-
-        root.addView(section("2. 当前游戏与键盘"))
-        udpStatus = label("UDP: 尚未查询", 15f)
-        root.addView(udpStatus)
-        gameStatus = label("前台: ? · 最近触发: none", 13f)
-        root.addView(gameStatus)
-        root.addView(button("查询 UDP GET_STATUS (127.0.0.1:55355)") { queryUdp() })
+        val advanced = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            visibility = android.view.View.GONE
+        }
+        val toggle = button("连接状态与高级设置 ▾") {}
+        toggle.setOnClickListener {
+            val expand = advanced.visibility != android.view.View.VISIBLE
+            if (expand) showLog()
+            advanced.visibility = if (expand) android.view.View.VISIBLE else android.view.View.GONE
+            toggle.text = if (expand) "收起高级设置 ▴" else "连接状态与高级设置 ▾"
+        }
+        root.addView(toggle)
+        root.addView(advanced)
+        shizukuStatus = label("", 14f)
+        accessibilityStatus = label("", 14f)
+        configStatus = label(getString(R.string.awaiting_shizuku), 14f)
+        udpStatus = label("尚未查询游戏状态", 14f)
+        gameStatus = label("", 14f)
+        advanced.addView(shizukuStatus)
+        advanced.addView(button("重新绑定 Shizuku") { ShizukuManager.requestPermission() })
+        advanced.addView(button("解绑 Shizuku") { ShizukuManager.unbind() })
+        advanced.addView(accessibilityStatus)
+        advanced.addView(button("打开无障碍设置") { openAccessibility() })
+        advanced.addView(configStatus)
+        advanced.addView(button("重新读取 RetroArch 键位") { refreshConfig() })
+        advanced.addView(gameStatus)
+        advanced.addView(udpStatus)
+        advanced.addView(button("查询当前游戏") { queryUdp() })
 
         val deviceRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -109,8 +105,8 @@ class MainActivity : Activity() {
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         }
         deviceRow.addView(deviceIdInput)
-        root.addView(deviceRow)
-        root.addView(button("保存 deviceId（本机实测需要已登记的 keyboard id，手机为 1）") {
+        advanced.addView(deviceRow)
+        advanced.addView(button("保存键盘设备 ID（默认 1）") {
             val v = deviceIdInput.text.toString().trim().toIntOrNull()
             if (v == null || v < 0) {
                 toast("请输入非负整数 deviceId")
@@ -121,7 +117,7 @@ class MainActivity : Activity() {
             }
         })
 
-        root.addView(section("3. 游戏与按键"))
+        root.addView(section("游戏与按键"))
         root.addView(button("热门街机 · 修改或分享四肩键") {
             AlertDialog.Builder(this).setTitle("选择游戏编辑 · 运行时自动识别")
                 .setItems(ArcadePack.games.map { it.title }.toTypedArray()) { _, i ->
@@ -176,7 +172,7 @@ class MainActivity : Activity() {
             setOnCheckedChangeListener { _, enabled -> MacroRuntime.setRecovery(enabled) }
         })
         root.addView(label("FOLLOW_INPUT 按最近横向输入推测朝向，电精2 水平必杀尝试两个方向。LEFT / RIGHT 固定朝向。", 13f))
-        root.addView(label(
+        advanced.addView(label(
             "已注册: " + MacroProfiles.all.joinToString(" | ") { it.title } + "\n" +
                 "按 UDP GET_STATUS(PLAYING) 的 core/rom 自动选择 profile。\n" +
                 "SF2: R3/R1→正向 Hadoken；L3/L1→镜像 Hadoken。\n" +
@@ -186,34 +182,30 @@ class MainActivity : Activity() {
                 "按键映射从 RA config 实际读取（缺失/nul 会拒绝触发）",
             14f
         ))
-        root.addView(button("诊断：2 秒后触发 R3 绑定动作（期间请切回 RetroArch）") {
+        advanced.addView(button("诊断：2 秒后触发 R3 绑定动作（期间请切回 RetroArch）") {
             scheduleUiTrigger(false)
         })
-        root.addView(button("诊断：2 秒后触发 L3 绑定动作（期间请切回 RetroArch）") {
+        advanced.addView(button("诊断：2 秒后触发 L3 绑定动作（期间请切回 RetroArch）") {
             scheduleUiTrigger(true)
         })
 
-        root.addView(section("诊断日志"))
+        advanced.addView(section("诊断日志"))
         logView = label("", 12f).apply {
             typeface = android.graphics.Typeface.MONOSPACE
             setTextIsSelectable(true)
         }
-        root.addView(ScrollView(this).apply {
+        advanced.addView(ScrollView(this).apply {
             addView(logView, ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         }, LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, dp(360)))
 
         setContentView(ScrollView(this).apply { addView(root) })
-        refreshAllFilesAndConfig()
-        refreshDynamic()
-        showLog()
     }
 
     override fun onResume() {
         super.onResume()
-        refreshAllFilesAndConfig()
-        refreshDynamic()
+        if (observedService != null) refreshConfig()
         handler.post(ticker)
     }
 
@@ -287,25 +279,54 @@ class MainActivity : Activity() {
     }
 
     private fun refreshDynamic() {
-        shizukuStatus.text = ShizukuManager.refresh() + "\n" +
-            "UserService: " + (ShizukuManager.service?.let { runCatching { it.info }.getOrNull() } ?: "未绑定") +
-            "\n权限: " + if (ShizukuManager.hasPermission()) "已授予" else "未授予"
-        accessibilityStatus.text = "无障碍 MacroAccessibilityService: " +
-            if (isMacroAccessibilityEnabled()) "已启用" else "未启用"
+        if (shizukuStatus.isShown) {
+            val info = ShizukuManager.service?.let { runCatching { it.info }.getOrNull() } ?: "未绑定"
+            val permission = if (ShizukuManager.hasPermission()) "已授予" else "未授予"
+            shizukuStatus.text = getString(R.string.connection_details, ShizukuManager.refresh(), info, permission)
+        }
+        val enabled = isMacroAccessibilityEnabled()
+        accessibilityStatus.text = if (enabled) "手柄宏已启用" else "手柄宏未启用"
+        val service = ShizukuManager.service
+        if (observedService !== service) {
+            observedService = service
+            configResult = null
+            configStatus.setText(R.string.awaiting_shizuku)
+        }
+        if (service != null && configResult == null) refreshConfig()
+        fun next(status: String, title: String, action: () -> Unit) {
+            setupStatus.text = status
+            setupAction.text = title
+            setupAction.setOnClickListener { action() }
+        }
+        when {
+            service == null -> next("1/3 · 先在 Shizuku 中启动服务，再返回这里授权。", "授权并连接 Shizuku") {
+                ShizukuManager.requestPermission()
+                if (!ShizukuManager.hasPermission()) toast("请确认 Shizuku 正在运行，并允许 RetroMacro 连接")
+            }
+            !enabled -> next("2/3 · 在系统无障碍设置中启用「RetroMacro 手柄宏」。", "打开无障碍设置") { openAccessibility() }
+            configResult == null -> next("3/3 · 正在读取 RetroArch 键位", "刷新键位") { refreshConfig() }
+            configResult?.isFailure == true -> next("3/3 · 请先运行 RetroArch 64 位版，保存配置后重试。错误详情见高级设置。", "重试读取键位") { refreshConfig() }
+            else -> next("服务已连接 · 已读取常用街机键位", "检查网络命令") { queryUdp() }
+        }
         gameStatus.text = "前台: ${MacroRuntime.lastForegroundPackage ?: "?"} " +
             "(RetroArch=${MacroRuntime.retroArchForeground}) · 最近游戏: ${MacroRuntime.lastGame} · " +
             "keyboard deviceId=${MacroRuntime.deviceId()} · facing=${MacroRuntime.facing()} · input result=${MacroRuntime.lastOutcome}（游戏招式未自动验证）"
     }
 
-    private fun refreshAllFilesAndConfig() {
+    private fun refreshConfig() {
         if (configQueryInFlight) return
+        val service = ShizukuManager.service ?: return
+        configResult = null
         configQueryInFlight = true
-        configStatus.text = "RA config: 读取中（必要时经 Shizuku 读取）..."
+        configStatus.setText(R.string.reading_config)
         thread(name = "config-ui-query") {
-            val description = MacroRuntime.describeKeyMap()
+            val result = runCatching { MacroRuntime.describeKeyMap() }
             runOnUiThread {
                 configQueryInFlight = false
-                if (!isDestroyed) configStatus.text = "RA config: ${MacroRuntime.configFile()}\n$description"
+                if (!isDestroyed && service === ShizukuManager.service) {
+                    configResult = result
+                    configStatus.text = "${MacroRuntime.configFile()}\n" + result.getOrElse { it.message ?: "读取失败" }
+                }
             }
         }
     }
@@ -319,17 +340,9 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun openAllFilesAccessSettings() {
-        val intent = Intent(
-            Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
-            Uri.parse("package:$packageName")
-        )
-        runCatching { startActivity(intent) }
-            .onFailure {
-                runCatching {
-                    startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION))
-                }.onFailure { e -> toast(e.message) }
-            }
+    private fun openAccessibility() {
+        runCatching { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+            .onFailure { toast(it.message) }
     }
 
     private fun queryUdp() {
@@ -338,16 +351,22 @@ class MainActivity : Activity() {
         udpStatus.text = "UDP: 查询中 ..."
         thread(name = "udp-ui-query") {
             val started = System.nanoTime()
-            val game = RetroArchGameResolver().getCurrentGame()
+            val reply = RetroArchGameResolver().queryStatus()
+            val game = reply?.let { RetroArchGameResolver.parseStatus(it) }
             val elapsedMs = (System.nanoTime() - started) / 1_000_000
             runOnUiThread {
                 udpQueryInFlight = false
-                udpStatus.text = if (game == null) {
-                    "UDP: null（CONTENTLESS / PAUSED / 超时或未开 Network Commands）· ${elapsedMs}ms"
-                } else {
-                    "UDP: PLAYING core=${game.core} rom=${game.rom} crc=${game.crc32} " +
-                        "romStem=${game.romStem} · ${elapsedMs}ms"
+                if (isDestroyed) return@runOnUiThread
+                val match = game?.let { MacroProfiles.find(it) }
+                val message = when {
+                    reply == "GET_STATUS CONTENTLESS" -> "已连通 RetroArch，请加载游戏"
+                    reply?.startsWith("GET_STATUS PAUSED ") == true -> "已连通 RetroArch，游戏已暂停，返回游戏后再试"
+                    game == null -> "请先运行 RetroArch 并开启网络命令（端口 55355）"
+                    match == null -> "暂未支持 ${game.romStem}"
+                    else -> "已识别 ${match.title}"
                 }
+                toast(message)
+                udpStatus.text = getString(R.string.network_result, message, elapsedMs)
                 refreshDynamic()
             }
         }

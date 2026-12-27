@@ -1,4 +1,8 @@
 <resources>
     <string name="accessibility_description">RetroMacro M0.5 probe: log gamepad key events without consuming them.</string>
     <string name="macro_accessibility_description">RetroMacro 手柄宏：仅在 RetroArch 前台占用肩键触发宏；支持 Android 14 及以上的方向转发。离开游戏或断开手柄时取消并释放按键。</string>
+    <string name="connection_details">%1$s\nUserService: %2$s\n权限: %3$s</string>
+    <string name="awaiting_shizuku">等待 Shizuku 连接</string>
+    <string name="reading_config">读取中…</string>
+    <string name="network_result">%1$s · %2$d ms</string>
 </resources>

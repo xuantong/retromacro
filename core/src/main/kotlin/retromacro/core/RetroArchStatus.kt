@@ -17,7 +17,10 @@ class RetroArchGameResolver(
      * Returns null for CONTENTLESS, PAUSED, unknown/malformed replies and any I/O error.
      * Callers must never inject a macro unless this returns a non-null GameContext.
      */
-    fun getCurrentGame(): GameContext? = runCatching {
+    fun getCurrentGame(): GameContext? = queryStatus()?.let { parseStatus(it) }
+
+    /** Setup diagnostics can report a paused game without granting execution. */
+    fun queryStatus(): String? = runCatching {
         DatagramSocket().use { socket ->
             socket.soTimeout = timeoutMs
             val request = "GET_STATUS\n".toByteArray(Charsets.UTF_8)
@@ -27,7 +30,7 @@ class RetroArchGameResolver(
             val buffer = ByteArray(1024)
             val response = DatagramPacket(buffer, buffer.size)
             socket.receive(response)
-            parseStatus(String(response.data, 0, response.length, Charsets.UTF_8))
+            String(response.data, 0, response.length, Charsets.UTF_8).trim()
         }
     }.getOrNull()
 

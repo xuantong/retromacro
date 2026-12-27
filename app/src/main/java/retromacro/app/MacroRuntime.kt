@@ -307,14 +307,14 @@ object MacroRuntime {
         return RetroArchKeyboard.resolveKeyMap(config, buttons)
     }
 
-    fun describeKeyMap(): String = try {
-        val needed = MacroProfiles.all
-            .flatMap { p -> p.actions.flatMap { a -> MacroProfiles.requiredButtons(a) } }
+    // Setup checks the six common layouts. Other actions validate extra keys when selected.
+    fun describeKeyMap(): String {
+        val needed = ArcadePack.games
+            .flatMap { p -> p.actions.flatMap { a -> Facing.entries.flatMap { MacroProfiles.requiredButtons(a, it) } } }
             .toSet()
         val map = resolveKeyMap(needed, refresh = true)
-        map.entries.joinToString(", ") { "${it.key}->${it.value}" }
-    } catch (t: Throwable) {
-        "RA config 读取/解析失败: ${t.javaClass.simpleName}: ${t.message}"
+        require(map.values.distinct().size == map.size) { "RetroArch 方向、攻击和跳跃键不可重复" }
+        return map.entries.joinToString(", ") { "${it.key}->${it.value}" }
     }
 
     private fun awaitRecovery(initial: TriggerRequest) {

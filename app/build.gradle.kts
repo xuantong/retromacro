@@ -3,6 +3,8 @@ plugins {
     kotlin("android")
 }
 
+// Opt in with a private keystore outside the checkout. No secrets are required for CI.
+val releaseStore = providers.environmentVariable("RETROMACRO_STORE_FILE").orNull
 android {
     namespace = "retromacro.app"
     compileSdk = 35
@@ -15,8 +17,8 @@ android {
         applicationId = "retromacro.app"
         minSdk = 30
         targetSdk = 35
-        versionCode = 19
-        versionName = "0.3.0"
+        versionCode = 20
+        versionName = "0.3.1"
     }
 
     compileOptions {
@@ -27,6 +29,21 @@ android {
         jvmTarget = "17"
     }
     signingConfigs {
+        if (!releaseStore.isNullOrBlank()) {
+            create("distribution") {
+                val store = file(releaseStore).canonicalFile
+                require(store.isFile && !store.toPath().startsWith(rootDir.canonicalFile.toPath())) {
+                    "RETROMACRO_STORE_FILE must point to a private keystore outside the repository"
+                }
+                require(!store.readBytes().contentEquals(file("debug.keystore").readBytes())) {
+                    "The shared development keystore cannot sign a release"
+                }
+                storeFile = store
+                storePassword = providers.environmentVariable("RETROMACRO_STORE_PASSWORD").get()
+                keyAlias = providers.environmentVariable("RETROMACRO_KEY_ALIAS").getOrElse("retromacro")
+                keyPassword = providers.environmentVariable("RETROMACRO_KEY_PASSWORD").orNull ?: storePassword
+            }
+        }
         getByName("debug") {
             storeFile = file("debug.keystore")
             storePassword = "android"
@@ -35,6 +52,9 @@ android {
         }
     }
     buildTypes {
+        getByName("release") {
+            signingConfig = signingConfigs.findByName("distribution")
+        }
         getByName("debug") {
             signingConfig = signingConfigs.getByName("debug")
         }

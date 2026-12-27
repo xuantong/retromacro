@@ -6,6 +6,10 @@ build/
 **/build/
 .idea/
 *.iml
+*.jks
+*.p12
+*.keystore
+!app/debug.keystore
 local.properties
 *.log
 

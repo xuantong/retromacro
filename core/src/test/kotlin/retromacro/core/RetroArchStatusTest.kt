@@ -5,6 +5,28 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class RetroArchStatusTest {
+    @Test fun pausedReplyIsVisibleToSetupButNeverEnablesMacros() {
+        val host = java.net.InetAddress.getByName("127.0.0.1")
+        java.net.DatagramSocket(0, host).use { socket ->
+            socket.soTimeout = 3000
+            val reply = "GET_STATUS PAUSED mame,dino"
+            val task = java.util.concurrent.FutureTask {
+                repeat(2) {
+                    val packet = java.net.DatagramPacket(ByteArray(64), 64)
+                    socket.receive(packet)
+                    assertEquals("GET_STATUS", String(packet.data, 0, packet.length).trim())
+                    val bytes = reply.toByteArray()
+                    socket.send(java.net.DatagramPacket(bytes, bytes.size, packet.socketAddress))
+                }
+            }
+            Thread(task).start()
+            val client = RetroArchGameResolver(port = socket.localPort, timeoutMs = 2000)
+            assertEquals(reply, client.queryStatus())
+            assertNull(client.getCurrentGame())
+            task.get()
+        }
+    }
+
     @Test
     fun `playing status with crc32`() {
         assertEquals(
