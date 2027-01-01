@@ -46,6 +46,9 @@ class UserService : IUserService.Stub() {
     override fun getCancellationGeneration(): Long = executor.generation()
     override fun getForegroundPackage(): String = ForegroundProbe.packageName()
 
+    override fun installedArcadeGames(): Array<String> =
+        ArcadeLaunch.games.keys.filter { File(ArcadeLaunch.rom(it)).isFile }.toTypedArray()
+
     override fun getInfo(): String =
         "pid=${android.os.Process.myPid()} uid=${android.os.Process.myUid()} " +
             "running=${executor.isRunning()} outcome=${executor.lastReport?.outcome ?: "none"} failures=${executor.lastFailureCount} " +

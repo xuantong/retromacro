@@ -27,4 +27,7 @@ interface IUserService {
 
     // Focused task metadata, to reconcile delayed accessibility window events.
     String getForegroundPackage() = 9;
+
+    // Only the supported short names from the standard MAME folder.
+    String[] installedArcadeGames() = 10;
 }

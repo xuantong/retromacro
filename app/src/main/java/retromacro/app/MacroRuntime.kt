@@ -106,6 +106,55 @@ object MacroRuntime {
     @Volatile private var lastInputFacing = Facing.RIGHT
     @Volatile var lastOutcome = "none"
         private set
+    @Volatile var lastFeedback = ""
+        private set
+    private val launchId = AtomicLong()
+    private var lastHintAt = 0L
+
+    fun networkDisabled(): Boolean = synchronized(configLock) {
+        val config = cachedConfig ?: return@synchronized false
+        config["network_cmd_enable"] == "false" ||
+            (config["network_cmd_port"] ?: "55355") != "55355"
+    }
+
+    private fun hint(message: String) {
+        lastFeedback = message
+        android.os.Handler(android.os.Looper.getMainLooper()).post {
+            if (retroArchForeground && SystemClock.elapsedRealtime() - lastHintAt > 3000) {
+                android.widget.Toast.makeText(appContext, message, android.widget.Toast.LENGTH_SHORT).show()
+                lastHintAt = SystemClock.elapsedRealtime()
+            }
+        }
+    }
+
+    fun expectLaunch(id: String?) {
+        val token = launchId.incrementAndGet()
+        if (id == null) return
+        lastFeedback = "正在检查 ${ArcadeLaunch.games[id]}…"
+        kotlin.concurrent.thread(name = "quick-start-check") {
+            val resolver = RetroArchGameResolver()
+            var other: GameContext? = null
+            repeat(12) {
+                SystemClock.sleep(600)
+                if (token != launchId.get()) return@thread
+                if (!retroArchForeground) return@repeat
+                val game = resolver.getCurrentGame() ?: return@repeat
+                val profile = MacroProfiles.find(game)
+                if (game.romStem != id || profile == null) {
+                    other = game
+                    return@repeat
+                }
+                val rb = if (profile.id == GrdiansCombo.ID) {
+                    val hero = guardian()
+                    GuardianMoves.actions(hero).find { it.id == guardianBinding(hero, MacroTrigger.R1) }
+                } else profile.action(arcadeLayout(profile).keys.getValue(MacroTrigger.R1))
+                if (token == launchId.get()) hint("已识别 ${ArcadeLaunch.games[id]} · RB ${rb?.title ?: "未绑定"}")
+                return@thread
+            }
+            if (token == launchId.get()) hint(other?.let { "当前仍是 ${it.romStem}，请在 RetroArch 关闭旧内容再试" }
+                ?: "未检测到游戏运行，请检查核心、网络命令和暂停状态")
+        }
+    }
     private val directionLock = Any()
     private var directionKeyCodes: IntArray? = null
     private val directionButtons = linkedSetOf(
@@ -464,6 +513,14 @@ object MacroRuntime {
 
     private fun recordAttempt(request: TriggerRequest, outcome: String, report: JSONObject = JSONObject()) {
         lastOutcome = outcome
+        val key = ArcadePack.shoulders[request.trigger] ?: request.trigger.token
+        when (outcome) {
+            "COMPLETED_INPUT" -> lastFeedback = "最近一次 · $key 已发送按键，出招以游戏画面为准"
+            "BLOCKED_GAME_STATE" -> hint("$key 未发送 · 请恢复游戏并开启网络命令 55355")
+            "NO_PROFILE" -> hint("$key 未发送 · 暂不支持 ${lastGame?.romStem} 或当前核心")
+            "BACKEND_UNAVAILABLE" -> hint("请返回 RetroMacro 重连 Shizuku")
+            "ERROR" -> hint("$key 出错 · 请检查键位与 Shizuku 连接")
+        }
         report.put("requestId", request.id).put("sessionId", sessionId).put("outcome", outcome).put("trigger", request.trigger.token)
             .put("facing", request.facing.name).put("sourceLabel", request.source)
             .put("triggerNanos", request.receivedNanos).put("appVersion", BuildConfig.VERSION_NAME)

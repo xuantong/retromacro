@@ -11,6 +11,8 @@ import android.os.Looper
 import android.provider.Settings
 import android.text.InputType
 import android.view.Gravity
+import android.view.InputDevice
+import android.view.KeyEvent
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
@@ -29,6 +31,12 @@ import kotlin.concurrent.thread
 class MainActivity : Activity() {
     private lateinit var setupStatus: TextView
     private lateinit var setupAction: Button
+    private lateinit var padStatus: TextView
+    private lateinit var recentStatus: TextView
+    private var padPress = ""
+    private var retryWhenBack = false
+    private var localGames = emptyList<String>()
+    private var networkDisabled = false
     private var observedService: IUserService? = null
     private var configResult: Result<String>? = null
     private lateinit var shizukuStatus: TextView
@@ -64,7 +72,12 @@ class MainActivity : Activity() {
         root.addView(setupStatus)
         setupAction = button("") {}
         root.addView(setupAction)
-        root.addView(label("在 RetroArch 64 位版打开「设置 → 网络 → 网络命令」，端口 55355。加载游戏后按 RB 试用。", 14f))
+        padStatus = label("", 14f)
+        recentStatus = label("", 14f)
+        root.addView(padStatus)
+        root.addView(recentStatus)
+        root.addView(button("打开 RetroArch 64 位版") { launchPackage(ArcadeLaunch.PACKAGE) })
+        root.addView(label("首次使用请在 RetroArch 开启「设置 → 网络 → 网络命令」，端口 55355。游戏开始后按 RB，无需先导入分享码。", 14f))
 
         val advanced = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -207,6 +220,10 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        if (retryWhenBack) {
+            retryWhenBack = false
+            if (ShizukuManager.liveService() == null && ShizukuManager.hasPermission()) ShizukuManager.bind()
+        }
         if (observedService != null) refreshConfig()
         handler.post(ticker)
     }
@@ -308,10 +325,24 @@ class MainActivity : Activity() {
             shizukuStatus.text = getString(R.string.connection_details, ShizukuManager.refresh(), info, permission)
         }
         val enabled = isMacroAccessibilityEnabled()
-        accessibilityStatus.text = if (enabled) "手柄宏已启用" else "手柄宏未启用"
-        val service = ShizukuManager.service
+        val connected = MacroAccessibilityService.connected
+        accessibilityStatus.text = when {
+            connected -> "手柄宏正在监听"
+            enabled -> "开关已开，手柄宏未运行"
+            else -> "手柄宏未启用"
+        }
+        val service = ShizukuManager.liveService()
+        val pads = InputDevice.getDeviceIds().map { InputDevice.getDevice(it) }.filterNotNull()
+            .filter { !it.isVirtual && it.supportsSource(InputDevice.SOURCE_GAMEPAD) }
+        if (pads.isEmpty()) padPress = ""
+        padStatus.text = if (pads.isEmpty()) "未检测到手柄 · 接入后可在本页试按 RB"
+            else "手柄 · ${pads.joinToString { it.name }}\n${padPress.ifEmpty { "按 RB 或 RT 测试按键，本页不会出招" }}"
+        recentStatus.text = MacroRuntime.lastFeedback
+        recentStatus.visibility = if (recentStatus.text.isEmpty()) android.view.View.GONE else android.view.View.VISIBLE
         if (observedService !== service) {
             observedService = service
+            localGames = emptyList()
+            networkDisabled = false
             configResult = null
             configStatus.setText(R.string.awaiting_shizuku)
         }
@@ -322,18 +353,78 @@ class MainActivity : Activity() {
             setupAction.setOnClickListener { action() }
         }
         when {
-            service == null -> next("1/3 · 先在 Shizuku 中启动服务，再返回这里授权。", "授权并连接 Shizuku") {
-                ShizukuManager.requestPermission()
-                if (!ShizukuManager.hasPermission()) toast("请确认 Shizuku 正在运行，并允许 RetroMacro 连接")
+            !ShizukuManager.running() -> next("1/3 · Shizuku 未连接。启动服务后返回这里。", "打开 Shizuku") {
+                openShizuku()
             }
-            !enabled -> next("2/3 · 在系统无障碍设置中启用「RetroMacro 手柄宏」。", "打开无障碍设置") { openAccessibility() }
+            service == null && !ShizukuManager.hasPermission() -> next("1/3 · 请允许 RetroMacro 连接 Shizuku。", "授权并连接") {
+                ShizukuManager.requestPermission()
+            }
+            service == null -> next("1/3 · 已授权，等待输入服务连接。若持续等待，打开 Shizuku 后返回重试。", "打开 Shizuku 并重连") { openShizuku() }
+            !connected && enabled -> next("2/3 · 手柄宏开关已开，但服务未运行。请关闭再开启「RetroMacro 手柄宏」。", "重新开启手柄宏") { openAccessibility() }
+            !connected -> next("2/3 · 在系统无障碍设置中启用「RetroMacro 手柄宏」。", "打开无障碍设置") { openAccessibility() }
             configResult == null -> next("3/3 · 正在读取 RetroArch 键位", "刷新键位") { refreshConfig() }
             configResult?.isFailure == true -> next("3/3 · 请先运行 RetroArch 64 位版，保存配置后重试。错误详情见高级设置。", "重试读取键位") { refreshConfig() }
-            else -> next("服务已连接 · 已读取常用街机键位", "检查网络命令") { queryUdp() }
+            networkDisabled -> next("3/3 · 请开启网络命令并设为 55355，保存 RetroArch 配置后返回。", "打开 RetroArch 设置网络") { launchPackage(ArcadeLaunch.PACKAGE) }
+            else -> next("输入服务、手柄监听和键位已就绪。进游戏后自动识别招式。", "快速开始 · 选择街机游戏") { quickStart() }
         }
         gameStatus.text = "前台: ${MacroRuntime.lastForegroundPackage ?: "?"} " +
             "(RetroArch=${MacroRuntime.retroArchForeground}) · 最近游戏: ${MacroRuntime.lastGame} · " +
             "keyboard deviceId=${MacroRuntime.deviceId()} · facing=${MacroRuntime.facing()} · input result=${MacroRuntime.lastOutcome}（游戏招式未自动验证）"
+    }
+
+    private fun openShizuku() {
+        retryWhenBack = true
+        launchPackage("moe.shizuku.privileged.api")
+    }
+
+    private fun launchPackage(pkg: String) {
+        val intent = packageManager.getLaunchIntentForPackage(pkg)
+        if (intent == null) toast("请先安装${if (pkg == ArcadeLaunch.PACKAGE) "RetroArch 64 位版" else "Shizuku"}")
+        else runCatching { startActivity(intent) }.onFailure { toast("无法打开应用") }
+    }
+
+    private fun quickStart() {
+        val games = localGames
+        if (games.isEmpty()) {
+            AlertDialog.Builder(this).setTitle("请在 RetroArch 加载游戏")
+                .setMessage("未在 ${ArcadeLaunch.FOLDER} 找到支持的 ZIP。其他目录可从 RetroArch 手动加载，宏会自动匹配。")
+                .setPositiveButton("打开 RetroArch") { _, _ -> launchPackage(ArcadeLaunch.PACKAGE) }
+                .setNegativeButton("取消", null).show()
+            return
+        }
+        val names = games.map { id ->
+            val title = ArcadeLaunch.games.getValue(id)
+            when (id) {
+                "wof" -> "$title · ${MacroRuntime.wofHero()?.title ?: "通用"}"
+                "grdians" -> "$title · ${MacroRuntime.guardian().label}"
+                else -> title
+            }
+        }
+        AlertDialog.Builder(this).setTitle("启动游戏 · MAME 2003-Plus")
+            .setItems(names.toTypedArray()) { _, index ->
+                val id = games[index]
+                MacroRuntime.expectLaunch(id)
+                runCatching { startActivity(ArcadeLaunch.intent(id)) }
+                    .onFailure { MacroRuntime.expectLaunch(null); toast("启动失败，请用 RetroArch 手动加载") }
+            }.show()
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.isFromSource(InputDevice.SOURCE_GAMEPAD)) {
+            val name = when (event.keyCode) {
+                KeyEvent.KEYCODE_BUTTON_R1 -> "RB"
+                KeyEvent.KEYCODE_BUTTON_R2 -> "RT"
+                KeyEvent.KEYCODE_BUTTON_L1 -> "LB"
+                KeyEvent.KEYCODE_BUTTON_L2 -> "LT"
+                else -> return super.dispatchKeyEvent(event)
+            }
+            if (event.action == KeyEvent.ACTION_DOWN) {
+                padPress = "已收到 $name · 进入游戏后再按即可出招"
+                refreshDynamic()
+            }
+            return true
+        }
+        return super.dispatchKeyEvent(event)
     }
 
     private fun refreshConfig() {
@@ -344,9 +435,13 @@ class MainActivity : Activity() {
         configStatus.setText(R.string.reading_config)
         thread(name = "config-ui-query") {
             val result = runCatching { MacroRuntime.describeKeyMap() }
+            val games = runCatching { service.installedArcadeGames().filter { it in ArcadeLaunch.games } }.getOrDefault(emptyList())
+            val disabled = MacroRuntime.networkDisabled()
             runOnUiThread {
                 configQueryInFlight = false
                 if (!isDestroyed && service === ShizukuManager.service) {
+                    localGames = games
+                    networkDisabled = disabled
                     configResult = result
                     configStatus.text = "${MacroRuntime.configFile()}\n" + result.getOrElse { it.message ?: "读取失败" }
                 }

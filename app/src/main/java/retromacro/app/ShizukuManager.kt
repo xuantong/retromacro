@@ -110,6 +110,10 @@ object ShizukuManager {
         false
     }
 
+    fun running() = runCatching { Shizuku.pingBinder() }.getOrDefault(false)
+
+    fun liveService() = service?.takeIf { it.asBinder().isBinderAlive }
+
     fun requestPermission() {
         try {
             if (Shizuku.isPreV11()) {

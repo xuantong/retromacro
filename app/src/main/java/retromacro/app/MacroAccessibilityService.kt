@@ -37,6 +37,7 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
         inputManager = (getSystemService(Context.INPUT_SERVICE) as? InputManager)?.also {
             it.registerInputDeviceListener(this, Handler(Looper.getMainLooper()))
         }
+        connected = true
         MacroRuntime.log("MacroAccessibilityService connected flags=${serviceInfo.flags}")
     }
 
@@ -165,7 +166,13 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
         MacroRuntime.cancel("AccessibilityService interrupted")
     }
 
+    override fun onUnbind(intent: android.content.Intent?): Boolean {
+        connected = false
+        return super.onUnbind(intent)
+    }
+
     override fun onDestroy() {
+        connected = false
         runCatching { inputManager?.unregisterInputDeviceListener(this) }
         MacroRuntime.cancel("AccessibilityService destroyed")
         super.onDestroy()
@@ -177,6 +184,8 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
     }
 
     companion object {
+        @Volatile var connected = false
+            private set
         private val IGNORED_OVERLAY_PACKAGES = setOf(
             "com.oplus.games",
             "com.coloros.smartsidebar",
