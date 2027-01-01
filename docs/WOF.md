@@ -4,14 +4,14 @@
 
 ## 第一关步战
 
-先下马，走离马鞍再试。LB 连按四次攻击，LT 攻击＋跳跃解围，可能消耗体力。
+先下马，走离马鞍再试。黄忠 LB 三发连珠箭，其他武将 LB 连按四次攻击，LT 攻击＋跳跃解围，可能消耗体力。
 
 | 武将（国际版） | RB | RT | 分享码 |
 |---|---|---|---|
 | 关羽 PORTOR | 空中飞扑 | 两拳接前抛，第三拳按下 | `RM1/wof/combo/rise/escape/throwdown` |
 | 张飞 KASSAR | 直拳 | 两拳接前抛，第三拳按上 | `RM1/wof/combo/rise/escape/throwup` |
 | 赵云 SUBUTAI | 前移升龙剑 | 近身升龙剑 | `RM1/wof/combo/reachrise/escape/rise` |
-| 黄忠 KADAN | 回转弓 | 滑铲接回转弓 | `RM1/wof/combo/rise/escape/tacklerise` |
+| 黄忠 KADAN | 回转弓 | 滑铲接回转弓 | `RM1/wof/volley/rise/escape/tacklerise` |
 | 魏延 ABAKA | 脚刀 | 两拳接背摔，第三拳按上 | `RM1/wof/combo/rise/escape/throwup` |
 
 分享码只含四键。张飞和魏延指令相同，摔出方向不同。导入时选择接收配置的武将，核对后保存。「恢复默认按键」恢复的是所选武将的默认值。想用马战、空擒等动作可参考[其他分享码](ARCADE_PACK.md)。
@@ -21,6 +21,21 @@
 - **黄忠** 在滑铲末端能碰到敌人的距离起手。两段按固定间隔发送，不读取命中。视距离可能只中一段。
 
 出招条件参考[街机操作与各角色的差异](https://www.ptt.cc/bbs/Emulator/M.1370522156.A.BC1.html)和[步战衔接实战记录](https://read01.com/zh-cn/BJxJ8BM.html)。张飞的螺旋摔在本轮测试中多次变成普通攻击或直拳，暂不收录。
+
+## X5 Lite 热插拔检查
+
+用无线 ADB 连手机，先接手柄再确认 Shizuku 正在运行。打开游戏后再启动 RetroMacro，回到游戏，无需重载。也要反向测试一次启动顺序。
+
+1. 运行 `./scripts/collect-device-diagnostics.ps1 -Serial <地址和端口> -CaptureSeconds 25`。等出现手柄节点提示，左右各走一步并松开，再间隔两秒按 RB、RT、LB、LT。脚本自动选择唯一的 X5 Lite 主节点，其他手柄需指定 `-ControllerNode /dev/input/eventN`。仅在调试版上读取应用内部日志。
+2. 在 `physical-events.txt` 核对 HAT 回中和四组按下、松开。在 `runtime.txt` 核对 `joystick relay=true`、方向回零、四个 trigger 和相应 request 结果。按键连按时另记 `REPLACED_PENDING` 和 `TIMING_OVERRUN`。输入完成不代表游戏动作成功。
+3. 只在空闲测试机上验证断线。退出模拟器或断开 Shizuku 应记录 `joystick relay=false`，此时方向由模拟器原生处理。重新启动已授权的服务并回到游戏，应自动识别 wof、恢复转发。再次验证左右走动及四键，不改档位或重新配置。
+4. 黄忠步战时，选择黄忠布局后，LB 快速连打攻击触发[三发连珠箭](https://read01.com/zh-cn/BJxJ8BM.html)。在空旷处观察三支箭分开飞出。旧布局可单独改绑 LB，或恢复黄忠默认按键再保存。LT 旋转解围。RB、RT 需分别核对转弓、滑铲后转弓。不要把连续按键次数当作命中次数。
+
+## 黄忠 LB 单按验收（0.3.6）
+
+在 KB2000 上选择黄忠预设，读 13 号步战档，用 Android uinput 十字键下移 440 毫秒，松开 50 毫秒后按一次 LB。按键经过无障碍服务和当前布局。每轮采集 16 帧。宏按 60 帧每秒执行 15 次攻击，每次按住 2 帧，间隔 2 帧，覆盖第一发普通箭后的连射窗口。
+
+[三轮回放](../acceptance/wof-volley.json)的输入报告均通过。第 2、3 轮分别在从零计数的第 9、8 帧看到一支平飞、两支斜飞，符合[步战攻略](https://www.bilibili.com/opus/664170238010458130)描述。第 1 轮后段画面重复，无法判定。未验证三箭全部命中，实体 X5 Lite 的新 LB 仍待复测。
 
 ## 实机验收
 

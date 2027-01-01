@@ -1,6 +1,7 @@
 param(
     [string]$Adb = 'adb',
     [string]$Serial,
+    [ValidatePattern("^/dev/input/event[0-9]+$")][string]$ControllerNode,
     [ValidateRange(0, 300)][int]$CaptureSeconds = 0
 )
 
@@ -32,12 +33,23 @@ Save-AdbOutput 'system.txt' @('shell', 'getprop ro.product.model; getprop ro.bui
 Save-AdbOutput 'input.txt' @('shell', 'dumpsys input')
 Save-AdbOutput 'input-capabilities.txt' @('shell', 'getevent -pl')
 Save-AdbOutput 'app-version.txt' @('shell', 'dumpsys package retromacro.app')
+if ($CaptureSeconds -gt 0) {
+    if (!$ControllerNode) {
+        $devices = & $Adb -s $Serial shell 'dumpsys input'
+        $nodes = @([regex]::Matches(($devices -join "`n"), '(?im)^\s*\d+: GameSir-X5 Lite[ \t]*\r?\n(?:[^\n]*\n){0,3}?\s*Path: (/dev/input/event[0-9]+)') |
+            ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+        if ($nodes.Count -eq 1) { $ControllerNode = $nodes[0] }
+    }
+    if ($ControllerNode) {
+        Write-Host "正在采集 $ControllerNode 的手柄输入，持续 $CaptureSeconds 秒。"
+        Save-AdbOutput 'physical-events.txt' @('shell', "timeout $CaptureSeconds getevent -lt $ControllerNode")
+    } else {
+        Write-Warning '未找到唯一的 X5 Lite。跳过按键采集，其他手柄请指定 -ControllerNode。'
+    }
+}
+Save-AdbOutput 'backend.txt' @('shell', 'pidof shizuku_server || echo Shizuku-offline')
 Save-AdbOutput 'runtime.txt' @('shell', 'run-as retromacro.app cat files/probe-events.log')
 Save-AdbOutput 'last-execution.json' @('shell', 'run-as retromacro.app cat files/last-execution.json')
 Save-AdbOutput 'execution-history.jsonl' @('shell', 'run-as retromacro.app cat files/execution-history.jsonl')
 Save-AdbOutput 'service-logcat.txt' @('logcat', '-d', '-s', 'RetroMacroUserService:I', 'AndroidRuntime:E')
-if ($CaptureSeconds -gt 0) {
-    Write-Host "已开始采集 $CaptureSeconds 秒输入事件，请操作手柄（此步骤不要求手柄一直连接）。"
-    Save-AdbOutput 'physical-events.txt' @('shell', "timeout $CaptureSeconds getevent -lt")
-}
 Write-Host "诊断已保存：$outputDir"

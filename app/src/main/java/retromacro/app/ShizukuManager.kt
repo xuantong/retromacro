@@ -31,6 +31,7 @@ object ShizukuManager {
                 service = IUserService.Stub.asInterface(binder)
                 state = "Shizuku UserService: connected"
                 MacroRuntime.log("Shizuku UserService connected: ${name?.className}")
+                MacroRuntime.refreshForeground()
                 MacroRuntime.clearHeldDirections()
                 MacroRuntime.refreshDirectionBindings()
             } else {
@@ -41,6 +42,7 @@ object ShizukuManager {
 
         override fun onServiceDisconnected(name: ComponentName?) {
             service = null
+            MacroRuntime.backendLost()
             state = "Shizuku UserService: disconnected"
             MacroRuntime.log("Shizuku UserService disconnected")
         }
@@ -64,6 +66,7 @@ object ShizukuManager {
             }
             Shizuku.addBinderDeadListener {
                 service = null
+                MacroRuntime.backendLost()
                 state = "Shizuku: binder dead"
                 MacroRuntime.log("Shizuku binder dead")
             }
@@ -161,6 +164,7 @@ object ShizukuManager {
         runCatching {
             Shizuku.unbindUserService(a, connection, true)
             service = null
+            MacroRuntime.backendLost()
             state = "Shizuku UserService: unbound"
             MacroRuntime.log("Shizuku unbindUserService")
         }.onFailure {

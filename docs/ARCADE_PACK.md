@@ -11,11 +11,12 @@ RM1 按游戏、LB、RB、LT、RT 的顺序引用内置动作。不能传脚本�
 
 ## 《三国志Ⅱ · 赤壁之战》怎么选
 
-选游戏后，可以进入[五武将独立布局](WOF.md)或通用布局。共 16 项可选动作，含连打、解围等通用操作。以下布局均保留 LB 连打和 LT 攻击＋跳跃。编辑器先显示 RB 和 RT，分享码仍沿用旧顺序。已保存的布局需手动恢复默认并保存才会换键。
+选游戏后，可以进入[五武将独立布局](WOF.md)或通用布局。共 17 项可选动作，含连打、解围等通用操作。黄忠预设用 LB 触发三发连珠箭，其他示例保留 LB 连打。LT 均为攻击＋跳跃。编辑器先显示 RB 和 RT，分享码仍沿用旧顺序。已保存的布局需手动恢复默认并保存才会换键。
 
 | 场景 | RB | RT | 分享码 |
 |---|---|---|---|
-| 赵云、黄忠步战（默认） | 下上杀 | 冲撞接下上杀 | `RM1/wof/combo/rise/escape/tacklerise` |
+| 黄忠步战 · LB 三发连珠箭 | 回转弓 | 滑铲接回转弓 | `RM1/wof/volley/rise/escape/tacklerise` |
+| 通用步战（默认） | 下上杀 | 冲撞接下上杀 | `RM1/wof/combo/rise/escape/tacklerise` |
 | 自己选衔接时机 | 下上杀 | ↓＋跳冲撞 | `RM1/wof/combo/rise/escape/tackle` |
 | 赵云追击 | 前移必杀 | 前跳空擒 | `RM1/wof/combo/reachrise/escape/skygrab` |
 | 近身 | 两拳接上摔 | 抓住后两拳接下上杀 | `RM1/wof/combo/throwup/escape/grabrise` |

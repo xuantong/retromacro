@@ -284,13 +284,37 @@ object MacroRuntime {
         FacingMode.FOLLOW_INPUT -> lastInputFacing
     }
 
-    fun onForegroundPackage(packageName: String?) {
+    fun isRetroArch(pkg: String?) = pkg in setOf("com.retroarch", "com.retroarch.aarch64", "com.retroarch.ra32")
+
+    fun canRelayDirections() = retroArchForeground && ShizukuManager.liveService() != null &&
+        synchronized(directionLock) { directionKeyCodes != null }
+
+    fun notifyDisconnected() {
+        android.os.Handler(android.os.Looper.getMainLooper()).post {
+            if (ShizukuManager.liveService() == null && SystemClock.elapsedRealtime() - lastHintAt > 3000) {
+                lastFeedback = "宏已暂停，请启动 Shizuku 并检查连接"
+                android.widget.Toast.makeText(appContext, lastFeedback, android.widget.Toast.LENGTH_SHORT).show()
+                lastHintAt = SystemClock.elapsedRealtime()
+            }
+        }
+    }
+
+    fun backendLost() {
+        if (retroArchForeground) notifyDisconnected()
+        synchronized(directionLock) { directionKeyCodes = null }
+        onForegroundPackage(null)
+        MacroAccessibilityService.refreshCapture()
+    }
+
+    @Synchronized private fun onForegroundPackage(packageName: String?) {
         lastForegroundPackage = packageName
         val wasForeground = retroArchForeground
-        val now = packageName in setOf("com.retroarch", "com.retroarch.aarch64", "com.retroarch.ra32")
+        val now = isRetroArch(packageName) && ShizukuManager.liveService() != null
         retroArchForeground = now
         if (wasForeground && !now) {
             cancel("left RetroArch")
+            synchronized(directionLock) { directionKeyCodes = null }
+            MacroAccessibilityService.refreshCapture()
         }
         if (!wasForeground && now) {
             refreshDirectionBindings()
@@ -319,6 +343,8 @@ object MacroRuntime {
                     directionKeyCodes = null
                 }
                 log("direction bindings unavailable: ${t.message}")
+            } finally {
+                MacroAccessibilityService.refreshCapture()
             }
         }
     }

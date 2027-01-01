@@ -25,19 +25,37 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
     private var inputManager: InputManager? = null
     private val deviceDirections = mutableMapOf<Int, Int>()
     private val consumedKeys = mutableSetOf<Pair<Int, Int>>()
+    private var capturing = false
+
+    private fun updateCapture() {
+        if (android.os.Build.VERSION.SDK_INT < 34) return
+        val enable = MacroRuntime.canRelayDirections()
+        if (capturing == enable) return
+        // Android diverts joystick events away from the game while subscribed.
+        deviceDirections.clear()
+        if (!enable) MacroRuntime.updateDirectionMask(0)
+        serviceInfo = serviceInfo.apply {
+            @Suppress("DEPRECATION")
+            motionEventSources = if (enable) InputDevice.SOURCE_JOYSTICK else 0
+        }
+        capturing = enable
+        MacroRuntime.log("joystick relay=$enable")
+    }
 
     override fun onServiceConnected() {
         serviceInfo = serviceInfo.apply {
             flags = flags or FLAG_REQUEST_FILTER_KEY_EVENTS
             if (android.os.Build.VERSION.SDK_INT >= 34) {
                 @Suppress("DEPRECATION")
-                motionEventSources = InputDevice.SOURCE_JOYSTICK
+                motionEventSources = 0
             }
         }
         inputManager = (getSystemService(Context.INPUT_SERVICE) as? InputManager)?.also {
             it.registerInputDeviceListener(this, Handler(Looper.getMainLooper()))
         }
-        connected = true
+        instance = this
+        capturing = false
+        updateCapture()
         MacroRuntime.log("MacroAccessibilityService connected flags=${serviceInfo.flags}")
     }
 
@@ -50,6 +68,7 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
             KeyEvent.KEYCODE_BUTTON_R2, KeyEvent.KEYCODE_BUTTON_L2,
             KeyEvent.KEYCODE_BUTTON_THUMBR, KeyEvent.KEYCODE_BUTTON_THUMBL)
         if (!triggerKey) return false
+        if (ShizukuManager.liveService() == null) return false
         if (!MacroRuntime.verifyForegroundNow()) return false
 
         // GameSir X5 Lite has no L3/R3: its four shoulder buttons (LB/RB/LT/RT)
@@ -113,6 +132,7 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
      * mask bits: 0=up, 1=down, 2=left, 3=right.
      */
     override fun onMotionEvent(event: MotionEvent) {
+        if (!capturing) return
         val source = event.source
         if ((source and InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK) {
             val hatx = event.getAxisValue(MotionEvent.AXIS_HAT_X)
@@ -135,15 +155,8 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
             // this phone. Ignore these overlays; an actual launcher/other-app
             // window still updates the gate normally.
             if (pkg in IGNORED_OVERLAY_PACKAGES) return
-            if (ShizukuManager.service != null) {
-                MacroRuntime.refreshForeground()
-                return
-            }
-            if (pkg != MacroRuntime.lastForegroundPackage) {
-                MacroRuntime.onForegroundPackage(pkg)
-                deviceDirections.clear()
-                MacroRuntime.log("WINDOW $pkg")
-            }
+            if (ShizukuManager.liveService() != null) MacroRuntime.refreshForeground()
+            else if (MacroRuntime.isRetroArch(pkg)) MacroRuntime.notifyDisconnected()
         }
     }
 
@@ -167,12 +180,12 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
     }
 
     override fun onUnbind(intent: android.content.Intent?): Boolean {
-        connected = false
+        if (instance === this) instance = null
         return super.onUnbind(intent)
     }
 
     override fun onDestroy() {
-        connected = false
+        if (instance === this) instance = null
         runCatching { inputManager?.unregisterInputDeviceListener(this) }
         MacroRuntime.cancel("AccessibilityService destroyed")
         super.onDestroy()
@@ -184,8 +197,12 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
     }
 
     companion object {
-        @Volatile var connected = false
-            private set
+        @Volatile private var instance: MacroAccessibilityService? = null
+        val connected get() = instance != null
+        private val main = Handler(Looper.getMainLooper())
+        fun refreshCapture() {
+            main.post { instance?.updateCapture() }
+        }
         private val IGNORED_OVERLAY_PACKAGES = setOf(
             "com.oplus.games",
             "com.coloros.smartsidebar",

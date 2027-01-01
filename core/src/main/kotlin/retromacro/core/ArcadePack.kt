@@ -16,6 +16,9 @@ object ArcadePack {
 
     private val combo = MacroAction("combo", "攻击连按 ×4",
         List(4) { MacroStep(if (it == 0) 0 else 6, 5, setOf(B)) })
+    private val volley = MacroAction("volley", "三发连珠箭 · 黄忠步战",
+        // Keep tapping through the first ordinary shot to reach the three-arrow follow-up.
+        List(15) { MacroStep(if (it == 0) 0 else 2, 2, setOf(B)) })
     private val escape = move("escape", "攻+跳解围 · 可能耗血", step(6, B, A))
     private val jump = move("jump", "跳跃攻击", step(5, A), step(6), step(6, B))
     private val flying = move("fly", "前跳攻击", step(4, RIGHT), step(5, RIGHT, A), step(6, RIGHT), step(6, RIGHT, B))
@@ -74,7 +77,7 @@ object ArcadePack {
             finish("straight", "三拳接前冲拳", 3, RIGHT), grenade),
         game("ffight", "快打旋风", upperThrow, down, lowerThrow,
             move("driver", "哈格打桩 · 先抓住敌人", step(5, A), step(12), step(6, B))),
-        game("wof", "三国志Ⅱ · 赤壁之战", rising, tackleRise, tackle, reachRise,
+        game("wof", "三国志Ⅱ · 赤壁之战", rising, tackleRise, tackle, reachRise, volley,
             wofThrow("throwup", upperThrow.title, UP), wofThrow("throwdown", lowerThrow.title, DOWN),
             grabRise, skyGrab, horseWave, horseSpin, horseThrow, horseBack),
         game("knights", "圆桌骑士", heavy, block,

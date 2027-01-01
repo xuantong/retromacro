@@ -10,10 +10,24 @@ class ArcadePackTest {
         for ((index, hero) in WofHero.entries.withIndex()) {
             val layout = hero.defaults()
             val rb = if (hero == WofHero.ZHAO) "reachrise" else "rise"
-            assertEquals("RM1/wof/combo/$rb/escape/${rt[index]}", layout.code)
+            val lb = if (hero == WofHero.HUANG) "volley" else "combo"
+            assertEquals("RM1/wof/$lb/$rb/escape/${rt[index]}", layout.code)
             assertEquals(layout, ArcadePack.parse(layout.code))
         }
         assertEquals("RM1/wof/combo/rise/escape/tacklerise", ArcadePack.Layout(WofHero.game).code)
+    }
+
+    @Test fun huangVolleyUsesDistinctRapidAttackEdgesOnly() {
+        val game = WofHero.game
+        val move = game.action(WofHero.HUANG.defaults().keys.getValue(MacroTrigger.L1))!!
+        val timeline = MacroScheduler.compile(move.steps, game.fps, false, mapOf(RetroPadButton.B to 54))
+        assertEquals(30, timeline.size)
+        timeline.forEachIndexed { i, event ->
+            assertEquals(if (i % 2 == 0) KeyAction.DOWN else KeyAction.UP, event.action)
+            assertEquals(54, event.keyCode)
+            assertEquals(i * 2.0 / game.fps * 1e9, event.offsetNanos.toDouble(), 2.0)
+        }
+        assertEquals("combo", ArcadePack.parse("RM1/wof/combo/rise/escape/tacklerise")!!.keys[MacroTrigger.L1])
     }
 
     @Test fun warriorsWaitForTheHitBeforeFinishing() {

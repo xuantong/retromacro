@@ -1,0 +1,37 @@
+{
+  "version": "0.3.6",
+  "device": "KB2000",
+  "profile": "mame:wof",
+  "hero": "HUANG",
+  "slot": 13,
+  "source": "Android uinput via AccessibilityService",
+  "layout": "RM1/wof/volley/rise/escape/tacklerise",
+  "trigger": "L1",
+  "action": "volley",
+  "hatDownMs": 440,
+  "neutralMs": 50,
+  "framesPerSample": 16,
+  "samples": [
+    {
+      "requestId": 1,
+      "outcome": "COMPLETED_INPUT",
+      "frameSet": "78e2d6409b54a6cc7972dadc1f8cac4c589879715fc50c86ae09392ce5104254",
+      "threeArrowsFrameZeroBased": null,
+      "review": "INCONCLUSIVE_REPEATED_FRAMES"
+    },
+    {
+      "requestId": 2,
+      "outcome": "COMPLETED_INPUT",
+      "frameSet": "af04e6a725edb0c59c04ce4ed80f47a5ccc5218f04f66a03de4fb3132ef55a9b",
+      "threeArrowsFrameZeroBased": 9,
+      "review": "THREE_ARROWS_VISIBLE"
+    },
+    {
+      "requestId": 3,
+      "outcome": "COMPLETED_INPUT",
+      "frameSet": "71ea4b1b71988280c5a6658d488fca28b2ba1328e110cc6c00b6bebc60edb8af",
+      "threeArrowsFrameZeroBased": 8,
+      "review": "THREE_ARROWS_VISIBLE"
+    }
+  ]
+}
