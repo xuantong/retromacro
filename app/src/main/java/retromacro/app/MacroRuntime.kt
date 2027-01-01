@@ -117,8 +117,8 @@ object MacroRuntime {
             (config["network_cmd_port"] ?: "55355") != "55355"
     }
 
-    private fun hint(message: String) {
-        lastFeedback = message
+    private fun hint(message: String, remember: Boolean = true) {
+        if (remember) lastFeedback = message
         android.os.Handler(android.os.Looper.getMainLooper()).post {
             if (retroArchForeground && SystemClock.elapsedRealtime() - lastHintAt > 3000) {
                 android.widget.Toast.makeText(appContext, message, android.widget.Toast.LENGTH_SHORT).show()
@@ -127,33 +127,86 @@ object MacroRuntime {
         }
     }
 
+    // Only poll while RetroArch has focus. Never block the foreground guard or trigger worker.
+    private val detector = Executors.newSingleThreadScheduledExecutor { r ->
+        Thread(r, "retromacro-game").apply { isDaemon = true }
+    }
+    @Volatile private var detected: RetroArchGameResolver.Snapshot? = null
+    @Volatile private var expectedRom: String? = null
+
     fun expectLaunch(id: String?) {
-        val token = launchId.incrementAndGet()
-        if (id == null) return
-        lastFeedback = "正在检查 ${ArcadeLaunch.games[id]}…"
-        kotlin.concurrent.thread(name = "quick-start-check") {
-            val resolver = RetroArchGameResolver()
-            var other: GameContext? = null
-            repeat(12) {
-                SystemClock.sleep(600)
-                if (token != launchId.get()) return@thread
-                if (!retroArchForeground) return@repeat
-                val game = resolver.getCurrentGame() ?: return@repeat
-                val profile = MacroProfiles.find(game)
-                if (game.romStem != id || profile == null) {
-                    other = game
-                    return@repeat
-                }
-                val rb = if (profile.id == GrdiansCombo.ID) {
-                    val hero = guardian()
-                    GuardianMoves.actions(hero).find { it.id == guardianBinding(hero, MacroTrigger.R1) }
-                } else profile.action(arcadeLayout(profile).keys.getValue(MacroTrigger.R1))
-                if (token == launchId.get()) hint("已识别 ${ArcadeLaunch.games[id]} · RB ${rb?.title ?: "未绑定"}")
-                return@thread
-            }
-            if (token == launchId.get()) hint(other?.let { "当前仍是 ${it.romStem}，请在 RetroArch 关闭旧内容再试" }
-                ?: "未检测到游戏运行，请检查核心、网络命令和暂停状态")
+        expectedRom = id
+        lastFeedback = if (id == null) "" else "正在检查 ${ArcadeLaunch.games[id]}…"
+    }
+
+    private fun bindings(game: GameContext): String {
+        val profile = MacroProfiles.find(game) ?: return "暂不支持 ${game.core} / ${game.romStem}"
+        val title = when (profile.id) {
+            WofHero.ID -> "${profile.title} · ${wofHero()?.title ?: "通用"}"
+            GrdiansCombo.ID -> "电精2 · ${guardian().label}"
+            else -> profile.title
         }
+        val layout = if (profile in ArcadePack.games) arcadeLayout(profile) else null
+        fun name(key: MacroTrigger): String {
+            val action = when {
+                layout != null -> profile.action(layout.keys.getValue(key))
+                profile.id == GrdiansCombo.ID -> {
+                    val hero = guardian()
+                    GuardianMoves.actions(hero).find { it.id == guardianBinding(hero, key) }
+                }
+                else -> profile.actionFor(key)
+            }
+            return action?.title?.substringBefore(" · ") ?: "未绑定"
+        }
+        return "$title\nRB ${name(MacroTrigger.R1)} · RT ${name(MacroTrigger.R2)}"
+    }
+
+    fun recentGameText(): String = detected?.let {
+        "上次识别${if (it.paused) "（暂停）" else ""} · ${bindings(it.game)}"
+    }.orEmpty()
+
+    private fun watchGame(token: Long) {
+        val resolver = RetroArchGameResolver()
+        var previous: RetroArchGameResolver.Snapshot? = null
+        var misses = 0
+        fun active() = retroArchForeground && launchId.get() == token
+        fun check() {
+            if (!active()) return
+            val reply = resolver.queryStatus()
+            if (!active()) return
+            val current = reply?.let { RetroArchGameResolver.snapshot(it) }
+            if (current == null) {
+                if (reply == "GET_STATUS CONTENTLESS") {
+                    detected = null
+                    previous = null
+                    misses = 0
+                } else if (++misses == 5) {
+                    detected = null
+                    previous = null
+                    hint("未收到游戏状态，请检查网络命令 55355")
+                }
+            } else {
+                misses = 0
+                detected = current
+                if (previous != current) {
+                    previous = current
+                    val wanted = expectedRom
+                    expectedRom = null
+                    val status = when {
+                        wanted != null && current.game.romStem != wanted -> "仍在运行其他游戏"
+                        current.paused -> "已暂停，恢复后可用"
+                        !MacroAccessibilityService.connected -> "手柄监听未运行，请重开无障碍服务"
+                        else -> "已识别"
+                    }
+                    val description = bindings(current.game)
+                    log("auto-detect ${current.game.core},${current.game.romStem} paused=${current.paused} ${description.replace('\n',' ')}")
+                    lastFeedback = ""
+                    hint("$status · $description", remember = false)
+                }
+            }
+            if (active()) detector.schedule({ check() }, 1500, TimeUnit.MILLISECONDS)
+        }
+        detector.execute { check() }
     }
     private val directionLock = Any()
     private var directionKeyCodes: IntArray? = null
@@ -239,7 +292,10 @@ object MacroRuntime {
         if (wasForeground && !now) {
             cancel("left RetroArch")
         }
-        if (!wasForeground && now) refreshDirectionBindings()
+        if (!wasForeground && now) {
+            refreshDirectionBindings()
+            watchGame(launchId.incrementAndGet())
+        }
     }
 
     /** Resolve on the worker, never read another app's config on the input callback. */

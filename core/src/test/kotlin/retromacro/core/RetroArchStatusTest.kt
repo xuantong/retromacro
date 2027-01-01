@@ -5,6 +5,22 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class RetroArchStatusTest {
+    @Test fun warriorsCanBeIdentifiedBeforePressingEvenWhenPaused() {
+        for (rom in listOf("wof", "wof.zip")) {
+            for (state in listOf("PLAYING", "PAUSED")) {
+                val raw = "GET_STATUS $state mame,$rom"
+                val seen = requireNotNull(RetroArchGameResolver.snapshot(raw))
+                assertEquals(WofHero.game, MacroProfiles.find(seen.game))
+                assertEquals(state == "PAUSED", seen.paused)
+                if (seen.paused) assertNull(RetroArchGameResolver.parseStatus(raw))
+            }
+        }
+        assertNull(RetroArchGameResolver.snapshot("GET_STATUS CONTENTLESS"))
+        assertNull(RetroArchGameResolver.snapshot("GET_STATUS PAUSED mame,"))
+        val other = requireNotNull(RetroArchGameResolver.snapshot("GET_STATUS PLAYING mame,dino"))
+        assertEquals("mame:dino", MacroProfiles.find(other.game)?.id)
+    }
+
     @Test fun pausedReplyIsVisibleToSetupButNeverEnablesMacros() {
         val host = java.net.InetAddress.getByName("127.0.0.1")
         java.net.DatagramSocket(0, host).use { socket ->

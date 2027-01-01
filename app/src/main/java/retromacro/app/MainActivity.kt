@@ -337,7 +337,8 @@ class MainActivity : Activity() {
         if (pads.isEmpty()) padPress = ""
         padStatus.text = if (pads.isEmpty()) "未检测到手柄 · 接入后可在本页试按 RB"
             else "手柄 · ${pads.joinToString { it.name }}\n${padPress.ifEmpty { "按 RB 或 RT 测试按键，本页不会出招" }}"
-        recentStatus.text = MacroRuntime.lastFeedback
+        recentStatus.text = listOf(MacroRuntime.recentGameText(), MacroRuntime.lastFeedback)
+            .filter { it.isNotBlank() }.joinToString("\n")
         recentStatus.visibility = if (recentStatus.text.isEmpty()) android.view.View.GONE else android.view.View.VISIBLE
         if (observedService !== service) {
             observedService = service
@@ -365,7 +366,7 @@ class MainActivity : Activity() {
             configResult == null -> next("3/3 · 正在读取 RetroArch 键位", "刷新键位") { refreshConfig() }
             configResult?.isFailure == true -> next("3/3 · 请先运行 RetroArch 64 位版，保存配置后重试。错误详情见高级设置。", "重试读取键位") { refreshConfig() }
             networkDisabled -> next("3/3 · 请开启网络命令并设为 55355，保存 RetroArch 配置后返回。", "打开 RetroArch 设置网络") { launchPackage(ArcadeLaunch.PACKAGE) }
-            else -> next("输入服务、手柄监听和键位已就绪。进游戏后自动识别招式。", "快速开始 · 选择街机游戏") { quickStart() }
+            else -> next("自动识别已开启 · 切回游戏即可使用，无需重新启动游戏。", "快速开始 · 选择街机游戏") { quickStart() }
         }
         gameStatus.text = "前台: ${MacroRuntime.lastForegroundPackage ?: "?"} " +
             "(RetroArch=${MacroRuntime.retroArchForeground}) · 最近游戏: ${MacroRuntime.lastGame} · " +

@@ -1,0 +1,41 @@
+{
+  "version": "0.3.5",
+  "device": "KB2000",
+  "profile": "mame:wof",
+  "layout": "generic",
+  "hero": "HUANG",
+  "slot": 13,
+  "source": "Android uinput via AccessibilityService",
+  "framesPerSample": 12,
+  "autoDetectedBeforeFirstPress": true,
+  "samples": [
+    {
+      "key": "RB",
+      "trigger": "R1",
+      "action": "rise",
+      "outcome": "COMPLETED_INPUT",
+      "frameSet": "510a2d8d2ffe3f835708f5059fd54414d4a6846232f161a44f80a436516d0b4e"
+    },
+    {
+      "key": "RT",
+      "trigger": "R2",
+      "action": "tacklerise",
+      "outcome": "COMPLETED_INPUT",
+      "frameSet": "c5f0daf8c359462b04a7085ec68854bcabb3d9fb38b0889b8b6b5825ffe8bbc2"
+    },
+    {
+      "key": "LB",
+      "trigger": "L1",
+      "action": "combo",
+      "outcome": "COMPLETED_INPUT",
+      "frameSet": "fb4f6a58748cb888e6673d94481f1d7efa0d9b1cfc99ef89de014943e641e50e"
+    },
+    {
+      "key": "LT",
+      "trigger": "L2",
+      "action": "escape",
+      "outcome": "COMPLETED_INPUT",
+      "frameSet": "64410a5c3436f18ad63e6ec1c9da08bc17cc01900741e7805e67d1f282893520"
+    }
+  ]
+}

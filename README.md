@@ -12,12 +12,12 @@
 
 ## 先试一局
 
-**当前为 0.3.4 源码试用版，尚未发布正式签名 APK。** 有开发环境可按[构建说明](docs/BUILD.md)生成测试包。已有测试包的玩家从下面开始。
+**当前为 0.3.5 源码试用版，尚未发布正式签名 APK。** 有开发环境可按[构建说明](docs/BUILD.md)生成测试包。已有测试包的玩家从下面开始。
 
 1. 安装 [RetroArch Android 64 位版](https://www.retroarch.com/?page=platforms)，选 MAME 2003-Plus 核心，打开网络命令，端口保留 55355。
 2. 按 [Shizuku 启动指南](https://shizuku.rikka.app/zh-hans/guide/setup/)启动服务。Android 11 及以上可用无线调试，无需 Root。
 3. 打开 RetroMacro，跟随首页提示连接 Shizuku、启用「RetroMacro 手柄宏」。程序自动读取键位。
-4. 接上手柄，在首页按 **RB**，确认显示「已收到 RB」。点「快速开始」选游戏，进入可操作画面后按 **RB** 试必杀、**LB** 试连打。无需先编辑按键或导入分享码。
+4. 接上手柄，在首页按 **RB**，确认显示「已收到 RB」。**游戏已经开着？直接切回 RetroArch。** 也可以先开 RetroMacro，再到 RetroArch 加载游戏。识别后会显示游戏名和 RB、RT 绑定。进入可操作画面后按 **RB** 试必杀、**LB** 试连打。无需先编辑按键或导入分享码。
 
 快速开始会检查手机 `ROMs/mame2003_plus` 目录的七款街机 ZIP。其他目录可直接在 RetroArch 中加载。若无障碍开关已开却提示未运行，请关闭再开启「RetroMacro 手柄宏」。[查看重连和电脑辅助启动方法](docs/INSTALL.md)
 

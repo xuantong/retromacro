@@ -40,6 +40,12 @@ KB2000，RetroArch，MAME 2003-Plus，`wof.zip` 国际版，第一关向右步�
 
 [逐项观察与画面摘要](../acceptance/wof-motion.json)中的 frameSet 为按顺序拼接各 PNG 的 SHA-256 十六进制字符串再取 SHA-256。原图、ROM 和存档仅在测试环境保留。
 
+## 0.3.5 中途启动验收
+
+在 KB2000 上从 RetroArch 单独启动 `wof.zip`，保持游戏运行，安装新版并打开 RetroMacro，直接从最近任务切回原游戏。首次按键前，日志已出现 `auto-detect mame,wof paused=false` 和通用布局的 RB、RT。暂停后回首页可见暂停状态，再次切回可重新识别。后台的模拟器可能不回复 UDP，首页只显示上次识别结果。
+
+从黄忠步战存档 13 分别回放四键，用 Android uinput 虚拟手柄走系统无障碍回调，未指定角色或动作覆盖。每键采集 12 帧，[四键记录](../acceptance/wof-auto.json)的摘要算法同上。RB 看见转弓起跳，RT 看见滑铲后起跳挥弓，LB 看见射箭，LT 看见旋转解围并击飞敌兵。首轮每键一次，未测实体 X5 Lite。没有修改分享码或保存的布局。
+
 ## 复测
 
 使用测试 APK，确保 RetroArch 在前台暂停，已开启网络命令。用自己的存档建立 JSON 文件，每个值为槽位和该文件的 SHA-256。本文测试机的[存档指纹](../acceptance/wof-fixtures.json)只适用于本轮现场。脚本核对游戏、槽位、摘要和触发记录，不写存档，退出时尝试恢复原来的槽号。复测会改变当前游戏进度，请先存好自己要保留的进度。

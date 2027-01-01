@@ -34,7 +34,17 @@ class RetroArchGameResolver(
         }
     }.getOrNull()
 
+    /** Display only. A snapshot is never permission to send input. */
+    data class Snapshot(val game: GameContext, val paused: Boolean)
+
     companion object {
+        fun snapshot(raw: String): Snapshot? {
+            val response = raw.trim()
+            val paused = response.startsWith("GET_STATUS PAUSED ")
+            val normalized = if (paused) "GET_STATUS PLAYING " + response.removePrefix("GET_STATUS PAUSED ") else response
+            return parseStatus(normalized)?.let { Snapshot(it, paused) }
+        }
+
         /**
          * Example replies:
          *   GET_STATUS CONTENTLESS
