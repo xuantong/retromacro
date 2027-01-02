@@ -6,7 +6,7 @@ import java.net.InetSocketAddress
 
 /**
  * Client for RetroArch's Network Command Interface (UDP 55355 by default).
- * Only GET_STATUS is used in the MVP.
+ * Pause toggles are reserved for the in-game editor.
  */
 class RetroArchGameResolver(
     private val host: String = "127.0.0.1",
@@ -18,6 +18,13 @@ class RetroArchGameResolver(
      * Callers must never inject a macro unless this returns a non-null GameContext.
      */
     fun getCurrentGame(): GameContext? = queryStatus()?.let { parseStatus(it) }
+
+    fun togglePause() {
+        DatagramSocket().use { socket ->
+            val bytes = "PAUSE_TOGGLE\n".toByteArray()
+            socket.send(DatagramPacket(bytes, bytes.size, InetSocketAddress(host, port)))
+        }
+    }
 
     /** Setup diagnostics can report a paused game without granting execution. */
     fun queryStatus(): String? = runCatching {

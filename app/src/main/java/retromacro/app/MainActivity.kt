@@ -148,7 +148,14 @@ class MainActivity : Activity() {
                     else if (layout.game.id == WofHero.ID) chooseWof(layout) else editLayout(layout)
                 }.setNegativeButton("取消", null).show()
         })
-        root.addView(label("恐龙快打 · 名将 · 惩罚者 · 快打旋风 · 三国志Ⅱ · 圆桌骑士\nRB / RT 主招式 · LB 连打 · LT 攻+跳解围（可能耗血）", 14f))
+        root.addView(label("恐龙快打 · 名将 · 惩罚者 · 快打旋风 · 三国志Ⅱ · 圆桌骑士\n三国志Ⅱ · 游戏中右摇杆上推 1 秒改键（Android 14+）", 14f))
+        if (android.os.Build.VERSION.SDK_INT >= 34) {
+            root.addView(android.widget.CheckBox(this).apply {
+                text = "启用三国志Ⅱ游戏内配置面板"
+                isChecked = MacroRuntime.panelEnabled
+                setOnCheckedChangeListener { _, enabled -> MacroRuntime.panelEnabled = enabled }
+            })
+        }
         val facingButton = button("朝向模式：${MacroRuntime.facingMode()}（点击切换）") { }
         facingButton.setOnClickListener {
             val modes = MacroRuntime.FacingMode.entries
@@ -281,7 +288,8 @@ class MainActivity : Activity() {
             draft.putAll(hero?.defaults()?.keys ?: game.triggerBindings)
             bindings.forEach { it() }
         })
-        val title = game.title + (hero?.let { " · ${it.title}" } ?: "")
+        val title = game.title + (hero?.let { " · ${it.title}" } ?: "") +
+            if (game.id == WofHero.ID) " · " + listOf("主方案", "备用一", "备用二")[MacroRuntime.wofSlot(hero)] else ""
         AlertDialog.Builder(this).setTitle(title)
             .setView(ScrollView(this).apply { addView(panel) })
             .setNeutralButton("复制分享码", null)

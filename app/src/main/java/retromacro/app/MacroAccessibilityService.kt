@@ -26,10 +26,18 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
     private val deviceDirections = mutableMapOf<Int, Int>()
     private val consumedKeys = mutableSetOf<Pair<Int, Int>>()
     private var capturing = false
+    private val overlay by lazy { WofOverlay(this) }
+    private val pressed = mutableSetOf<Pair<Int, Int>>()
+    private val waitForNeutral = mutableSetOf<Int>()
 
     private fun updateCapture() {
         if (android.os.Build.VERSION.SDK_INT < 34) return
         val enable = MacroRuntime.canRelayDirections()
+        if (!enable) {
+            overlay.dismiss()
+            waitForNeutral.clear()
+            pressed.clear()
+        }
         if (capturing == enable) return
         // Android diverts joystick events away from the game while subscribed.
         deviceDirections.clear()
@@ -60,10 +68,28 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
     }
 
     override fun onKeyEvent(event: KeyEvent): Boolean {
-        if ((event.source and InputDevice.SOURCE_GAMEPAD) != InputDevice.SOURCE_GAMEPAD) return false
         val identity = event.deviceId to event.keyCode
+        val gamepad = event.isFromSource(InputDevice.SOURCE_GAMEPAD)
+        val dpad = event.keyCode in KeyEvent.KEYCODE_DPAD_UP..KeyEvent.KEYCODE_DPAD_RIGHT
+        if (identity !in consumedKeys && identity !in pressed &&
+            !gamepad && !(dpad && overlay.handles(event.deviceId) && event.isFromSource(InputDevice.SOURCE_DPAD))) return false
+        if (!dpad && !KeyEvent.isGamepadButton(event.keyCode)) return false
+        if (event.action == KeyEvent.ACTION_UP) pressed.remove(identity)
+        if (event.action == KeyEvent.ACTION_DOWN) {
+            pressed.add(identity)
+            overlay.cancelGesture()
+        }
         if (event.action == KeyEvent.ACTION_UP && consumedKeys.remove(identity)) return true
         if (event.action == KeyEvent.ACTION_DOWN && identity in consumedKeys) return true
+        if (overlay.handles(event.deviceId)) {
+            if (event.action == KeyEvent.ACTION_DOWN) {
+                consumedKeys.add(identity)
+                if (event.repeatCount == 0 && MacroRuntime.retroArchForeground) overlay.key(event.keyCode)
+                return true
+            }
+            return false
+        }
+        if (overlay.active) return false
         val triggerKey = event.keyCode in setOf(KeyEvent.KEYCODE_BUTTON_R1, KeyEvent.KEYCODE_BUTTON_L1,
             KeyEvent.KEYCODE_BUTTON_R2, KeyEvent.KEYCODE_BUTTON_L2,
             KeyEvent.KEYCODE_BUTTON_THUMBR, KeyEvent.KEYCODE_BUTTON_THUMBL)
@@ -139,8 +165,20 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
             val haty = event.getAxisValue(MotionEvent.AXIS_HAT_Y)
             val sx = event.getAxisValue(MotionEvent.AXIS_X)
             val sy = event.getAxisValue(MotionEvent.AXIS_Y)
-            deviceDirections.remove(event.deviceId)
-            deviceDirections[event.deviceId] = ControllerDirections.mask(hatx, haty, sx, sy)
+            val id = event.deviceId
+            val mask = ControllerDirections.mask(hatx, haty, sx, sy)
+            val rightY = if (event.device?.getMotionRange(MotionEvent.AXIS_RZ) != null)
+                event.getAxisValue(MotionEvent.AXIS_RZ) else event.getAxisValue(MotionEvent.AXIS_RY)
+            val rightX = event.getAxisValue(MotionEvent.AXIS_Z)
+            if (mask == 0) waitForNeutral.remove(id)
+            if (overlay.motion(id, rightX, rightY, mask, pressed.isEmpty() && deviceDirections.values.all { it == 0 })) {
+                if (mask != 0) waitForNeutral.add(id)
+                deviceDirections.clear()
+                return
+            }
+            if (overlay.active || id in waitForNeutral) return
+            deviceDirections.remove(id)
+            deviceDirections[id] = mask
             relayDirections()
         }
         super.onMotionEvent(event)
@@ -167,6 +205,10 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
     override fun onInputDeviceChanged(deviceId: Int) = Unit
 
     override fun onInputDeviceRemoved(deviceId: Int) {
+        if (overlay.handles(deviceId)) overlay.dismiss()
+        overlay.cancelGesture()
+        pressed.removeAll { it.first == deviceId }
+        waitForNeutral.remove(deviceId)
         deviceDirections.remove(deviceId)
         consumedKeys.removeAll { it.first == deviceId }
         MacroRuntime.log("input device removed id=$deviceId -> cancel macro")
@@ -174,6 +216,7 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
     }
 
     override fun onInterrupt() {
+        overlay.dismiss()
         deviceDirections.clear()
         MacroRuntime.log("AccessibilityService interrupted -> cancel macro")
         MacroRuntime.cancel("AccessibilityService interrupted")
@@ -181,11 +224,13 @@ class MacroAccessibilityService : AccessibilityService(), InputManager.InputDevi
 
     override fun onUnbind(intent: android.content.Intent?): Boolean {
         if (instance === this) instance = null
+        overlay.dismiss()
         return super.onUnbind(intent)
     }
 
     override fun onDestroy() {
         if (instance === this) instance = null
+        overlay.destroy()
         runCatching { inputManager?.unregisterInputDeviceListener(this) }
         MacroRuntime.cancel("AccessibilityService destroyed")
         super.onDestroy()

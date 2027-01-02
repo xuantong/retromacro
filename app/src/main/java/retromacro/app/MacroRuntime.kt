@@ -60,18 +60,34 @@ object MacroRuntime {
     private val settings get() = appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     fun wofHero() = WofHero.entries.find { it.name == settings.getString("wof.hero", null) }
 
-    fun arcadeLayout(game: MacroProfile, hero: WofHero? = if (game.id == WofHero.ID) wofHero() else null): ArcadePack.Layout =
-        ArcadePack.parse(settings.getString(layoutKey(game, hero), null).orEmpty())
+    fun wofSlot(hero: WofHero?) = settings.getInt("wof.slot.${hero?.name ?: "generic"}", 0).coerceIn(0, 2)
+
+    var panelEnabled: Boolean
+        get() = settings.getBoolean("wof.panel", true)
+        set(value) { settings.edit().putBoolean("wof.panel", value).apply() }
+
+    @Volatile private var detectedLaunch = -1L
+    fun wofReady() = detectedLaunch == launchId.get() && detected?.game?.let { MacroProfiles.find(it)?.id } == WofHero.ID &&
+        canRelayDirections() && panelEnabled
+
+    fun arcadeLayout(game: MacroProfile, hero: WofHero? = if (game.id == WofHero.ID) wofHero() else null,
+                     slot: Int = if (game.id == WofHero.ID) wofSlot(hero) else 0): ArcadePack.Layout =
+        ArcadePack.parse(settings.getString(layoutKey(game, hero, slot), null).orEmpty())
             ?.takeIf { it.game == game } ?: hero?.defaults() ?: ArcadePack.Layout(game)
 
-    private fun layoutKey(game: MacroProfile, hero: WofHero?): String {
+    private fun layoutKey(game: MacroProfile, hero: WofHero?, slot: Int): String {
+        require(slot in 0..2 && (slot == 0 || game.id == WofHero.ID))
         require(hero == null || game.id == WofHero.ID)
-        return "layout.${game.id}" + (hero?.let { ".${it.name}" } ?: "")
+        return "layout.${game.id}" + (hero?.let { ".${it.name}" } ?: "") + (if (slot == 0) "" else ".slot$slot")
     }
 
-    fun saveLayout(layout: ArcadePack.Layout, hero: WofHero?) {
-        val edit = settings.edit().putString(layoutKey(layout.game, hero), layout.code)
-        if (layout.game.id == WofHero.ID) edit.putString("wof.hero", hero?.name)
+    fun saveLayout(layout: ArcadePack.Layout, hero: WofHero?,
+                   slot: Int = if (layout.game.id == WofHero.ID) wofSlot(hero) else 0) {
+        val edit = settings.edit().putString(layoutKey(layout.game, hero, slot), layout.code)
+        if (layout.game.id == WofHero.ID) {
+            edit.putString("wof.hero", hero?.name)
+            edit.putInt("wof.slot.${hero?.name ?: "generic"}", slot)
+        }
         edit.apply()
     }
 
@@ -188,6 +204,7 @@ object MacroRuntime {
             } else {
                 misses = 0
                 detected = current
+                detectedLaunch = token
                 if (previous != current) {
                     previous = current
                     val wanted = expectedRom
@@ -196,6 +213,8 @@ object MacroRuntime {
                         wanted != null && current.game.romStem != wanted -> "仍在运行其他游戏"
                         current.paused -> "已暂停，恢复后可用"
                         !MacroAccessibilityService.connected -> "手柄监听未运行，请重开无障碍服务"
+                        MacroProfiles.find(current.game)?.id == WofHero.ID && panelEnabled && android.os.Build.VERSION.SDK_INT >= 34 ->
+                            "右摇杆上推 1 秒改键"
                         else -> "已识别"
                     }
                     val description = bindings(current.game)
