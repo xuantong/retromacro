@@ -48,6 +48,9 @@ internal class WofOverlay(private val service: AccessibilityService) {
             return false
         }
         if (id != owner) return false
+        // The opening stick normally returns to center while the sheet is still open.
+        // Observe that release without ever scheduling another open inside the menu.
+        gesture.update(x, y, idle = false)
         val e = editor
         if (mask != 0 && previousMask == 0 && e != null && !closing) {
             when (mask) {

@@ -27,6 +27,17 @@ class WofPanelTest {
         assertFalse(g.fire())
     }
 
+    @Test fun releasingInsideMenuAllowsImmediateReopenButHoldingDoesNot() {
+        val g = PanelGesture()
+        assertTrue(g.update(0f, -1f, true))
+        assertTrue(g.fire())
+        assertFalse(g.update(0f, -1f, false))
+        assertFalse(g.update(0f, -1f, true))
+        assertFalse(g.update(0f, 0f, false))
+        assertFalse(g.fire())
+        assertTrue(g.update(0f, -1f, true))
+    }
+
     @Test fun interruptedHoldCannotRearmWithoutCenter() {
         val g = PanelGesture()
         assertTrue(g.update(0f, -1f, true))

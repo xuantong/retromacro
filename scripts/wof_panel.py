@@ -83,7 +83,19 @@ def main():
         if (events.count("wof panel opened") != 1 or "wof panel closed saved=false" not in events
                 or "trigger L1" in events or "held directions" in events or status() != original):
             raise RuntimeError("check panel lifecycle, leaked input and pause state")
-        print("PASS: short throw, open, no macro/direction leakage, cancel, original pause state")
+        # Do not move the left stick or recreate the pad between opens. The opening
+        # gesture must rearm when RZ returns to zero while the menu is visible.
+        tap(3, 5, -32767, 1.35)
+        time.sleep(.45)
+        events = logs().split(start)[-1]
+        if status() != paused or events.count("wof panel opened") != 2:
+            raise RuntimeError("immediate reopen failed")
+        shot("reopened")
+        tap(1, 305)
+        time.sleep(.8)
+        if status() != original or logs().split(start)[-1].count("wof panel closed saved=false") != 2:
+            raise RuntimeError("reopened panel did not close cleanly")
+        print("PASS: short throw, open, no macro/direction leakage, cancel, reopen, original pause state")
         print("Inspect open.png, picker.png and draft.png for UI and binding changes")
     finally:
         pad.stdin.close()

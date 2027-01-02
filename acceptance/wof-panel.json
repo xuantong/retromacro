@@ -1,0 +1,89 @@
+{
+  "version": "0.3.7",
+  "device": "KB2000",
+  "android": 14,
+  "backend": "Shizuku (root)",
+  "controller": "Android uinput virtual gamepad",
+  "profile": "mame:wof",
+  "screens": {
+    "p37paused": {
+      "draft": "6df6e073c5e11054355b8f5e16ce5fa315d449f3c689fcfa064b8a414991555d",
+      "open": "7ad06ebadaf1f79517830df073b8d245398de432572f1a89faca0f8096cd87fc",
+      "picker": "8a1c6bf93e3629c7bcc83436f06bd0a21142c2c54536ebaacfef709873369c7d",
+      "reopened": "7ad06ebadaf1f79517830df073b8d245398de432572f1a89faca0f8096cd87fc"
+    },
+    "p37live": {
+      "draft": "88a6809664695e1676585c835a6223c06abb3d6e6df9feab7c76dfe105ff593b",
+      "open": "8729ad48ac3e34d06e3dd2babb31b9cd203874047bf616eacbe5bd07291e478a",
+      "picker": "9bebb78997ea9e68e6acfb028eef63fe688b4b60cac1a300bd097a39301ce8cc",
+      "reopened": "79ecae180980e98b7db19601d29174f4cccd7596fd094c74e03ffffebd2e4dce"
+    },
+    "p37restore2": {
+      "original": "43b51d0a5c29ef1a85f712e33ed9bc71e2a5decf694956d81529bf5c0881400f",
+      "reopened": "bb94cfdf161e9da0064be4f0cf3bee3dd7c832d27cc4eb950d8333ef58e8f54d",
+      "reset": "a47bf630dea17f37284105b0a1c979ae45738a0c7dd44935fb04939210cd94bc"
+    }
+  },
+  "motion": [
+    {
+      "slot": 13,
+      "hero": "HUANG",
+      "preset": "backup1",
+      "trigger": "R1",
+      "action": "tacklerise",
+      "outcome": "COMPLETED_INPUT",
+      "review": "JUMP_ONLY",
+      "frameSet": "2aa5eaed4d7e944bd8e3f401283073eb0bf10bbb5f6855c124fe1efaf12a0ce9"
+    },
+    {
+      "slot": 13,
+      "hero": "HUANG",
+      "preset": "main",
+      "trigger": "R1",
+      "action": "rise",
+      "outcome": "COMPLETED_INPUT",
+      "review": "RISE_VISIBLE",
+      "frameSet": "aedb679398352d2e3016e4565a635d36a8804cedcae37a4d3a75ec1fcb2256f4"
+    },
+    {
+      "slot": 13,
+      "hero": "HUANG",
+      "preset": "main",
+      "trigger": "R2",
+      "action": "tacklerise",
+      "outcome": "COMPLETED_INPUT",
+      "review": "TACKLE_RISE_VISIBLE",
+      "frameSet": "ea22db8ef002b78ed0cb577cbab6ccac2f3af3096f7a926e46ac6d22dcecde79"
+    },
+    {
+      "slot": 13,
+      "hero": "HUANG",
+      "preset": "main",
+      "trigger": "R2",
+      "action": "tacklerise",
+      "outcome": "COMPLETED_INPUT",
+      "review": "TACKLE_RISE_VISIBLE",
+      "frameSet": "ae2dddfd53f6dc2c5a780fde03bf0329e2d935e289e680cb508ab7a143b97d5d"
+    },
+    {
+      "slot": 13,
+      "hero": "HUANG",
+      "preset": "main",
+      "trigger": "R2",
+      "action": "tacklerise",
+      "outcome": "COMPLETED_INPUT",
+      "review": "TACKLE_RISE_VISIBLE",
+      "frameSet": "39980a8c7949d44c5bcfc920c8976e4cbe4f49d88aa13c419ea86367dc15eef9"
+    },
+    {
+      "slot": 13,
+      "hero": "HUANG",
+      "preset": "backup1",
+      "trigger": "R1",
+      "action": "tacklerise",
+      "outcome": "COMPLETED_INPUT",
+      "review": "TACKLE_RISE_VISIBLE",
+      "frameSet": "50f434e7ad70ffeccb4e9bf942c2661c1acccf64e1d12b3bc7881e49866d6eb0"
+    }
+  ]
+}
